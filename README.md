@@ -1,9 +1,10 @@
 # Vibecoding Style Library
 
-Nine full-page website demos in distinctive, easy-to-recognise styles. Open any page, then tap **How it's built** (bottom right) for the page structure, colors, fonts, key code, build steps and a copy-ready prompt you can give to an AI.
+Ten full-page website demos in distinctive, easy-to-recognise styles. Open any page, then tap **How it's built** (bottom right) for the page structure, colors, fonts, key code, build steps and a copy-ready prompt you can give to an AI.
 
 | Page | Style |
 | --- | --- |
+| `fernhollow.html` | Night flower valley: 3D three.js hero with custom shaders, cursor push and hover dispersal |
 | `aurora.html` | Aurora hero: drifting blurred gradients, grain, frosted glass |
 | `spotlight.html` | Cursor spotlight reveal on a near-black site |
 | `vinyl.html` | Vinyl turntable music app with generated audio |
