@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groove Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F0E2C8; --paper:#FBF3E2; --ink:#1A1512; --red:#C8452E; --brass:#D9A441;
+  --wood:#6B3F22; --wood-d:#4A2A15; --muted:#6E5C47; --rule:#CDB993; --label:#FFF8EC;
+  --steel:#9A9388; --steel-hi:#F4EFE3;
+  --dur:1.818s;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.55 var(--sans);
+  background-image:repeating-linear-gradient(0deg,rgba(26,21,18,.03) 0 1px,transparent 1px 4px);
+  -webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--cream);padding:8px 12px;z-index:50}
+.skip:focus{left:8px}
+.mono{font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:14px 24px;border-bottom:2px solid var(--ink);background:var(--cream)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:700 24px/1 var(--serif);letter-spacing:-.01em}
+.brand i{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);
+  background:radial-gradient(circle,var(--red) 0 22%,var(--ink) 23% 26%,transparent 27%),repeating-radial-gradient(circle,#1A1512 0 1.5px,#3a322c 1.5px 3px)}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:99px;padding:5px 12px;background:var(--paper)}
+.pill b{width:9px;height:9px;border-radius:50%;background:var(--rule);box-shadow:inset 0 0 0 1px var(--ink)}
+body.live .pill b{background:var(--red);box-shadow:0 0 8px var(--red)}
+
+/* ---------- hero ---------- */
+.wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+.hero{display:grid;gap:20px 48px;padding-top:40px;padding-bottom:28px;align-items:end}
+.hero h1{margin:0;font:700 clamp(46px,8vw,104px)/.92 var(--serif);letter-spacing:-.025em;font-variation-settings:'opsz' 144}
+.hero h1 em{color:var(--red);font-style:italic;font-weight:500}
+.hero p{margin:0;max-width:46ch;color:var(--muted);font-size:17px}
+@media(min-width:900px){.hero{grid-template-columns:1.2fr 1fr}}
+
+/* ---------- app grid ---------- */
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink)}
+.app{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "rail" "tracks";align-items:start;padding-bottom:24px}
+.rail{grid-area:rail;padding:20px}
+.stage{grid-area:stage;min-width:0}
+.tracks{grid-area:tracks;padding:20px}
+@media(min-width:760px) and (max-width:1179px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"stage stage" "rail tracks"}}
+@media(min-width:1180px){.app{grid-template-columns:240px minmax(0,1fr) 330px;grid-template-areas:"rail stage tracks"}}
+.h3{margin:0 0 12px;font:500 11px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+.search{display:block;margin-bottom:22px}
+.search input{width:100%;margin-top:6px;padding:10px 12px;background:var(--cream);border:2px solid var(--ink);border-radius:8px}
+.search input::placeholder{color:var(--muted)}
+.crates{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.crate{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:10px 12px;
+  background:var(--cream);border:2px solid var(--ink);border-radius:8px;font-weight:500}
+.crate span{font:500 11px var(--mono);color:var(--muted)}
+.crate:hover{background:var(--brass)}
+.crate[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.crate[aria-pressed="true"] span{color:var(--brass)}
+.rail small{display:block;margin-top:22px;padding-top:16px;border-top:2px dashed var(--rule);color:var(--muted);font-size:14px}
+
+/* ---------- turntable ---------- */
+.deck{container-type:inline-size;position:relative;aspect-ratio:100/94;border-radius:20px;overflow:hidden;
+  border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+  background:repeating-linear-gradient(92deg,rgba(0,0,0,.07) 0 2px,transparent 2px 7px,rgba(255,220,170,.05) 7px 9px),
+             linear-gradient(135deg,#7a4a2a,var(--wood) 55%,var(--wood-d));
+  box-shadow:inset 0 0 0 1cqw rgba(0,0,0,.18),5px 5px 0 var(--ink);
+  --rest:0deg; --a:22deg}
+.platter{position:absolute;left:5cqw;top:9cqw;width:74cqw;aspect-ratio:1;border-radius:50%;padding:1.6cqw;
+  background:repeating-conic-gradient(var(--ink) 0 .9deg,var(--steel) .9deg 1.8deg);
+  box-shadow:0 2cqw 3cqw rgba(0,0,0,.45),0 0 0 .7cqw #2b211a}
+.slider{width:100%;height:100%;border-radius:50%}
+.spin{width:100%;height:100%;border-radius:50%;position:relative;
+  animation:spin var(--dur) linear infinite;animation-play-state:paused}
+.deck.on .spin{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.record{position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle,transparent 0 36%,rgba(0,0,0,.65) 36.4% 37.2%,transparent 37.6% 64%,rgba(0,0,0,.7) 64.4% 65.1%,transparent 65.5% 90%,rgba(0,0,0,.7) 90.4% 91%,transparent 91.4%),
+    repeating-radial-gradient(circle at 50% 50%,#0c0b0a 0 1px,#1d1b19 1px 2px,#121110 2px 3px)}
+.sheen{position:absolute;inset:1.6cqw;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 25deg,transparent 0 8%,rgba(255,240,220,.26) 14%,transparent 22% 52%,rgba(255,240,220,.2) 64%,transparent 72%)}
+.label{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:var(--lab,var(--red));color:var(--labInk,var(--label));
+  box-shadow:inset 0 0 0 .5cqw rgba(0,0,0,.18),0 0 0 .3cqw var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.5cqw;padding:3cqw}
+.label small{font:500 max(5px,1.25cqw)/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.label strong{font:italic 700 max(7px,2.4cqw)/1.05 var(--serif);max-width:90%}
+.label .hole{position:absolute;left:50%;top:50%;width:1.6cqw;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:var(--cream);box-shadow:0 0 0 .3cqw var(--ink)}
+.label::after{content:"";position:absolute;inset:7%;border-radius:50%;border:1px dashed currentColor;opacity:.35}
+
+.pivot{position:absolute;left:86cqw;top:8cqw;width:11cqw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--steel-hi),var(--steel) 60%,#5d574e);box-shadow:0 1cqw 1.5cqw rgba(0,0,0,.4),0 0 0 .5cqw var(--ink)}
+.rest{position:absolute;left:86cqw;top:74cqw;width:3.2cqw;height:5.5cqw;transform:translateX(-50%);border-radius:.8cqw;background:linear-gradient(90deg,#5d574e,var(--steel),#5d574e);box-shadow:0 .6cqw 1cqw rgba(0,0,0,.4)}
+.arm{position:absolute;left:86cqw;top:8cqw;width:0;height:0;transform-origin:0 0;
+  transform:rotate(var(--rest));
+  transition:transform 1.1s cubic-bezier(.5,0,.2,1),filter 1.1s;
+  filter:drop-shadow(1.4cqw 2cqw 1.2cqw rgba(0,0,0,.35))}
+.deck.on:not(.lift) .arm{transform:rotate(var(--a));filter:drop-shadow(.4cqw .6cqw .5cqw rgba(0,0,0,.45))}
+.arm .tube{position:absolute;left:-.55cqw;top:-6cqw;width:1.1cqw;height:68cqw;border-radius:1cqw;background:linear-gradient(90deg,var(--steel),var(--steel-hi) 45%,var(--steel))}
+.arm .cw{position:absolute;left:-2.3cqw;top:-13cqw;width:4.6cqw;height:7.5cqw;border-radius:1cqw;background:linear-gradient(90deg,#6c665c,var(--steel-hi),#6c665c);box-shadow:inset 0 -1cqw 0 var(--brass)}
+.arm .head{position:absolute;left:-2.4cqw;top:60cqw;width:4.8cqw;height:7.5cqw;transform:rotate(14deg);transform-origin:50% 0;border-radius:.6cqw .6cqw 1.2cqw 1.2cqw;
+  background:linear-gradient(90deg,var(--brass),#f1cf83 50%,var(--brass));border:1px solid var(--ink)}
+.arm .cap{position:absolute;left:-2.6cqw;top:-2.6cqw;width:5.2cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--steel) 60%,#5d574e);border:1px solid var(--ink)}
+.plate{position:absolute;left:6cqw;bottom:2.4cqw;padding:.6cqw 1.6cqw;background:var(--brass);color:var(--ink);border:1px solid var(--ink);border-radius:.6cqw;
+  font:500 max(6px,1.6cqw)/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.led{position:absolute;left:46cqw;bottom:3cqw;width:2cqw;aspect-ratio:1;border-radius:50%;background:#3a1810;box-shadow:inset 0 0 0 1px #000}
+.deck.on .led{background:var(--red);box-shadow:0 0 1.6cqw var(--red)}
+
+/* ---------- console ---------- */
+.console{margin-top:28px;padding:22px}
+.now{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap}
+.now h2{margin:0;font:700 clamp(26px,3.2vw,38px)/1.05 var(--serif);letter-spacing:-.015em}
+.now p{margin:4px 0 0;color:var(--muted)}
+.now .mono{color:var(--red)}
+.prog{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center;margin:20px 0 6px;font:500 13px var(--mono)}
+.prog span:last-child{text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:0;cursor:pointer;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;border:2px solid var(--ink);
+  background:linear-gradient(90deg,var(--red) var(--p),var(--cream) var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;border:2px solid var(--ink);background:var(--cream)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--brass);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--brass);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.transport{display:flex;justify-content:center;align-items:center;gap:16px;margin:14px 0 22px}
+.ic{width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.ic:hover{background:var(--brass)}
+.ic:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.ic svg{width:22px;height:22px;fill:var(--ink)}
+.ic.play{width:72px;height:72px;background:var(--red);box-shadow:4px 4px 0 var(--ink)}
+.ic.play:hover{background:#d65a43}
+.ic.play svg{width:30px;height:30px;fill:var(--label)}
+.ic.play .i-pause{display:none}
+body.live .ic.play .i-pause{display:block}
+body.live .ic.play .i-play{display:none}
+.settings{display:grid;gap:18px 24px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:2px dashed var(--rule);padding-top:18px}
+.ctl label,.ctl .lab{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;color:var(--muted)}
+.ctl output{color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--cream);padding:8px 0;font:500 14px var(--mono)}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--brass)}
+.reset{margin-top:6px;border:0;background:none;padding:0;color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:underline}
+
+/* ---------- tracklist ---------- */
+.tl{list-style:none;margin:0 0 18px;padding:0}
+.trk{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;
+  padding:11px 8px;background:transparent;border:0;border-bottom:1px solid var(--rule)}
+.trk:hover{background:var(--cream)}
+.trk .n{font:500 12px var(--mono);color:var(--muted)}
+.trk b{display:block;font:700 17px/1.2 var(--serif)}
+.trk i{display:block;font-style:normal;font-size:14px;color:var(--muted)}
+.trk .d{font:500 12px var(--mono);color:var(--muted)}
+.trk[aria-current="true"]{background:var(--ink);color:var(--cream);border-radius:8px;border-bottom-color:transparent}
+.trk[aria-current="true"] i,.trk[aria-current="true"] .d,.trk[aria-current="true"] .n{color:var(--brass)}
+.eq{display:none;gap:2px;align-items:flex-end;height:14px}
+.eq s{width:3px;background:var(--red);height:100%;transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate;animation-play-state:paused}
+.eq s:nth-child(2){animation-delay:-.3s}.eq s:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+body.live .trk[aria-current="true"] .n{display:none}
+body.live .trk[aria-current="true"] .eq{display:flex}
+body.live .eq s{animation-play-state:running}
+.empty{padding:16px 4px;color:var(--muted)}
+
+/* ---------- liner notes ---------- */
+.liner{margin-top:72px;padding-top:56px;border-top:2px solid var(--ink)}
+.liner-grid{display:grid;gap:40px 64px;align-items:start}
+@media(min-width:900px){.liner-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
+.liner h2{margin:0 0 6px;font:700 clamp(36px,5vw,60px)/1 var(--serif);letter-spacing:-.02em}
+.liner h2 em{font-style:italic;font-weight:500;color:var(--red)}
+.sleeve-wrap{position:relative;padding-right:22%;max-width:560px}
+.peek{position:absolute;top:4%;right:0;width:74%;aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);
+  background:radial-gradient(circle,var(--brass) 0 14%,var(--ink) 14.5% 16%,transparent 16.5%),repeating-radial-gradient(circle,#0c0b0a 0 1px,#1d1b19 1px 2px,#121110 2px 3px)}
+.cover{position:relative;width:100%;aspect-ratio:1;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);overflow:hidden;background:var(--ink)}
+.cover::before{content:"";position:absolute;inset:0 0 28% 0;
+  background:repeating-conic-gradient(from -90deg at 50% 100%,var(--red) 0 6deg,var(--cream) 6deg 12deg)}
+.cover .sun{position:absolute;left:32%;bottom:28%;width:36%;aspect-ratio:1;border-radius:50%;background:var(--brass);border:2px solid var(--ink);transform:translateY(50%)}
+.cover .hill{position:absolute;inset:auto 0 0 0;height:28%;background:var(--ink);color:var(--cream);padding:4% 6%;display:flex;flex-direction:column;justify-content:center}
+.cover .hill b{font:italic 700 clamp(18px,4.6vw,34px)/1 var(--serif)}
+.cover .hill span{margin-top:6px;color:var(--brass);font:500 clamp(8px,1.6vw,11px) var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.cover .stamp{position:absolute;left:5%;top:5%;padding:5px 9px;background:var(--paper);border:2px solid var(--ink);font:500 clamp(8px,1.6vw,11px) var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.liner p{max-width:56ch}
+.lede{font:500 21px/1.45 var(--serif);margin:14px 0 22px}
+.credits{margin:26px 0 0;padding:0;display:grid}
+.credits div{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--ink)}
+.credits dt{flex:0 0 auto;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.credits dd{margin:0 0 0 auto;text-align:right;font-weight:500}
+.tnote{margin-top:26px;padding:18px 20px;background:var(--brass);border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink)}
+.tnote .mono{display:block;margin-bottom:6px}
+.tnote p{margin:0}
+
+/* ---------- pressing ---------- */
+.press{display:grid;gap:20px;margin-top:64px}
+@media(min-width:760px){.press{grid-template-columns:repeat(3,1fr)}}
+.press .panel{padding:22px}
+.press b{display:block;font:700 26px/1.1 var(--serif);margin-bottom:8px}
+.press p{margin:0;color:var(--muted)}
+footer{margin-top:72px;border-top:2px solid var(--ink);padding:28px 24px 104px;text-align:center;color:var(--muted);font-size:14px}
+footer b{font-family:var(--serif);font-size:18px;color:var(--ink)}
+
+@media(max-width:520px){
+  .wrap{padding:0 16px}.top{padding:12px 16px}
+  .console{padding:16px}.rail,.tracks{padding:16px}
+  .top nav{gap:14px}
+  .transport{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .spin,.eq s{animation:none!important}
+  .arm{transition-duration:.01ms}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#deck">Skip to the turntable</a>
+<header class="top">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>Groove Room</a>
+  <nav class="mono" aria-label="Sections"><a href="#listen">Listen</a><a href="#notes">Liner notes</a><a href="#pressing">Pressing</a></nav>
+  <span class="pill mono"><b></b><span id="pillTxt">Needle up</span></span>
+</header>
+
+<main id="top">
+<section class="wrap hero">
+  <h1>Put a record <em>on.</em></h1>
+  <p>Groove Room is a small listening room for slow, warm records. Pick a crate, drop the needle, and let the machine hum. Nothing here is streamed &mdash; every note is played live by your browser.</p>
+</section>
+
+<section class="wrap app" id="listen" aria-label="Turntable">
+  <aside class="rail panel" aria-label="Crates">
+    <label class="search"><span class="h3">Search the shelf</span>
+      <input id="q" type="search" placeholder="Title or artist" autocomplete="off"></label>
+    <h2 class="h3">Crates</h2>
+    <ul class="crates" id="crates"></ul>
+    <small>Crates are hand-sorted by mood. Press prev / next and the needle stays inside the crate you picked.</small>
+  </aside>
+
+  <div class="stage" id="deck">
+    <div class="deck" id="deckEl" role="img" aria-label="Turntable with a record and tonearm">
+      <div class="platter">
+        <div class="slider" id="slider">
+          <div class="spin" id="spin">
+            <div class="record"></div>
+            <div class="label" id="label"><small>Groove Room &middot; Side <span id="lSide">A</span></small><strong id="lTitle">Porch Light Lullaby</strong><small id="lMeta">33&#8531; RPM</small><i class="hole"></i></div>
+          </div>
+        </div>
+        <div class="sheen"></div>
+      </div>
+      <div class="rest"></div>
+      <div class="pivot"></div>
+      <div class="arm" id="arm"><div class="cw"></div><div class="tube"></div><div class="head"></div><div class="cap"></div></div>
+      <div class="plate">GR-33 &middot; Direct drive</div>
+      <div class="led"></div>
+    </div>
+
+    <div class="console panel">
+      <div class="now">
+        <div aria-live="polite"><div class="mono" id="sideTag">Side A &middot; Track 1</div><h2 id="nowT">Porch Light Lullaby</h2><p id="nowA">Marlow Finch</p></div>
+        <div class="mono" id="stateTxt">Needle up</div>
+      </div>
+      <div class="prog"><span id="tCur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="tTot">3:24</span></div>
+      <div class="transport">
+        <button class="ic" id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5v14L9.5 12z"/></svg></button>
+        <button class="ic play" id="play" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg></button>
+        <button class="ic" id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5v14l10.5-7z"/></svg></button>
+      </div>
+      <div class="settings">
+        <div class="ctl"><label class="mono" for="vol">Volume <output id="volOut">70</output></label><input id="vol" type="range" min="0" max="100" value="70"></div>
+        <div class="ctl"><span class="lab mono">Speed</span><div class="seg" role="group" aria-label="Rotation speed"><button id="r33" aria-pressed="true">33&#8531;</button><button id="r45" aria-pressed="false">45</button></div></div>
+        <div class="ctl"><label class="mono" for="pitch">Pitch <output id="pitchOut">0.0%</output></label><input id="pitch" type="range" min="-8" max="8" step="0.5" value="0"><button class="reset" id="pitchReset">Reset to zero</button></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="tracks panel" aria-label="Tracklist">
+    <h2 class="h3">Late Light Sessions &middot; Vol. 3</h2>
+    <div id="tl"></div>
+  </aside>
+</section>
+
+<section class="wrap liner" id="notes">
+  <div class="liner-grid">
+    <div class="sleeve-wrap" aria-hidden="true">
+      <div class="peek"></div>
+      <div class="cover"><div class="stamp">Stereo &middot; 33&#8531;</div><div class="sun"></div><div class="hill"><b>Late Light Sessions</b><span>Groove Room Records &middot; Vol. 3</span></div></div>
+    </div>
+    <div>
+      <div class="mono" style="color:var(--red)">Liner notes</div>
+      <h2>Six songs for <em>the last hour</em> of daylight.</h2>
+      <p class="lede">We set up two microphones in a converted tram depot, waited for the light to go copper, and played until the kettle went cold.</p>
+      <p>Late Light Sessions was cut live to quarter-inch tape over three evenings in October. There are no click tracks and no loops &mdash; if the groove breathes, it is because the drummer was breathing. The crackle you hear on this page is a nod to the lacquer; the notes themselves are generated fresh each time you press play.</p>
+      <dl class="credits">
+        <div><dt>Written &amp; performed</dt><dd>Marlow Finch, Nora Quill, Tomo Ashgrove</dd></div>
+        <div><dt>Produced by</dt><dd>Odalys Reyne</dd></div>
+        <div><dt>Recorded &amp; mixed</dt><dd>Wen Halloran</dd></div>
+        <div><dt>Mastered at</dt><dd>Kettleworks Mastering</dd></div>
+        <div><dt>Cover art</dt><dd>Pim Castellane</dd></div>
+        <div><dt>Catalogue</dt><dd>GR-003 &middot; 180g</dd></div>
+      </dl>
+      <div class="tnote"><span class="mono" id="noteHd">About track 1</span><p id="noteTx"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap press" id="pressing">
+  <div class="panel"><b>180-gram virgin vinyl</b><p>Pressed flat and quiet at a family plant two valleys over. Warm to hold, heavy enough to stay put.</p></div>
+  <div class="panel"><b>Edition of 1,200</b><p>Every sleeve is hand-numbered in pencil and tucked in a paper-lined inner with the lyrics.</p></div>
+  <div class="panel"><b>Download code inside</b><p>Take the files home in lossless, so the record can rest on the shelf where records belong.</p></div>
+</section>
+</main>
+
+<footer><b>Groove Room</b><br>A fictional listening room. All audio on this page is synthesized in your browser &mdash; headphones recommended.</footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- data ---------- */
+  const LABELS = [
+    { lab: '#C8452E', ink: '#FFF8EC' },
+    { lab: '#D9A441', ink: '#1A1512' },
+    { lab: '#F0E2C8', ink: '#1A1512' }
+  ];
+  const TRACKS = [
+    { t: 'Porch Light Lullaby', a: 'Marlow Finch', d: 204, bpm: 74, root: 53, mode: 'ionian', prog: [0, 5, 3, 4], dens: .45, seed: 11, sw: .18, lab: 0,
+      note: 'Recorded at dusk with the back door propped open. The crickets in the intro are real; the tape hiss is not.' },
+    { t: 'Static Between Stations', a: 'Nora Quill Trio', d: 178, bpm: 82, root: 50, mode: 'dorian', prog: [0, 3, 0, 4], dens: .5, seed: 23, sw: .22, lab: 1,
+      note: 'Nora found the main phrase while tuning a kitchen radio between two stations. We kept the detune on purpose.' },
+    { t: 'Rain on the Laundromat', a: 'Tomo Ashgrove', d: 221, bpm: 68, root: 52, mode: 'aeolian', prog: [0, 5, 2, 6], dens: .38, seed: 37, sw: .1, lab: 2,
+      note: 'Tomo wrote it waiting out a storm beside a row of spinning dryers. The tempo is the drum of the third machine.' },
+    { t: 'Copper Kettle Blues', a: 'The Hollow Sparrows', d: 187, bpm: 90, root: 55, mode: 'mixolydian', prog: [0, 3, 4, 3], dens: .55, seed: 41, sw: .3, lab: 0,
+      note: 'First take, last song of the first night. The kettle whistles at 1:52; we left it in and it became the bridge.' },
+    { t: 'Last Tram to Orchard Street', a: 'Ines Valcourt', d: 242, bpm: 64, root: 58, mode: 'lydian', prog: [0, 1, 0, 4], dens: .4, seed: 53, sw: .12, lab: 1,
+      note: 'Ines rode the final tram home for a month to get the hush right. The raised fourth is the streetlight turning the corner.' },
+    { t: 'Slow Dissolve', a: 'Marlow Finch', d: 213, bpm: 60, root: 48, mode: 'aeolian', prog: [0, 3, 5, 4], dens: .33, seed: 67, sw: .15, lab: 2,
+      note: 'The closer. Played at half the speed it was written, so every chord has time to fade before the next arrives.' }
+  ];
+  const CRATES = [
+    { id: 'all', name: 'The whole shelf', ids: [0, 1, 2, 3, 4, 5] },
+    { id: 'sun', name: 'Sunday slow', ids: [0, 3, 4] },
+    { id: 'rain', name: 'Rainy window', ids: [1, 2, 5] },
+    { id: 'tram', name: 'Late tram', ids: [2, 4, 5] }
+  ];
+  const state = { cur: 0, playing: false, t: 0, rpm: 33, pitch: 0, vol: .7, crate: 'all', q: '' };
+  let swapping = false;
+
+  const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const rate = () => 1 + state.pitch / 100;
+
+  /* ---------- Web Audio: a generative lo-fi band ---------- */
+  const SCALES = {
+    ionian: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], aeolian: [0, 2, 3, 5, 7, 8, 10],
+    mixolydian: [0, 2, 4, 5, 7, 9, 10], lydian: [0, 2, 4, 6, 7, 9, 11]
+  };
+  const A = { ctx: null, master: null, bus: null, timer: null, nextT: 0, step: 0, crk: null, noise: null, dly: null };
+
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  // deterministic "random": same (a,b) always gives the same 0..1 number
+  function hash(a, b) {
+    let h = (a * 374761393 + b * 668265263) | 0;
+    h = (h ^ (h >>> 13)) * 1274126177 | 0;
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  // scale degree (0 = tonic, 7 = octave up) -> MIDI note
+  function degMidi(tr, d) {
+    const o = Math.floor(d / 7), i = d - o * 7;
+    return tr.root + SCALES[tr.mode][i] + 12 * o;
+  }
+
+  function ensureCtx() {
+    if (!A.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      A.ctx = new AC();
+      A.master = A.ctx.createGain();
+      A.master.gain.value = state.vol * state.vol * .9;
+      A.master.connect(A.ctx.destination);
+      const sr = A.ctx.sampleRate;
+      // one second of white noise for drums
+      A.noise = A.ctx.createBuffer(1, sr, sr);
+      const n = A.noise.getChannelData(0);
+      for (let i = 0; i < sr; i++) n[i] = Math.random() * 2 - 1;
+      // five seconds of vinyl crackle: faint hiss + random pops
+      A.crkBuf = A.ctx.createBuffer(1, sr * 5, sr);
+      const c = A.crkBuf.getChannelData(0);
+      for (let i = 0; i < c.length; i++) {
+        c[i] += (Math.random() * 2 - 1) * .006;
+        if (Math.random() < .0004) {
+          const amp = (Math.random() * .45 + .15) * (Math.random() < .5 ? -1 : 1);
+          for (let k = 0; k < 40 && i + k < c.length; k++) c[i + k] += amp * Math.exp(-k / 6) * (k % 2 ? -.6 : 1);
+        }
+      }
+    }
+    if (A.ctx.state === 'suspended') A.ctx.resume();
+    return true;
+  }
+
+  function tone(f, t, dur, o) {
+    const c = A.ctx, osc = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter();
+    osc.type = o.type || 'triangle';
+    osc.frequency.value = f;
+    osc.detune.value = (Math.random() - .5) * 14;
+    lp.type = 'lowpass'; lp.frequency.value = o.cut || 1800;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(o.gain, t + (o.attack || .02));
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    osc.connect(lp); lp.connect(g); g.connect(A.bus);
+    if (o.send) { const s = c.createGain(); s.gain.value = o.send; g.connect(s); s.connect(A.dly); }
+    osc.start(t); osc.stop(t + dur + .05);
+  }
+  function kick(t) {
+    const c = A.ctx, osc = c.createOscillator(), g = c.createGain();
+    osc.frequency.setValueAtTime(130, t);
+    osc.frequency.exponentialRampToValueAtTime(42, t + .13);
+    g.gain.setValueAtTime(.3, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .28);
+    osc.connect(g); g.connect(A.bus); osc.start(t); osc.stop(t + .3);
+  }
+  function hit(t, dur, type, freq, gain) {
+    const c = A.ctx, src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = A.noise; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(gain, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(A.bus);
+    src.start(t, Math.random() * .5); src.stop(t + dur + .02);
+  }
+
+  // schedule everything that happens on one 16th-note step
+  function playStep(tr, s, t, sd, r) {
+    const bar = Math.floor(s / 16), p = s % 16, deg = tr.prog[bar % tr.prog.length];
+    const F = m => mtof(m) * r;
+    const swing = (p % 2) ? sd * tr.sw : 0;
+    if (p === 0) {                                   // chord on the downbeat
+      [0, 2, 4, 6].forEach((o, i) => {
+        tone(F(degMidi(tr, deg + o) + 12), t + i * .014, sd * 15, { type: 'triangle', gain: .042, attack: .05, cut: 1500, send: .25 });
+      });
+      tone(F(degMidi(tr, deg + 4) + 24), t, sd * 10, { type: 'sine', gain: .012, attack: .1, cut: 2200 });
+    }
+    if (p === 0 || p === 10) tone(F(degMidi(tr, deg) - 12), t, sd * 6, { type: 'sine', gain: .17, attack: .012, cut: 420 });
+    if (p === 0 || p === 8 || (p === 10 && hash(tr.seed + bar, 3) < .4)) kick(t);
+    if (p === 4 || p === 12) hit(t, .16, 'bandpass', 1700, .05);
+    if (p % 2 === 0) hit(t + swing, .05, 'highpass', 6500, .012 + hash(s, tr.seed) * .012);
+    // melody: phrased by bar, picked from the chord tones and neighbours
+    if (hash(tr.seed, bar) > .22 && hash(tr.seed + bar, p + 40) < tr.dens * ((p % 2) ? .35 : 1)) {
+      const pick = [0, 2, 4, 1, 3, 5, 7][Math.floor(hash(bar + 7, p + tr.seed) * 7)];
+      tone(F(degMidi(tr, deg + pick + 7)), t + swing, sd * 5, { type: 'sine', gain: .07, attack: .008, cut: 2600, send: .5 });
+    }
+  }
+  function schedule() {
+    const tr = TRACKS[state.cur], sd = 60 / tr.bpm / 4 / rate();
+    while (A.nextT < A.ctx.currentTime + .35) {
+      playStep(tr, A.step, A.nextT, sd, rate());
+      A.step++; A.nextT += sd;
+    }
+  }
+  function seekAudio() {                              // snap to the bar that matches state.t
+    const tr = TRACKS[state.cur], stepLen = 60 / tr.bpm / 4;
+    A.step = Math.floor(state.t / stepLen / 16) * 16;
+    A.nextT = A.ctx.currentTime + .06;
+  }
+  function startAudio() {
+    if (!ensureCtx()) return;
+    stopAudio();
+    const c = A.ctx, tr = TRACKS[state.cur];
+    A.bus = c.createGain();
+    A.bus.gain.setValueAtTime(0, c.currentTime);
+    A.bus.gain.linearRampToValueAtTime(1, c.currentTime + .9);
+    const tone1 = c.createBiquadFilter(); tone1.type = 'lowpass'; tone1.frequency.value = 3400;
+    A.bus.connect(tone1); tone1.connect(A.master);
+    // feedback echo for the melody
+    A.dly = c.createDelay(1); A.dly.delayTime.value = 60 / tr.bpm * .75;
+    const fb = c.createGain(); fb.gain.value = .38;
+    const dl = c.createBiquadFilter(); dl.type = 'lowpass'; dl.frequency.value = 1600;
+    A.dly.connect(dl); dl.connect(fb); fb.connect(A.dly); dl.connect(A.bus);
+    // crackle layer
+    A.crk = c.createBufferSource(); A.crk.buffer = A.crkBuf; A.crk.loop = true;
+    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1200;
+    const cg = c.createGain(); cg.gain.value = .3;
+    A.crk.connect(hp); hp.connect(cg); cg.connect(A.bus); A.crk.start();
+    seekAudio();
+    schedule();
+    A.timer = setInterval(schedule, 90);
+  }
+  function stopAudio() {
+    clearInterval(A.timer); A.timer = null;
+    if (A.bus && A.ctx) {
+      const b = A.bus, k = A.crk, d = A.dly, now = A.ctx.currentTime;
+      b.gain.cancelScheduledValues(now);
+      b.gain.setTargetAtTime(0, now, .05);
+      setTimeout(() => { try { k && k.stop(); } catch (e) {} try { b.disconnect(); d && d.disconnect(); } catch (e) {} }, 400);
+      A.bus = A.crk = A.dly = null;
+    }
+  }
+
+  /* ---------- UI: rendering ---------- */
+  const deck = $('#deckEl'), spin = $('#spin'), slider = $('#slider'), root = document.documentElement;
+  function visible() {
+    const crate = CRATES.find(c => c.id === state.crate);
+    const q = state.q.trim().toLowerCase();
+    return crate.ids.filter(i => !q || (TRACKS[i].t + ' ' + TRACKS[i].a).toLowerCase().includes(q));
+  }
+  function renderCrates() {
+    $('#crates').innerHTML = CRATES.map(c =>
+      `<li><button class="crate" data-c="${c.id}" aria-pressed="${c.id === state.crate}">${c.name}<span>${String(c.ids.length).padStart(2, '0')}</span></button></li>`).join('');
+  }
+  function renderList() {
+    const v = visible();
+    const row = i => {
+      const tr = TRACKS[i];
+      return `<li><button class="trk" data-i="${i}" aria-current="${i === state.cur}"><span><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="eq" aria-hidden="true"><s></s><s></s><s></s></span></span><span><b>${tr.t}</b><i>${tr.a}</i></span><span class="d">${fmt(tr.d)}</span></button></li>`;
+    };
+    const side = (name, lo, hi) => {
+      const items = v.filter(i => i >= lo && i <= hi);
+      return items.length ? `<h3 class="h3">${name}</h3><ul class="tl">${items.map(row).join('')}</ul>` : '';
+    };
+    $('#tl').innerHTML = (side('Side A', 0, 2) + side('Side B', 3, 5)) || '<p class="empty">No records match that search. Try a different crate or clear the field.</p>';
+  }
+  function paintTrack() {
+    const tr = TRACKS[state.cur], L = LABELS[tr.lab], side = state.cur < 3 ? 'A' : 'B';
+    $('#label').style.setProperty('--lab', L.lab);
+    $('#label').style.setProperty('--labInk', L.ink);
+    $('#lTitle').textContent = tr.t; $('#lSide').textContent = side;
+    $('#nowT').textContent = tr.t; $('#nowA').textContent = tr.a;
+    $('#sideTag').textContent = 'Side ' + side + ' · Track ' + (state.cur + 1);
+    $('#tTot').textContent = fmt(tr.d);
+    $('#noteHd').textContent = 'About track ' + (state.cur + 1) + ' · ' + tr.t;
+    $('#noteTx').textContent = tr.note;
+    renderList(); ui();
+  }
+  function ui() {
+    const tr = TRACKS[state.cur], f = Math.min(1, state.t / tr.d);
+    $('#tCur').textContent = fmt(state.t);
+    const seek = $('#seek');
+    seek.value = Math.round(f * 1000);
+    seek.style.setProperty('--p', (f * 100) + '%');
+    seek.setAttribute('aria-valuetext', fmt(state.t) + ' of ' + fmt(tr.d));
+    deck.style.setProperty('--a', (22 + f * 10).toFixed(2) + 'deg');   // needle creeps inward as the record plays
+    const txt = state.playing ? 'Now spinning' : 'Needle up';
+    $('#stateTxt').textContent = txt; $('#pillTxt').textContent = txt;
+  }
+
+  /* ---------- UI: behaviour ---------- */
+  function setDur() {
+    // keep the record at the same angle when the speed changes (no visual jump)
+    const a = spin.getAnimations()[0];
+    const prog = a ? (a.effect.getComputedTiming().progress || 0) : 0;
+    const dur = 60 / state.rpm / rate();
+    root.style.setProperty('--dur', dur.toFixed(4) + 's');
+    if (a) a.currentTime = prog * dur * 1000;
+    $('#lMeta').innerHTML = state.rpm === 33 ? '33&#8531; RPM' : '45 RPM';
+  }
+  function setPlaying(on) {
+    if (on) { if (!ensureCtx()) {} }
+    state.playing = on;
+    deck.classList.toggle('on', on);
+    document.body.classList.toggle('live', on);
+    if (on) startAudio(); else stopAudio();
+    ui();
+  }
+  async function swapTo(i, forcePlay) {
+    if (swapping) return;
+    swapping = true;
+    const resume = forcePlay || state.playing;
+    ensureCtx();
+    setPlaying(false);
+    deck.classList.add('lift');
+    if (!reduce) await slider.animate(
+      [{ transform: 'translateX(0) rotate(0deg)', opacity: 1 }, { transform: 'translateX(-115%) rotate(-12deg)', opacity: 0 }],
+      { duration: 380, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' }).finished.catch(() => {});
+    state.cur = i; state.t = 0; paintTrack();
+    if (!reduce) await slider.animate(
+      [{ transform: 'translateX(70%) rotate(10deg)', opacity: 0 }, { transform: 'translateX(0) rotate(0deg)', opacity: 1 }],
+      { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }).finished.catch(() => {});
+    slider.getAnimations().forEach(a => a.cancel());
+    deck.classList.remove('lift');
+    swapping = false;
+    if (resume) setPlaying(true);
+  }
+  function step(dir) {
+    const v = visible();
+    if (!v.length) return;
+    let k = v.indexOf(state.cur);
+    k = k < 0 ? 0 : (k + dir + v.length) % v.length;
+    swapTo(v[k]);
+  }
+
+  let last = performance.now();
+  setInterval(() => {                                 // simulated clock: runs only while playing
+    const now = performance.now(), dt = Math.min(1, (now - last) / 1000); last = now;
+    if (!state.playing || swapping) return;
+    state.t += dt * rate();
+    if (state.t >= TRACKS[state.cur].d) { step(1); return; }
+    ui();
+  }, 100);
+
+  document.addEventListener('pointerdown', ensureCtx, { once: true });
+  $('#play').addEventListener('click', () => setPlaying(!state.playing));
+  $('#prev').addEventListener('click', () => { if (state.t > 3) { state.t = 0; if (state.playing) seekAudio(); ui(); } else step(-1); });
+  $('#next').addEventListener('click', () => step(1));
+  $('#seek').addEventListener('input', e => {
+    state.t = e.target.value / 1000 * TRACKS[state.cur].d;
+    if (state.playing && A.ctx) seekAudio();
+    ui();
+  });
+  $('#vol').addEventListener('input', e => {
+    state.vol = e.target.value / 100;
+    $('#volOut').textContent = e.target.value;
+    $('#vol').style.setProperty('--p', e.target.value + '%');
+    if (A.master) A.master.gain.setTargetAtTime(state.vol * state.vol * .9, A.ctx.currentTime, .03);
+  });
+  function setRpm(v) {
+    state.rpm = v;
+    $('#r33').setAttribute('aria-pressed', v === 33);
+    $('#r45').setAttribute('aria-pressed', v === 45);
+    setDur();
+  }
+  $('#r33').addEventListener('click', () => setRpm(33));
+  $('#r45').addEventListener('click', () => setRpm(45));
+  function setPitch(v) {
+    state.pitch = v;
+    $('#pitchOut').textContent = (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+    $('#pitch').value = v;
+    $('#pitch').style.setProperty('--p', ((v + 8) / 16 * 100) + '%');
+    setDur();
+  }
+  $('#pitch').addEventListener('input', e => setPitch(parseFloat(e.target.value)));
+  $('#pitchReset').addEventListener('click', () => setPitch(0));
+
+  $('#tl').addEventListener('click', e => {
+    const b = e.target.closest('.trk'); if (!b) return;
+    const i = +b.dataset.i;
+    if (i === state.cur) setPlaying(!state.playing); else swapTo(i, true);
+  });
+  $('#crates').addEventListener('click', e => {
+    const b = e.target.closest('.crate'); if (!b) return;
+    state.crate = b.dataset.c; renderCrates(); renderList();
+  });
+  $('#q').addEventListener('input', e => { state.q = e.target.value; renderList(); });
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); setPlaying(!state.playing); }
+  });
+
+  /* ---------- boot ---------- */
+  renderCrates(); paintTrack(); setDur();
+  $('#vol').style.setProperty('--p', '70%');
+  $('#pitch').style.setProperty('--p', '50%');
+})();
+</script>
+<script>window.HOWTO={
+title:"Vinyl Record Player",
+en:"Vinyl Turntable — Groove Room",
+oneLine:"A warm cream, paper-like interface with a record player drawn in pure CSS. The record spins and the tonearm drops the needle. When you press play, the browser synthesizes lo-fi music and vinyl crackle live with Web Audio.",
+structure:[
+{name:"Top bar header.top",desc:"The Groove Room brand (a small round record logo), three anchor links, and a status pill on the right (a red light turns on and the text changes to Now spinning while playing)."},
+{name:"Headline .hero",desc:"A huge serif headline, Put a record on., with a short description. Two columns on desktop, stacked on phones."},
+{name:"Left column .rail (Crates)",desc:"A search box and 4 record crates (buttons). Clicking a crate or typing text filters the tracks on the right."},
+{name:"Center .stage: record player .deck",desc:"A wood-grain base, a platter (with a strobe-dot ring), a vinyl record with grooves and shine, a center label (shows the track name), a tonearm (counterweight, tube, headshell, pivot), a nameplate and a power light. Everything is drawn with CSS. No images."},
+{name:"Center .stage: control panel .console",desc:"The current track and time, a draggable progress bar, previous / play-pause / next, volume, a 33/45 speed switch and a pitch slider."},
+{name:"Right column .tracks (track list)",desc:"Six made-up tracks split into Side A / Side B, showing title, artist and length. The current track is color-inverted, and small bouncing equalizer bars appear while playing."},
+{name:"Liner notes",desc:"A CSS-made album cover (rays, sun and hills) with half a record peeking out from behind it. On the right are the text, a credits table, and an About track card that changes with the current track."},
+{name:"Pressing spec cards + footer",desc:"Three spec cards (180g, limited numbered, download code) and a footer. The footer has 104px of space at the bottom to stay clear of floating buttons."}
+],
+colors:[
+{name:"Cream base",hex:"#F0E2C8",use:"Page background, input and button backgrounds"},
+{name:"Paper white",hex:"#FBF3E2",use:"Panel background"},
+{name:"Ink black",hex:"#1A1512",use:"Text, 2px outlines, hard shadows, the vinyl"},
+{name:"Record label red",hex:"#C8452E",use:"Play button, progress fill, accent text, labels"},
+{name:"Brass",hex:"#D9A441",use:"Slider knobs, nameplate, headshell, small text on the current track, Liner hint card"},
+{name:"Wood",hex:"#6B3F22",use:"Wood grain of the player base"},
+{name:"Dark wood",hex:"#4A2A15",use:"Dark gradient corners of the base"},
+{name:"Brown-gray",hex:"#6E5C47",use:"Secondary text"},
+{name:"Fine-line beige",hex:"#CDB993",use:"Dividers and dashed lines"},
+{name:"Label white",hex:"#FFF8EC",use:"Text on the red label and play button"},
+{name:"Steel gray / steel light",hex:"#9A9388 / #F4EFE3",use:"Tonearm metal, pivot, platter marks"}
+],
+fonts:[
+{role:"Headings / track names",family:"Fraunces (500/700/italic)",use:"Big headlines, track names and record label text, with the serif feel of a vintage record sleeve"},
+{role:"Body",family:"DM Sans (400/500/700)",use:"Description paragraphs, buttons, search box"},
+{role:"Labels / numbers",family:"IBM Plex Mono (400/500)",use:"Uppercase small labels, time, length and speed, like the small print on the back of a record"}
+],
+scale:[
+"Main headline: clamp(46px, 8vw, 104px), line height 0.92, letter spacing -0.025em. Liner headline: clamp(36px, 5vw, 60px)",
+"Body 16px / 1.55. Intro text 21px Fraunces. Secondary text 14px",
+"Monospace small labels: 11px, all caps, letter spacing 0.14–0.16em",
+"Spacing is based on 8px: panel padding 16–22px, block gap 28px, 72px above the Liner section",
+"All sizes inside the player use cqw (1% of the player width), so the whole machine scales proportionally with its width",
+"Borders are always 2px ink black, hard shadow 5px 5px 0 (no blur), corner radius 8–14px",
+"Footer bottom padding 104px to stay clear of floating buttons outside the page"
+],
+techniques:[
+{title:"Draw record grooves with repeating-radial-gradient",why:"Repeating thin concentric rings are the grooves. Add a few darker rings as gaps between tracks. Finally lay a non-spinning conic gradient on top as the shine.",code:`.record{position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle,transparent 0 36%,rgba(0,0,0,.65) 36.4% 37.2%,transparent 37.6% 64%,rgba(0,0,0,.7) 64.4% 65.1%,transparent 65.5% 90%,rgba(0,0,0,.7) 90.4% 91%,transparent 91.4%),
+    repeating-radial-gradient(circle at 50% 50%,#0c0b0a 0 1px,#1d1b19 1px 2px,#121110 2px 3px)}
+.sheen{position:absolute;inset:1.6cqw;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 25deg,transparent 0 8%,rgba(255,240,220,.26) 14%,transparent 22% 52%,rgba(255,240,220,.2) 64%,transparent 72%)}`},
+{title:"Toggle spinning with animation-play-state",why:"The animation always exists. It is just paused or running. When paused, the record stays at its current angle, and playing again continues from there instead of restarting.",code:`.spin{width:100%;height:100%;border-radius:50%;position:relative;
+  animation:spin var(--dur) linear infinite;animation-play-state:paused}
+.deck.on .spin{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}`},
+{title:"Control speed with a CSS variable (33 / 45 RPM + pitch)",why:"Seconds per turn = 60 ÷ RPM ÷ pitch multiplier. Write the result into --dur and the CSS animation automatically uses the new speed.",code:`function setDur() {
+  // keep the record at the same angle when the speed changes (no visual jump)
+  const a = spin.getAnimations()[0];
+  const prog = a ? (a.effect.getComputedTiming().progress || 0) : 0;
+  const dur = 60 / state.rpm / rate();
+  root.style.setProperty('--dur', dur.toFixed(4) + 's');
+  if (a) a.currentTime = prog * dur * 1000;
+  $('#lMeta').innerHTML = state.rpm === 33 ? '33&#8531; RPM' : '45 RPM';
+}`},
+{title:"Tonearm: transform-origin at the pivot, rotation angle = needle drop",why:"Put the rotation center at the pivot at the top of the arm. The angle decides which ring of the record the needle sweeps over. On pause it returns to 0 degrees. When switching records, add the lift class so it raises first.",code:`.arm{position:absolute;left:86cqw;top:8cqw;width:0;height:0;transform-origin:0 0;
+  transform:rotate(var(--rest));
+  transition:transform 1.1s cubic-bezier(.5,0,.2,1),filter 1.1s;
+  filter:drop-shadow(1.4cqw 2cqw 1.2cqw rgba(0,0,0,.35))}
+.deck.on:not(.lift) .arm{transform:rotate(var(--a));filter:drop-shadow(.4cqw .6cqw .5cqw rgba(0,0,0,.45))}
+/* JS: the needle creeps inward as the record plays */
+deck.style.setProperty('--a', (22 + f * 10).toFixed(2) + 'deg');`},
+{title:"Live Web Audio synthesis: deterministic randomness + chords / melody / drums",why:"A hash function makes the same bar always play the same notes, so the music stays consistent after dragging the progress bar. Each note is an oscillator plus a filter plus a volume envelope.",code:`function hash(a, b) {
+  let h = (a * 374761393 + b * 668265263) | 0;
+  h = (h ^ (h >>> 13)) * 1274126177 | 0;
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+function tone(f, t, dur, o) {
+  const c = A.ctx, osc = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter();
+  osc.type = o.type || 'triangle';
+  osc.frequency.value = f;
+  lp.type = 'lowpass'; lp.frequency.value = o.cut || 1800;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(o.gain, t + (o.attack || .02));
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  osc.connect(lp); lp.connect(g); g.connect(A.bus);
+  osc.start(t); osc.stop(t + dur + .05);
+}`},
+{title:"Draggable progress bar + simulated time",why:"The progress bar is just a range input. Dragging rewrites the simulated time, and the CSS variable --p controls the red fill. A 100ms timer advances time only while playing.",code:`let last = performance.now();
+setInterval(() => {
+  const now = performance.now(), dt = Math.min(1, (now - last) / 1000); last = now;
+  if (!state.playing || swapping) return;
+  state.t += dt * rate();
+  if (state.t >= TRACKS[state.cur].d) { step(1); return; }
+  ui();
+}, 100);
+$('#seek').addEventListener('input', e => {
+  state.t = e.target.value / 1000 * TRACKS[state.cur].d;
+  if (state.playing && A.ctx) seekAudio();
+  ui();
+});`},
+{title:"Record-swap animation: Web Animations API slides out, then in",why:"The old record slides left and fades out. After the label is swapped, the new record slides back in from the right. await chains the two animations in order.",code:`if (!reduce) await slider.animate(
+  [{ transform: 'translateX(0) rotate(0deg)', opacity: 1 }, { transform: 'translateX(-115%) rotate(-12deg)', opacity: 0 }],
+  { duration: 380, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' }).finished.catch(() => {});
+state.cur = i; state.t = 0; paintTrack();
+if (!reduce) await slider.animate(
+  [{ transform: 'translateX(70%) rotate(10deg)', opacity: 0 }, { transform: 'translateX(0) rotate(0deg)', opacity: 1 }],
+  { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }).finished.catch(() => {});`}
+],
+steps:[
+"Write the HTML skeleton first: header, hero, a three-column app (Crates on the left, player and console in the middle, track list on the right), Liner notes and footer. Load Fraunces / DM Sans / IBM Plex Mono.",
+"Define cream, ink black, red, brass and wood variables on :root, and set the body background color explicitly. Give every panel a 2px ink-black outline and a 5px hard shadow for a printed-paper feel.",
+"Draw the player: set container-type:inline-size on .deck and use cqw for every size inside. Make the wood base and round platter first, then the vinyl (groove gradient + a non-spinning shine layer) and the center label.",
+"Draw the tonearm: absolutely position the pivot, counterweight, tube and headshell separately. Set transform-origin:0 0 on .arm and use rotate to lift it and drop the needle.",
+"Add animation: @keyframes spin + animation-play-state:paused. When .deck gets the on class, switch to running, and rotate the tonearm to the --a angle at the same time.",
+"Write the JS state and track data. Render the track list, crates and search filter. When a track is clicked, use the Web Animations API for the slide-out, slide-in record swap.",
+"Build the console: play/pause, previous/next, a draggable progress bar (range + --p fill), volume, a 33/45 switch and a pitch slider. Change the spin speed through --dur.",
+"Write the synth with Web Audio: oscillator + low-pass + volume envelope for chords, bass and melody, noise for drums, and a looping buffer for vinyl crackle. Schedule notes 0.35 seconds ahead with a timer. Fade out and disconnect on pause.",
+"Finish up: the CSS cover for Liner notes, the spec cards, stacking on narrow screens, prefers-reduced-motion, keyboard focus styles, and 104px at the bottom of the footer."
+],
+prompt:"Please build a single-file HTML music web page called Vinyl Record Player, with the brand Groove Room. Use a warm cream #F0E2C8 background, ink black #1A1512, record label red #C8452E and brass #D9A441. Fonts: Fraunces + DM Sans + IBM Plex Mono. Panels have a 2px ink-black outline and a 5px hard shadow. Three-column layout: on the left, record crates (playlists) and a search box. In the middle, a large record player drawn in pure CSS (wood-grain base, platter, a vinyl with grooves made by repeating-radial-gradient and a conic-gradient shine, a center label showing the track name, and a tonearm that swings onto the record when playing and lifts when paused, with transform-origin at the pivot). On the right, a list of 6 made-up tracks. Clicking a track switches to it with a slide-out, slide-in record-swap animation. The console has play/pause, previous/next, a draggable progress bar (simulated time), volume, a 33/45 speed switch (changes the spin duration through a CSS variable) and a pitch slider. After you press play, use the Web Audio API to synthesize lo-fi chords and melody for each song, with a different mode and tempo per song, plus vinyl crackle on top. The volume slider controls gain, and pausing stops cleanly. Below is a Liner notes section with a CSS-generated album cover and a credits table. It must be responsive (no horizontal scroll at 400px), support prefers-reduced-motion, show keyboard focus, and leave 80px or more of space at the bottom of the footer."
+};</script><script src="howto.js"></script>
+</body>
+</html>

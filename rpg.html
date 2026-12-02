@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip's Village</title>
+<meta name="description" content="Portfolio of Pip, a front-end developer, told as a tiny walkable pixel village.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --k:#14122b; --G:#2f6b3a; --g:#4f9a4a; --W:#3b6fd1; --w:#8ec3f5;
+  --p:#d9b573; --P:#a97d48; --r:#c4473a; --c:#f6ecd2; --s:#f2b98c;
+  --b:#2f58c0; --y:#f2c744;
+  --px:'Press Start 2P',monospace; --vt:'VT323',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background-color:#14122b; color:var(--c);
+  background-image:radial-gradient(rgba(142,195,245,.35) 1px,transparent 1.5px);
+  background-size:28px 28px;
+  font-family:var(--vt); font-size:22px; line-height:1.3;
+  padding-bottom:80px; overflow-x:hidden;
+}
+a{color:var(--y)}
+:focus-visible{outline:3px solid var(--y); outline-offset:3px}
+.wrap{max-width:860px; margin:0 auto; padding:0 16px}
+
+/* title bar */
+.bar{padding:28px 0 8px; text-align:center}
+.bar h1{
+  font-family:var(--px); font-weight:400; margin:0;
+  font-size:clamp(18px,5.4vw,38px); line-height:1.2; letter-spacing:.04em;
+  color:var(--y); text-shadow:3px 3px 0 var(--r),6px 6px 0 var(--k);
+}
+.bar .sub{font-family:var(--px); font-size:clamp(7px,1.9vw,10px); line-height:1.9; color:var(--w); margin:16px 0 0}
+.bar nav{margin-top:12px; font-size:20px}
+.bar nav a{margin:0 8px}
+
+/* game frame */
+.stage{padding:18px 12px 0}
+.bezel{
+  max-width:784px; margin:0 auto; background:var(--k);
+  border:8px solid var(--b);
+  box-shadow:0 0 0 4px var(--k),0 0 0 8px var(--c),0 0 0 12px var(--k),12px 14px 0 12px rgba(0,0,0,.35);
+}
+.frame{position:relative; aspect-ratio:4/3; container-type:inline-size; background:var(--g); outline-offset:-6px}
+.frame canvas{display:block; width:100%; height:100%; image-rendering:pixelated; image-rendering:crisp-edges; image-rendering:pixelated}
+.tag{
+  position:absolute; transform:translateX(-50%); pointer-events:none; white-space:nowrap;
+  font-family:var(--px); font-size:clamp(5px,1.9cqw,13px); line-height:1;
+  background:var(--k); color:var(--c); padding:.35em .5em .3em; border:1px solid var(--c);
+}
+
+/* dialog */
+.dlg{
+  position:absolute; left:3%; right:3%; bottom:4%;
+  background:var(--k); color:var(--c); border:.5cqw solid var(--b); min-width:0;
+  box-shadow:inset 0 0 0 3px var(--c),0 0 0 3px var(--k);
+  padding:2.4cqw 3cqw 2.4cqw; font-family:var(--px);
+  font-size:clamp(8px,2.5cqw,13px); line-height:1.9; cursor:pointer;
+}
+.dlg[hidden],.menu[hidden]{display:none}
+.dlg .who{
+  position:absolute; left:2.5cqw; top:0; transform:translateY(-135%);
+  background:var(--k); color:var(--y); border:2px solid var(--b); padding:.4em .7em .3em; font-size:.85em; line-height:1.4;
+}
+.dlg .txt{margin:0; min-height:calc(1.9em*3); white-space:normal; overflow-wrap:anywhere}
+.dlg .more{
+  position:absolute; right:2.6cqw; bottom:1.7cqw; width:0; height:0; visibility:hidden;
+  border:.55em solid transparent; border-top:.7em solid var(--y); border-bottom:0;
+}
+.dlg.done .more{visibility:visible; animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.menu{
+  position:absolute; right:0; bottom:100%; margin-bottom:.9em; min-width:46%;
+  background:var(--k); border:.5cqw solid var(--b); box-shadow:inset 0 0 0 3px var(--c),0 0 0 3px var(--k);
+  padding:1.6cqw 3cqw; display:grid; gap:.2em;
+}
+.menu button{
+  appearance:none; background:none; border:0; color:var(--c); font:inherit; text-align:left;
+  padding:.35em 0 .35em 1.5em; position:relative; cursor:pointer;
+}
+.menu button::before{
+  content:""; position:absolute; left:0; top:50%; margin-top:-.5em; width:0; height:0; visibility:hidden;
+  border:.5em solid transparent; border-left:.7em solid var(--y); border-right:0;
+}
+.menu button.sel{color:var(--y)}
+.menu button.sel::before{visibility:visible}
+
+/* control panel */
+.panel{
+  max-width:784px; margin:30px auto 0; background:var(--k); border:4px solid var(--b);
+  box-shadow:0 0 0 4px var(--k),0 0 0 6px var(--c),8px 8px 0 6px rgba(0,0,0,.35);
+  padding:16px; display:grid; gap:14px;
+}
+.hint{font-family:var(--px); font-size:clamp(7px,1.9vw,10px); line-height:1.9; color:var(--y); margin:0; min-height:3.8em; display:flex; align-items:center}
+.row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
+.btns{display:flex; gap:10px; flex-wrap:wrap}
+.pxb{
+  appearance:none; font-family:var(--px); font-size:10px; line-height:1; color:var(--k); background:var(--c);
+  border:3px solid var(--k); box-shadow:0 0 0 3px var(--c),0 6px 0 3px var(--P); padding:12px 12px 10px; cursor:pointer; margin:3px 3px 8px;
+  min-height:44px; touch-action:manipulation;
+}
+.pxb:active,.pxb.down{transform:translateY(4px); box-shadow:0 0 0 3px var(--c),0 2px 0 3px var(--P)}
+.pxb[aria-pressed="true"]{background:var(--y)}
+.keys{font-size:19px; line-height:1.5; color:var(--c); margin:0}
+.keys kbd{font-family:var(--px); font-size:9px; background:var(--b); color:var(--c); padding:3px 5px 2px; border:2px solid var(--c); margin:0 2px}
+.pad{display:none; grid-template-columns:auto 1fr; align-items:center; gap:16px; justify-content:space-between}
+.dpad{display:grid; grid-template-columns:repeat(3,56px); grid-template-rows:repeat(3,56px); gap:4px}
+.dpad .pxb,.ab .pxb{margin:0; width:56px; height:56px; padding:0; display:grid; place-items:center; user-select:none; -webkit-user-select:none; touch-action:none}
+.dpad .up{grid-column:2; grid-row:1} .dpad .left{grid-column:1; grid-row:2} .dpad .right{grid-column:3; grid-row:2} .dpad .down{grid-column:2; grid-row:3}
+.dpad .mid{grid-column:2; grid-row:2; background:var(--b); border:3px solid var(--k)}
+.tri{width:0; height:0; border:9px solid transparent; display:block}
+.tri.u{border-top:0; border-bottom:14px solid var(--k)} .tri.d{border-bottom:0; border-top:14px solid var(--k)}
+.tri.l{border-left:0; border-right:14px solid var(--k)} .tri.r{border-right:0; border-left:14px solid var(--k)}
+.ab{display:flex; gap:14px; align-items:flex-end; justify-content:flex-end}
+.ab .pxb{width:68px; height:68px; border-radius:50%; font-size:16px; padding-top:4px}
+.ab .pxb.a{background:var(--r); color:var(--c)} .ab .pxb.b{background:var(--w); margin-bottom:22px}
+@media (pointer:coarse),(max-width:760px){ .pad{display:grid} .keys .desk{display:none} }
+
+/* classic page */
+.classic{margin-top:56px}
+.classic>h2{font-family:var(--px); font-weight:400; font-size:clamp(12px,3.4vw,18px); color:var(--y); margin:0 0 6px; line-height:1.5}
+.classic>p.lead{margin:0 0 22px; color:var(--w)}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:22px}
+.card{background:var(--c); color:var(--k); border:4px solid var(--k); box-shadow:0 0 0 4px var(--b),8px 8px 0 4px rgba(0,0,0,.35)}
+.card h3{margin:0; font-family:var(--px); font-weight:400; font-size:11px; letter-spacing:.06em; line-height:1.6; background:var(--b); color:var(--c); padding:12px 14px 10px; border-bottom:4px solid var(--k)}
+.card .in{padding:12px 16px 16px}
+.card p{margin:0 0 10px}
+.card ul{margin:0; padding:0; list-style:none}
+.card li{padding:6px 0; border-top:2px dashed var(--P)}
+.card li:first-child{border-top:0}
+.card a{color:var(--b); text-decoration-thickness:2px; text-underline-offset:3px}
+.card a:hover{background:var(--y); color:var(--k)}
+.card b{font-weight:400; color:var(--r)}
+footer{margin-top:56px; text-align:center; font-family:var(--px); font-size:8px; line-height:2.2; color:var(--w)}
+@media (max-width:480px){
+  body{font-size:21px}
+  .stage{padding:14px 4px 0}
+  .bezel{border-width:6px}
+  .panel{padding:12px}
+  .dpad{grid-template-columns:repeat(3,52px); grid-template-rows:repeat(3,52px)}
+  .dpad .pxb{width:52px; height:52px}
+  .ab .pxb{width:62px; height:62px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dlg.done .more{animation:none}
+  .pxb{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <h1>PIP'S VILLAGE</h1>
+    <p class="sub">PIP · FRONT-END DEVELOPER · LV 29<br>WALK AROUND TO READ MY PORTFOLIO</p>
+    <nav aria-label="Page"><a href="#classic">Skip to the plain-page version</a></nav>
+  </header>
+</div>
+
+<main>
+<div class="stage">
+  <div class="bezel">
+    <div class="frame" id="frame" tabindex="0" aria-label="Pip's Village game. Arrow keys or WASD to walk, Space or Enter to talk.">
+      <canvas id="cv" width="256" height="192" role="img" aria-label="A top-down pixel village with a house, workshop, post office, library, a pond and a villager named Mo. The same content is listed below the game."></canvas>
+      <div class="dlg" id="dlg" hidden>
+        <div class="who" id="dlgWho">HOUSE</div>
+        <p class="txt" id="dlgText"></p>
+        <span class="more" id="dlgMore" aria-hidden="true"></span>
+        <div class="menu" id="menu" hidden role="menu"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel" aria-label="Controls">
+    <p class="hint" id="hint" role="status">WALK TO A DOOR, OR TALK TO MO</p>
+    <div class="row">
+      <div class="btns">
+        <button class="pxb" id="btnNight" type="button" aria-pressed="false">NIGHT [N]</button>
+        <button class="pxb" id="btnSnd" type="button" aria-pressed="false">SOUND: OFF [M]</button>
+      </div>
+      <p class="keys"><span class="desk"><kbd>WASD</kbd><kbd>ARROWS</kbd> move &nbsp;</span><kbd>SPACE</kbd><kbd>ENTER</kbd> talk / next &nbsp;<kbd>ESC</kbd> close</p>
+    </div>
+    <div class="pad" aria-label="On-screen controls">
+      <div class="dpad">
+        <button class="pxb up" data-k="up" type="button" aria-label="Up"><i class="tri u"></i></button>
+        <button class="pxb left" data-k="left" type="button" aria-label="Left"><i class="tri l"></i></button>
+        <span class="mid" aria-hidden="true"></span>
+        <button class="pxb right" data-k="right" type="button" aria-label="Right"><i class="tri r"></i></button>
+        <button class="pxb down" data-k="down" type="button" aria-label="Down"><i class="tri d"></i></button>
+      </div>
+      <div class="ab">
+        <button class="pxb b" data-k="B" type="button" aria-label="B button, close">B</button>
+        <button class="pxb a" data-k="A" type="button" aria-label="A button, talk or next">A</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="classic" id="classic" aria-labelledby="clTitle">
+    <h2 id="clTitle">THE PLAIN-PAGE VERSION</h2>
+    <p class="lead">Same village, no walking. Everything the game says is here too.</p>
+    <div class="grid">
+      <article class="card" id="about">
+        <h3>ABOUT / THE HOUSE</h3>
+        <div class="in">
+          <p>Hi, I'm Pip. I'm a front-end developer in Leafwick who builds small, friendly web things: tools, toys and the occasional serious dashboard.</p>
+          <p>Eight years of shipping interfaces for a game-modding site, two schools and one very busy bakery. I care about keyboards, readable type and pages that load before the kettle boils.</p>
+          <p>Currently open for freelance work from January.</p>
+        </div>
+      </article>
+      <article class="card" id="projects">
+        <h3>PROJECTS / THE WORKSHOP</h3>
+        <div class="in">
+          <ul>
+            <li><b>TIDEPOOL</b> - a tide-chart app for surf clubs. Works offline on the beach. Svelte and a 4 KB service worker, 12k weekly users.</li>
+            <li><b>LANTERN</b> - a screen-reader-first docs theme for small open-source projects. Used by 40+ repos and scores 100 on Lighthouse accessibility out of the box.</li>
+            <li><b>MOSSLOG</b> - a plant journal that draws your garden as a pixel map. Vanilla JS and canvas, no sign-up, data stays on your device.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card" id="skills">
+        <h3>SKILLS / THE LIBRARY</h3>
+        <div class="in">
+          <ul>
+            <li><b>Shelf 1</b> - HTML, CSS, accessible JavaScript, a little TypeScript.</li>
+            <li><b>Shelf 2</b> - Canvas, Web Audio, Svelte and tiny build tools.</li>
+            <li><b>Shelf 3</b> - Design systems, pixel art and patient code review.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card" id="contact">
+        <h3>CONTACT / THE POST OFFICE</h3>
+        <div class="in">
+          <p>Letters welcome, spam politely returned. I reply within two days, usually with tea.</p>
+          <ul>
+            <li>Email: <a href="mailto:pip@pipsvillage.example">pip@pipsvillage.example</a></li>
+            <li>Code: <a href="#contact">forge.example/pip</a></li>
+            <li>Fediverse: <a href="#contact">@pip@leafwick.example</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+  <footer>
+    <p>&copy; 2026 PIP OF LEAFWICK · DRAWN IN 12 COLORS · NO IMAGES WERE HARMED</p>
+  </footer>
+</div>
+</main>
+
+<script>
+(()=>{
+'use strict';
+/* ---------- constants & palette (12 colors) ---------- */
+const T=16, COLS=16, ROWS=12;
+const PAL={k:'#14122b',G:'#2f6b3a',g:'#4f9a4a',W:'#3b6fd1',w:'#8ec3f5',p:'#d9b573',P:'#a97d48',r:'#c4473a',c:'#f6ecd2',s:'#f2b98c',b:'#2f58c0',y:'#f2c744'};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('cv'), cx=cv.getContext('2d');
+cx.imageSmoothingEnabled=false;
+
+/* ---------- sprite maps: 8x8 strings, one letter = one palette color ---------- */
+function bake(map,scale,remap,flip){
+  const h=map.length, w=map[0].length;
+  const c=document.createElement('canvas'); c.width=w*scale; c.height=h*scale;
+  const g=c.getContext('2d');
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+    let ch=map[y][x]; if(ch==='.') continue;
+    if(remap&&remap[ch]) ch=remap[ch];
+    g.fillStyle=PAL[ch];
+    g.fillRect((flip?w-1-x:x)*scale,y*scale,scale,scale);
+  }
+  return c;
+}
+const rot=(m,n)=>m.map(r=>r.slice(n)+r.slice(0,n));
+const GRASS=['gggggggg','gggGgggg','gggggggg','gggggggG','ggGggggg','gggggggg','gGgggggg','gggggGgg'];
+const PATH=['pppppppp','ppPppppp','pppppppp','pppppppP','pppPpppp','pppppppp','pPpppppp','pppppPpp'];
+const WATER=['WWWWWWWW','WwwWWWWW','WWWWWWWW','WWWWWwwW','WWWWWWWW','WwwWWWWW','WWWWWWWW','WWWWWwwW'];
+const TREE=['..kkkk..','.kGGGGk.','kGGgGGGk','kGgGGgGk','kGGGGGGk','.kkGGkk.','...PP...','...PP...'];
+const FLOWER=['........','..r.....','........','.....y..','........','...r....','........','........'];
+const HOUSE=[
+  '....kkkkkkkk....','...kRRRRRRRRk...','..kRRRRRRRRRRk..','.kRRRRRRRRRRRRk.',
+  'kRRRRRRRRRRRRRRk','kkkkkkkkkkkkkkkk','kcccccccccccccck','kccwwcccccccwwck',
+  'kccwwcccccccwwck','kcccckPPPPkcccck','kcccckPPPPkcccck','kcccckPPPPkcccck',
+  'kcccckPPPykcccck','kcccckPPPPkcccck','kPPPPPPPPPPPPPPk','kkkkkkkkkkkkkkkk'];
+const HERO={
+  down:[['..PPPP..','.PPPPPP.','.PsksksP','..ssss..','.bbbbbb.','.bbbbbb.','..k..k..','..k..k..'],
+        ['..PPPP..','.PPPPPP.','.PsksksP','..ssss..','.bbbbbb.','.bbbbbb.','...kk...','...kk...']],
+  up:[['..PPPP..','.PPPPPP.','.PPPPPP.','..PPPP..','.bbbbbb.','.bbbbbb.','..k..k..','..k..k..'],
+      ['..PPPP..','.PPPPPP.','.PPPPPP.','..PPPP..','.bbbbbb.','.bbbbbb.','...kk...','...kk...']],
+  left:[['..PPPP..','.PPPPPP.','.skPPPP.','.ssPPP..','..bbbb..','..bbbb..','..k.k...','..k.k...'],
+        ['..PPPP..','.PPPPPP.','.skPPPP.','.ssPPP..','..bbbb..','..bbbb..','...kk...','...kk...']]
+};
+function makeWalker(remap){
+  const o={};
+  for(const d of ['down','up','left']) o[d]=HERO[d].map(m=>bake(m,2,remap));
+  o.right=HERO.left.map(m=>bake(m,2,remap,true));
+  return o;
+}
+const S={
+  grass:bake(GRASS,2), path:bake(PATH,2), tree:bake(TREE,2), flower:bake(FLOWER,2),
+  water0:bake(WATER,2), water1:bake(rot(WATER,3),2)
+};
+const pipSprites=makeWalker(null);
+const moSprites=makeWalker({b:'r',P:'c'});
+
+/* ---------- map: t tree, w water, p path, f flower, g grass ---------- */
+const MAP=[
+  'tttttttttttttttt',
+  'tgggggggggfggggt',
+  'tggggggggggggggt',
+  'tggggggggggggggt',
+  'tggppppppppppggt',
+  'tggggggppggggggt',
+  'tggggggppggggggt',
+  'tggggggppggggggt',
+  'tggppppppppppggt',
+  'twwwwggppggggggt',
+  'twwwwwgppfgggttt',
+  'tttttttttttttttt'
+];
+const BUILDINGS=[
+  {id:'house',   x:3, y:2, roof:'y', label:'ABOUT',  node:'house'},
+  {id:'workshop',x:10,y:2, roof:'b', label:'WORKS',  node:'workshop'},
+  {id:'library', x:3, y:6, roof:'G', label:'SKILLS', node:'library'},
+  {id:'post',    x:10,y:6, roof:'r', label:'MAIL',   node:'post'}
+];
+const solidB=new Set(), TRIG=new Map();
+BUILDINGS.forEach(b=>{
+  b.img=bake(HOUSE,2,{R:b.roof});
+  for(let dy=0;dy<2;dy++) for(let dx=0;dx<2;dx++) solidB.add((b.x+dx)+','+(b.y+dy));
+  TRIG.set(b.x+','+(b.y+2),b); TRIG.set((b.x+1)+','+(b.y+2),b);
+  const tag=document.createElement('span');
+  tag.className='tag'; tag.textContent=b.label; tag.setAttribute('aria-hidden','true');
+  tag.style.left=((b.x+1)/COLS*100)+'%'; tag.style.top=((b.y*T+2)/(ROWS*T)*100)+'%';
+  document.getElementById('frame').appendChild(tag);
+});
+
+/* ---------- dialog scripts ---------- */
+const NODES={
+  house:{who:'HOUSE',pages:[
+    "Hi! I'm Pip, a front-end dev who builds tiny, friendly web things.",
+    'I live in Leafwick and work remotely. My tea garden mostly grows weeds.',
+    'Eight years shipping interfaces for a mod site, two schools and a bakery.',
+    'I care about keyboards, readable type and fast pages.',
+    'Press A on the Workshop door to see what I have been making.']},
+  workshop:{who:'WORKSHOP',pages:['Welcome to the Workshop! Mind the sawdust.'],
+    menu:{prompt:'Which project would you like to see?',items:[
+      {label:'TIDEPOOL',pages:[
+        'TIDEPOOL: a tide-chart app for surf clubs. Works offline on the beach.',
+        'Svelte plus a 4 KB service worker. About 12k weekly users.']},
+      {label:'LANTERN',pages:[
+        'LANTERN: a screen-reader-first docs theme for small open-source projects.',
+        'Used by 40+ repos. Scores 100 on Lighthouse accessibility by default.']},
+      {label:'MOSSLOG',pages:[
+        'MOSSLOG: a plant journal that draws your garden as a pixel map.',
+        'Vanilla JS and canvas. No sign-up, and data stays on your device.']}
+    ]}},
+  library:{who:'LIBRARY',pages:[
+    'Shh! This is the Library. My skills live on three shelves.',
+    'Shelf 1: HTML, CSS, accessible JavaScript, a little TypeScript.',
+    'Shelf 2: Canvas, Web Audio, Svelte and tiny build tools.',
+    'Shelf 3: design systems, pixel art and patient code review.']},
+  post:{who:'POST OFFICE',pages:[
+    'Post Office! Letters welcome, spam politely returned.',
+    'Email: pip@pipsvillage.example',
+    'I reply within two days, usually with tea.',
+    'Code and fediverse links are listed below the game.']},
+  mo:{who:'MO',pages:[
+    "Mo: Lovely weather in Pip's village, isn't it?",
+    'Arrow keys or WASD to walk. A, Space or Enter to talk.',
+    'Press N to switch between day and night.',
+    'Pip is proud of the Workshop. Go and have a look!']}
+};
+/* ---------- sound: tiny square-wave blips, muted until first interaction ---------- */
+const btnSnd=document.getElementById('btnSnd');
+const Snd={ctx:null,muted:true,started:false,
+  init(){
+    if(this.started) return; this.started=true;
+    try{ this.ctx=new (window.AudioContext||window.webkitAudioContext)(); this.muted=false; }catch(e){}
+    this.label();
+  },
+  label(){ btnSnd.textContent='SOUND: '+(this.muted||!this.ctx?'OFF':'ON')+' [M]'; btnSnd.setAttribute('aria-pressed',String(!this.muted&&!!this.ctx)); },
+  toggle(){
+    this.init(); if(!this.ctx) return;
+    this.muted=!this.muted; if(this.ctx.state==='suspended') this.ctx.resume();
+    this.label(); this.blip(this.muted?200:660,.08);
+  },
+  blip(f,d=.05,type='square',v=.035){
+    if(this.muted||!this.ctx) return;
+    const t=this.ctx.currentTime, o=this.ctx.createOscillator(), g=this.ctx.createGain();
+    o.type=type; o.frequency.value=f;
+    g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t+d+.02);
+  }
+};
+
+/* ---------- entities, collision ---------- */
+const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+function mk(x,y,spr,spd){return {x,y,px:x*T,py:y*T,dir:'down',moving:false,tx:x,ty:y,prog:0,step:0,spr,spd,wait:1};}
+const p=mk(7,5,pipSprites,1.6), npc=mk(9,5,moSprites,.8);
+let night=false, lastTrig=null;
+const held=[];
+
+function walkable(x,y){
+  if(x<0||y<0||x>=COLS||y>=ROWS) return false;
+  const c=MAP[y][x];
+  if(c==='t'||c==='w') return false;
+  return !solidB.has(x+','+y);
+}
+function occupied(x,y,self){
+  return [p,npc].some(e=>e!==self&&((e.x===x&&e.y===y)||(e.moving&&e.tx===x&&e.ty===y)));
+}
+function tryMove(e,dir){
+  e.dir=dir;
+  const [dx,dy]=DIRS[dir], nx=e.x+dx, ny=e.y+dy;
+  if(!walkable(nx,ny)||occupied(nx,ny,e)) return false;
+  if(e===npc&&TRIG.has(nx+','+ny)) return false;
+  e.tx=nx; e.ty=ny; e.moving=true; e.prog=0;
+  return true;
+}
+function advanceEnt(e){
+  if(!e.moving) return false;
+  e.prog+=e.spd;
+  const k=Math.min(e.prog/T,1);
+  e.px=(e.x+(e.tx-e.x)*k)*T; e.py=(e.y+(e.ty-e.y)*k)*T;
+  if(e.prog>=T-.001){
+    e.x=e.tx; e.y=e.ty; e.px=e.x*T; e.py=e.y*T; e.moving=false; e.step++;
+    return true;
+  }
+  return false;
+}
+
+/* ---------- dialog state machine ---------- */
+const dlg=document.getElementById('dlg'), dlgWho=document.getElementById('dlgWho'),
+      dlgText=document.getElementById('dlgText'), menuEl=document.getElementById('menu');
+const D={open:false,node:null,pages:[],i:0,n:0,acc:0,inMenu:false,sel:0,after:'close'};
+const curText=()=>D.pages[D.i]||'';
+function renderText(){
+  const full=curText();
+  dlgText.textContent=full.slice(0,D.n);
+  dlg.classList.toggle('done',D.n>=full.length&&!D.inMenu);
+}
+function startPage(i){
+  D.i=i; D.n=RM?curText().length:0; D.acc=0; renderText();
+}
+function openNode(key){
+  const node=NODES[key];
+  D.node=node; D.pages=node.pages; D.open=true; D.inMenu=false; D.sel=0;
+  D.after=node.menu?'menu':'close';
+  dlgWho.textContent=node.who; dlg.hidden=false; menuEl.hidden=true;
+  held.length=0; startPage(0); Snd.blip(880,.07);
+}
+function enterMenu(){
+  D.inMenu=true; D.pages=[D.node.menu.prompt]; startPage(0);
+  menuEl.innerHTML='';
+  D.node.menu.items.forEach((it,idx)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=it.label; b.tabIndex=-1; b.setAttribute('role','menuitem');
+    b.addEventListener('mousedown',e=>e.preventDefault());
+    b.addEventListener('click',e=>{e.stopPropagation(); D.sel=idx; renderMenu(); advance();});
+    menuEl.appendChild(b);
+  });
+  menuEl.hidden=false; renderMenu();
+}
+function renderMenu(){
+  [...menuEl.children].forEach((b,i)=>b.classList.toggle('sel',i===D.sel));
+}
+function moveSel(d){
+  const n=D.node.menu.items.length;
+  D.sel=(D.sel+d+n)%n; renderMenu(); Snd.blip(740,.04);
+}
+function closeDlg(){
+  D.open=false; dlg.hidden=true; menuEl.hidden=true; Snd.blip(440,.06);
+}
+function advance(){
+  if(D.inMenu){
+    const item=D.node.menu.items[D.sel];
+    D.inMenu=false; menuEl.hidden=true; D.pages=item.pages; D.after='menu';
+    startPage(0); Snd.blip(990,.06); return;
+  }
+  if(D.n<curText().length){ D.n=curText().length; renderText(); return; }
+  if(D.i<D.pages.length-1){ startPage(D.i+1); Snd.blip(660,.05); return; }
+  if(D.after==='menu') enterMenu(); else closeDlg();
+}
+dlg.addEventListener('click',()=>{ Snd.init(); if(!D.inMenu) advance(); });
+
+/* ---------- input ---------- */
+function npcNear(){ return Math.abs(p.x-npc.x)+Math.abs(p.y-npc.y)===1 && !p.moving; }
+function act(){
+  if(p.moving) return;
+  if(npcNear()){
+    const dx=p.x-npc.x, dy=p.y-npc.y;
+    if(!npc.moving) npc.dir=dx>0?'right':dx<0?'left':dy>0?'down':'up';
+    openNode('mo'); return;
+  }
+  const b=TRIG.get(p.x+','+p.y);
+  if(b){ lastTrig=b.id; openNode(b.node); return; }
+  Snd.blip(180,.05,'square',.02);
+}
+function press(k){
+  if(D.open){
+    if(k==='A') advance();
+    else if(k==='B') closeDlg();
+    else if(D.inMenu&&(k==='up'||k==='down')) moveSel(k==='up'?-1:1);
+    return;
+  }
+  if(k==='A') act();
+  else if(k in DIRS){ release(k); held.push(k); }
+}
+function release(k){ const i=held.indexOf(k); if(i>-1) held.splice(i,1); }
+const KEYMAP={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',
+  ArrowRight:'right',d:'right',D:'right',' ':'A',Enter:'A',z:'A',Z:'A',e:'A',E:'A',Escape:'B',x:'B',X:'B',b:'B',B:'B'};
+function toggleNight(){
+  night=!night;
+  const b=document.getElementById('btnNight');
+  b.textContent=(night?'DAY':'NIGHT')+' [N]'; b.setAttribute('aria-pressed',String(night));
+  Snd.blip(night?260:520,.1);
+}
+addEventListener('keydown',e=>{
+  Snd.init();
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const ae=document.activeElement;
+  if(ae&&ae.closest&&ae.closest('#classic,header,footer')) return;
+  const isBtn=ae&&(ae.tagName==='BUTTON'||ae.tagName==='A');
+  if(isBtn&&(e.key==='Enter'||e.key===' ')) return;
+  if(e.key==='n'||e.key==='N'){ if(!e.repeat) toggleNight(); return; }
+  if(e.key==='m'||e.key==='M'){ if(!e.repeat) Snd.toggle(); return; }
+  const k=KEYMAP[e.key]; if(!k) return;
+  e.preventDefault();
+  if(e.repeat) return;
+  press(k);
+});
+addEventListener('keyup',e=>{ const k=KEYMAP[e.key]; if(k&&k in DIRS) release(k); });
+addEventListener('blur',()=>{ held.length=0; });
+addEventListener('pointerdown',()=>Snd.init(),{capture:true});
+
+document.querySelectorAll('[data-k]').forEach(btn=>{
+  const k=btn.dataset.k;
+  const up=()=>{ if(k in DIRS) release(k); btn.classList.remove('down'); };
+  btn.addEventListener('pointerdown',e=>{
+    e.preventDefault(); Snd.init();
+    if(btn.setPointerCapture) try{ btn.setPointerCapture(e.pointerId); }catch(_){}
+    btn.classList.add('down'); press(k);
+  });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,up));
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+  btn.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&!e.repeat){ e.preventDefault(); btn.classList.add('down'); press(k); } });
+  btn.addEventListener('keyup',e=>{ if(e.key==='Enter'||e.key===' ') up(); });
+});
+const frame=document.getElementById('frame');
+document.getElementById('btnNight').addEventListener('click',e=>{ toggleNight(); if(e.detail) frame.focus({preventScroll:true}); });
+btnSnd.addEventListener('click',e=>{ Snd.toggle(); if(e.detail) frame.focus({preventScroll:true}); });
+frame.focus({preventScroll:true});
+
+/* ---------- update (fixed 60 Hz step) ---------- */
+function update(dt){
+  if(D.open&&D.n<curText().length){
+    D.acc+=dt;
+    while(D.acc>=.028&&D.n<curText().length){
+      D.acc-=.028; D.n++;
+      const ch=curText()[D.n-1];
+      if(ch!==' '&&D.n%2===0) Snd.blip(ch==='.'||ch==='!'?330:520+(D.n%3)*45,.035,'square',.02);
+    }
+    renderText();
+  }
+  const arrived=advanceEnt(p);
+  advanceEnt(npc);
+  if(arrived){
+    Snd.blip(p.step%2?150:128,.04,'triangle',.06);
+    const b=TRIG.get(p.x+','+p.y);
+    if(b){ if(lastTrig!==b.id){ lastTrig=b.id; openNode(b.node); return; } }
+    else lastTrig=null;
+  }
+  if(D.open) return;
+  if(!p.moving&&held.length) tryMove(p,held[held.length-1]);
+  if(!npc.moving&&!RM){
+    npc.wait-=dt;
+    if(npc.wait<=0){
+      npc.wait=.8+Math.random()*2.2;
+      tryMove(npc,Object.keys(DIRS)[(Math.random()*4)|0]);
+    }
+  }
+}
+
+/* ---------- draw ---------- */
+const hintEl=document.getElementById('hint'); let lastHint='';
+function setHint(){
+  let h='WALK TO A DOOR, OR TALK TO MO';
+  if(D.open) h='A / SPACE: NEXT   B / ESC: CLOSE';
+  else if(npcNear()) h='PRESS A: TALK TO MO';
+  else { const b=TRIG.get(p.x+','+p.y); if(b) h='PRESS A: ENTER '+b.label; }
+  if(h!==lastHint){ lastHint=h; hintEl.textContent=h; }
+}
+function drawEnt(e){
+  const f=e.moving?(Math.floor(e.prog/8)+e.step)%2:0;
+  cx.fillStyle=PAL.k; cx.globalAlpha=.3; cx.fillRect(Math.round(e.px)+3,Math.round(e.py)+14,10,2); cx.globalAlpha=1;
+  cx.drawImage(e.spr[e.dir][f],Math.round(e.px),Math.round(e.py));
+}
+function draw(t){
+  const wf=RM?0:Math.floor(t/600)%2;
+  for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){
+    const c=MAP[y][x];
+    cx.drawImage(c==='p'?S.path:c==='w'?(wf?S.water1:S.water0):S.grass,x*T,y*T);
+    if(c==='t') cx.drawImage(S.tree,x*T,y*T);
+    else if(c==='f') cx.drawImage(S.flower,x*T,y*T);
+  }
+  BUILDINGS.forEach(b=>cx.drawImage(b.img,b.x*T,b.y*T));
+  [p,npc].sort((a,b)=>a.py-b.py).forEach(drawEnt);
+  if(night){
+    cx.globalAlpha=.5; cx.fillStyle=PAL.k; cx.fillRect(0,0,COLS*T,ROWS*T);
+    cx.globalAlpha=.18; cx.fillStyle=PAL.b; cx.fillRect(0,0,COLS*T,ROWS*T);
+    cx.globalAlpha=1; cx.fillStyle=PAL.y;
+    BUILDINGS.forEach(b=>{ cx.fillRect(b.x*T+6,b.y*T+14,4,4); cx.fillRect(b.x*T+24,b.y*T+14,4,4); });
+  }
+  setHint();
+}
+
+let last=0, acc=0; const DT=1/60;
+function loop(t){
+  const d=Math.min(.1,(t-last)/1000); last=t; acc+=d;
+  while(acc>=DT){ update(DT); acc-=DT; }
+  draw(t);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+/*MORE*/
+})();
+</script>
+<script>window.HOWTO={
+title:"Pixel RPG Personal Homepage",
+en:"Pixel RPG Homepage",
+oneLine:"A personal portfolio built as a small 16x12 village you can walk around: pixels drawn from strings, a tile map for collisions, and typewriter dialog boxes to tell the content.",
+structure:[
+{name:"Title bar header.bar",desc:"A big Press Start 2P title PIP'S VILLAGE (gold text with a red, dark hard shadow), a line of small intro text below, and a 'skip to the text-only version' link."},
+{name:"Game frame .bezel > .frame",desc:"A thick blue border with three box-shadow layers for a chunky pixel edge. Inside is a 256x192 canvas (16x12 tiles of 16px). Floating over it are four building name tags .tag and a blue-bordered dialog box .dlg (with a name plate, typed text, a blinking ▼ and a three-choice menu .menu)."},
+{name:"Control panel .panel",desc:"A hint line (it changes with your position), day/night and sound buttons, and key instructions. On touch or narrow screens a D-pad and A/B buttons appear. They all sit inside the panel, not stuck to the screen's bottom corners."},
+{name:"Classic page #classic",desc:"Four cream cards: About, Projects, Skills, Contact. Plain text and links, so you can read everything without playing the game."},
+{name:"Footer footer",desc:"A line of small copyright text, with 80px of space at the bottom of the page for floating buttons."}
+],
+colors:[
+{name:"Ink (k)",hex:"#14122b",use:"Page background, outlines, dialog box base, shadows"},
+{name:"Deep grass (G)",hex:"#2f6b3a",use:"Grass speckles, tree crowns, library roof"},
+{name:"Light grass (g)",hex:"#4f9a4a",use:"Grass base color"},
+{name:"Water blue (W)",hex:"#3b6fd1",use:"Pond water surface"},
+{name:"Light water (w)",hex:"#8ec3f5",use:"Water ripples, windows, subtitle text"},
+{name:"Sand path (p)",hex:"#d9b573",use:"The path"},
+{name:"Brown (P)",hex:"#a97d48",use:"Doors, tree trunks, hair, button bottom edge"},
+{name:"Red (r)",hex:"#c4473a",use:"Post office roof, A button, title hard shadow, villager clothes"},
+{name:"Cream (c)",hex:"#f6ecd2",use:"Walls, text, card background"},
+{name:"Skin tone (s)",hex:"#f2b98c",use:"Characters' faces"},
+{name:"Main blue (b)",hex:"#2f58c0",use:"Dialog border, thick game frame border, hero's clothes, card title bars"},
+{name:"Gold (y)",hex:"#f2c744",use:"Title, selected menu item, arrow, night window lights"}
+],
+fonts:[
+{role:"Pixel titles and dialog",family:"Press Start 2P",use:"Big title, building name tags, dialog text, buttons, hint line"},
+{role:"Body reading",family:"VT323",use:"Classic page card text, key instructions, nav links"}
+],
+scale:[
+"The canvas is fixed at 256x192 inside (16x12 tiles of 16px). CSS uses width:100% + image-rendering:pixelated to scale it up, so it never looks blurry.",
+"Tiles and characters are 8x8 strings, drawn at 2x (16px) when baked. Buildings are 16x16 strings, drawn at 32px.",
+"Dialog font size clamp(8px,2.5cqw,13px), line-height 1.9. The container-query unit cqw makes the text scale with the game frame width.",
+"Big title clamp(18px,5.4vw,38px), letter-spacing .04em. Small labels 7-10px, line-height 1.9.",
+"Body VT323 22px (21px on narrow screens), line-height 1.3. Card padding 12-16px, 22px between cards.",
+"All thick borders use whole pixels: 3px / 4px / 6px / 8px. Shadows are always hard shadows with 0 blur.",
+"Page bottom padding-bottom:80px. D-pad buttons are 56px (52px on narrow screens) and A/B buttons are 68px (62px on narrow screens), so they are big enough to touch."
+],
+techniques:[
+{title:"Drawing pixels with strings: sprite map → canvas",why:"One letter stands for one color, and one string is one row of pixels. The program draws it onto a small canvas and caches it. After that it just stamps the image.",code:`function bake(map,scale,remap,flip){
+  const h=map.length, w=map[0].length;
+  const c=document.createElement('canvas'); c.width=w*scale; c.height=h*scale;
+  const g=c.getContext('2d');
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+    let ch=map[y][x]; if(ch==='.') continue;
+    if(remap&&remap[ch]) ch=remap[ch];
+    g.fillStyle=PAL[ch];
+    g.fillRect((flip?w-1-x:x)*scale,y*scale,scale,scale);
+  }
+  return c;
+}
+const moSprites=makeWalker({b:'r',P:'c'}); // Swap two letters to get a new character`},
+{title:"Tile map + collisions",why:"The map is 12 rows of 16 characters. Trees and water are characters you can't walk on, and the tiles taken by buildings are stored separately in a set. Before moving, ask 'can I walk there?'",code:`const MAP=[
+  'tttttttttttttttt',
+  'tgggggggggfggggt',
+  'tggppppppppppggt',
+  'twwwwggppggggggt'
+];
+function walkable(x,y){
+  if(x<0||y<0||x>=COLS||y>=ROWS) return false;
+  const c=MAP[y][x];
+  if(c==='t'||c==='w') return false;
+  return !solidB.has(x+','+y);
+}
+function tryMove(e,dir){
+  e.dir=dir;
+  const [dx,dy]=DIRS[dir], nx=e.x+dx, ny=e.y+dy;
+  if(!walkable(nx,ny)||occupied(nx,ny,e)) return false;
+  e.tx=nx; e.ty=ny; e.moving=true; e.prog=0;
+  return true;
+}`},
+{title:"A fixed-timestep game loop",why:"Screen refresh rates differ by device, but the game logic runs exactly 60 times a second. So the character walks at the same speed on any screen.",code:`let last=0, acc=0; const DT=1/60;
+function loop(t){
+  const d=Math.min(.1,(t-last)/1000); last=t; acc+=d;
+  while(acc>=DT){ update(DT); acc-=DT; }
+  draw(t);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);`},
+{title:"A typewriter dialog state machine",why:"The dialog only tracks three things: which page, how many characters are shown, and whether it's in the menu. Pressing A either completes the current page, turns the page, or finishes.",code:`function advance(){
+  if(D.inMenu){
+    const item=D.node.menu.items[D.sel];
+    D.inMenu=false; menuEl.hidden=true; D.pages=item.pages; D.after='menu';
+    startPage(0); return;
+  }
+  if(D.n<curText().length){ D.n=curText().length; renderText(); return; }
+  if(D.i<D.pages.length-1){ startPage(D.i+1); return; }
+  if(D.after==='menu') enterMenu(); else closeDlg();
+}
+// In update, show one more character every 0.028 seconds
+while(D.acc>=.028&&D.n<curText().length){ D.acc-=.028; D.n++; }
+dlgText.textContent=curText().slice(0,D.n);`},
+{title:"Menu cursor ▶",why:"The menu is just a few buttons. A number sel remembers which one is selected, the selected one gets a class name, and CSS draws a small triangle ▶.",code:`function renderMenu(){
+  [...menuEl.children].forEach((b,i)=>b.classList.toggle('sel',i===D.sel));
+}
+function moveSel(d){
+  const n=D.node.menu.items.length;
+  D.sel=(D.sel+d+n)%n; renderMenu();
+}
+/* CSS */
+.menu button.sel{color:var(--y)}
+.menu button::before{content:""; position:absolute; left:0; top:50%; margin-top:-.5em;
+  border:.5em solid transparent; border-left:.7em solid var(--y); border-right:0; visibility:hidden}
+.menu button.sel::before{visibility:visible}`},
+{title:"Mapping touch D-pad to key presses",why:"On-screen buttons and the keyboard both end up calling the same press / release functions, so the game logic is written only once.",code:`document.querySelectorAll('[data-k]').forEach(btn=>{
+  const k=btn.dataset.k;
+  const up=()=>{ if(k in DIRS) release(k); btn.classList.remove('down'); };
+  btn.addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    btn.setPointerCapture(e.pointerId);
+    btn.classList.add('down'); press(k);
+  });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,up));
+});
+/* HTML */
+<button class="pxb up" data-k="up" type="button"><i class="tri u"></i></button>`}
+],
+steps:[
+"Pick 12 colors first. Put them in CSS variables and in the PAL object in JS. After that, everything may only use these colors.",
+"Build the HTML skeleton: title bar, a game frame with a thick border (with a 256x192 canvas inside), a control panel, and the classic page cards.",
+"Write patterns for grass, path, water and trees as 8x8 strings, and write a bake function that draws them onto small canvases and caches them.",
+"Write the 16x12 map as 16 strings. Loop to fill the whole canvas, then stamp 16x16 cottages on it. Change the roof color to get four buildings.",
+"Write the hero's walk cycle: 4 directions x 2 frames (right is the left one flipped). Add walkable / tryMove collisions, and move smoothly one tile at a time after a key press.",
+"Add a fixed-timestep requestAnimationFrame loop, a villager Mo who wanders randomly, and a day/night button (a semi-transparent dark layer on top, with windows lighting up).",
+"Build the dialog: name plate, typewriter, blinking ▼. Door tiles and pressing A near a villager both trigger it. The workshop has an extra three-choice menu.",
+"Add Web Audio square-wave beeps, muted by default and unlocked on the first click or key press. Hook up the touch D-pad and A/B buttons.",
+"Add the text-only classic page, reduced-motion handling (prefers-reduced-motion) and keyboard focus styles. Finally check at 400px width for horizontal scrolling."
+],
+prompt:"Build a single-file HTML 'pixel RPG personal homepage'. The hero is a fictional front-end developer named Pip, and the portfolio is a small top-down village. From top to bottom the page has: a title bar PIP'S VILLAGE in the Press Start 2P font; a game frame with a thick pixel border, containing a 256x192 canvas (16x12 tiles of 16px, with grass, a path, water, trees and four buildings drawn from string arrays: house = About me, workshop = Projects, post office = Contact, library = Skills); a control panel below it; and below that a plain-text 'classic page' with the same content. In the game there is a hero with a 4-direction, 2-frame walk cycle, collision detection, a villager who wanders randomly, and the N key toggles day and night. Walking to a door or pressing A next to the villager opens a blue-bordered dialog box. The text is typed out letter by letter with a blinking ▼, and A / Space / Enter turns the page. The workshop has a three-choice menu with a ▶ cursor. Use Web Audio for simple square-wave sound effects, stay silent until the first interaction, and provide a mute button. Limit all colors to 12 or fewer. Touch and narrow screens must show a D-pad and an A button. Support the keyboard, respect prefers-reduced-motion, avoid horizontal scrolling at 400px width, and use no image files."
+};</script>
+<script src="howto.js"></script>
+</body>
+</html>

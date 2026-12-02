@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mara Lindqvist Files</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9E2D0; --ink:#2B2A26; --ink-soft:#5A5648;
+  --khaki:#C9B88F; --sage:#8FA98C; --clay:#D98E6B; --cream:#F5EFDC;
+  --sheet:#FBF8EE; --stamp:#A8452B;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --base:80px; --step:52px; --tab-step:17%; --tab-h:38px;
+}
+*{box-sizing:border-box;margin:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(1100px 520px at 15% -8%,rgba(255,255,255,.4),transparent 70%),
+    repeating-linear-gradient(0deg,rgba(43,42,38,.02) 0 1px,transparent 1px 3px);
+  color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.5;
+}
+body::before{ /* paper grain: an SVG noise filter used as a tiled image */
+  content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .17 0 0 0 0 .16 0 0 0 0 .14 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.lbl{font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3{font-weight:400;font-style:italic}
+
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font-size:30px;font-style:italic;text-decoration:none;line-height:1}
+.nav ul{display:flex;gap:24px;list-style:none;padding:0}
+.nav a.l{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:8px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
+.nav a.l:hover{background-size:100% 1.5px}
+
+/* hero */
+.hero{position:relative;overflow:clip;min-height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:space-between;padding:20px 0 36px}
+.hero h1{font-size:clamp(76px,19vw,250px);line-height:.86;letter-spacing:-.025em;margin-top:3vh}
+.hero h1 span{display:block}
+.hero h1 span+span{padding-left:clamp(24px,12vw,260px)}
+.tag{position:absolute;right:0;top:6px;transform:rotate(5deg);background:var(--cream);border:1px solid rgba(43,42,38,.35);padding:10px 14px 10px 26px;border-radius:2px 8px 8px 2px;box-shadow:3px 4px 0 rgba(43,42,38,.12)}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--paper);border:1px solid rgba(43,42,38,.45)}
+.role{font-size:clamp(24px,3.2vw,36px);line-height:1.2;max-width:21em;margin-top:28px}
+.hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:40px;border-top:1.5px solid var(--ink);padding-top:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 32px;color:var(--ink-soft)}
+.hint{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:10px 0}
+.hint svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.mini{display:flex;margin-top:30px;height:34px;align-items:flex-end;gap:0}
+.mini i{display:block;height:100%;border-radius:10px 10px 0 0;margin-right:-6px}
+
+/* files heading */
+.files-head{padding:70px 0 10px;display:grid;gap:18px}
+.files-head h2{font-size:clamp(48px,8vw,104px);line-height:.92;letter-spacing:-.02em}
+.files-note{font-size:21px;max-width:34em;color:var(--ink-soft)}
+
+/* ---------- the stack ---------- */
+.stack{padding:70px 0 18vh}
+.folder{
+  --c:var(--khaki);
+  position:sticky;
+  top:calc(var(--base) + var(--i) * var(--step));
+  z-index:calc(var(--i) + 1);
+  display:flex;flex-direction:column;
+  min-height:580px;margin-bottom:14vh;padding:16px 16px 12px;
+  border-radius:4px 16px 16px 16px;
+  background-color:var(--c);
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 28%),
+    repeating-linear-gradient(90deg,rgba(43,42,38,.035) 0 1px,transparent 1px 5px);
+  box-shadow:0 -1px 0 rgba(43,42,38,.35),0 20px 32px -14px rgba(43,42,38,.4);
+  transform-origin:50% 0;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.folder:last-child{margin-bottom:0}
+.folder.is-active{transform:scale(1.015)}
+.folder.free{position:relative;top:auto}
+.f-khaki{--c:var(--khaki)} .f-sage{--c:var(--sage)} .f-clay{--c:var(--clay)} .f-cream{--c:var(--cream)}
+
+/* tab: rounded top + two concave "fillets" drawn with pseudo-elements */
+.tab{
+  position:absolute;
+  left:calc(var(--i) * var(--tab-step) + 22px);
+  top:calc(var(--tab-h) * -1);height:var(--tab-h);
+  max-width:calc(100% - var(--i) * var(--tab-step) - 34px);
+  display:flex;align-items:center;gap:10px;padding:0 18px;
+  background:var(--c);color:var(--ink);border:0;border-radius:12px 12px 0 0;
+  font:inherit;cursor:pointer;
+  filter:drop-shadow(0 -2px 2px rgba(43,42,38,.2));
+  transition:transform .25s cubic-bezier(.2,.7,.2,1);
+}
+.tab::before,.tab::after{content:"";position:absolute;bottom:0;width:12px;height:12px}
+.tab::before{right:100%;background:radial-gradient(circle at 0 0,transparent 11.5px,var(--c) 12px)}
+.tab::after{left:100%;background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--c) 12px)}
+.tab b{font-weight:400;font-style:italic;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab i{font:500 11px var(--mono);letter-spacing:.1em}
+.folder:not(.is-active) .tab:hover,.tab:focus-visible{transform:translateY(-8px);box-shadow:0 9px 0 var(--c)}
+
+.sheet{
+  flex:1;background:var(--sheet);border:1px solid rgba(43,42,38,.22);border-radius:3px 10px 10px 10px;
+  padding:28px;display:grid;align-content:start;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:40px;
+  grid-template-areas:"head art" "desc art" "meta art" "act art" "more more";
+}
+.head{grid-area:head}
+.head h3{font-size:clamp(42px,5.4vw,72px);line-height:.95;letter-spacing:-.015em;margin-top:10px}
+.rolel{font:500 13px/1.5 var(--mono);letter-spacing:.06em;margin-top:12px;color:var(--ink-soft)}
+.art{grid-area:art;position:relative;min-height:300px;border-radius:4px;overflow:hidden;border:1px solid rgba(43,42,38,.3)}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.desc{grid-area:desc;margin-top:18px;max-width:30em}
+.meta{grid-area:meta;margin-top:20px}
+.meta div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px dashed rgba(43,42,38,.35)}
+.meta dt{font:400 11px/1.9 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);flex:none}
+.meta dd{font:400 13px/1.6 var(--mono);text-align:right}
+.act{grid-area:act;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:46px;padding:0 22px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--cream);font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.plus{position:relative;width:12px;height:12px}
+.plus::before,.plus::after{content:"";position:absolute;left:0;top:5px;width:12px;height:2px;background:currentColor;transition:transform .35s}
+.plus::after{transform:rotate(90deg)}
+.open .plus::after{transform:rotate(0)}
+.foot{margin-top:auto;padding-top:12px;text-align:right;opacity:.7}
+
+/* expand / collapse: animate a grid row from 0fr to 1fr */
+.more{grid-area:more;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+.open .more{grid-template-rows:1fr}
+.more .in{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .55s}
+.open .more .in{visibility:visible;transition-delay:0s}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:28px;padding:26px 0 4px;border-top:1.5px solid var(--ink)}
+.cols h4{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.cols ul{padding-left:1.1em}
+.cols li{margin-bottom:4px}
+.stat{font-size:76px;line-height:1;font-style:italic;letter-spacing:-.02em;color:var(--stamp)}
+
+/* about */
+.section{padding:110px 0 20px}
+.section h2{font-size:clamp(46px,7vw,92px);line-height:.95;letter-spacing:-.02em;margin-top:14px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:44px}
+.about p+p{margin-top:16px}
+.about .lead{font-size:26px;line-height:1.3}
+.svc{list-style:none;padding:0;margin-top:30px;border-top:1.5px solid var(--ink)}
+.svc li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed rgba(43,42,38,.35)}
+.svc span{font:400 12px/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);text-align:right}
+.pcard{position:relative;background:var(--sheet);border:1px solid rgba(43,42,38,.35);box-shadow:6px 8px 0 rgba(43,42,38,.12);background-image:repeating-linear-gradient(transparent 0 31px,rgba(143,169,140,.28) 31px 32px)}
+.pcard>header{display:flex;justify-content:space-between;gap:12px;background:var(--clay);padding:10px 18px;border-bottom:1.5px solid var(--ink)}
+.pbody{display:grid;grid-template-columns:128px minmax(0,1fr);gap:22px;padding:22px 18px 8px}
+.photo{width:128px;height:160px;border:1.5px solid var(--ink);background:var(--sage)}
+.photo svg{display:block;width:100%;height:100%}
+.fields{display:grid;gap:0}
+.fields div{padding:6px 0;border-bottom:1px solid rgba(43,42,38,.3)}
+.fields dt{font:400 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.fields dd{font-size:20px;line-height:1.2}
+.pnote{padding:14px 18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.pnote p{font-size:18px;max-width:17em;color:var(--ink-soft)}
+.stamp{display:inline-block;font:500 14px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--stamp);border:3px double var(--stamp);border-radius:4px;padding:9px 14px;transform:rotate(-9deg);mix-blend-mode:multiply;opacity:.9;transition:transform .3s}
+.stamp:hover{transform:rotate(-5deg) scale(1.05)}
+
+/* contact */
+.contact{text-align:center}
+.contact .lbl{display:block}
+.contact p.sub{max-width:30em;margin:18px auto 0;color:var(--ink-soft)}
+.envwrap{position:relative;width:min(600px,100%);margin:70px auto 0;padding-top:42px}
+.letter{position:absolute;left:5%;right:5%;top:0;height:120px;background:var(--sheet);border:1px solid rgba(43,42,38,.3);padding:10px 16px;text-align:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.letter p{font-size:17px;font-style:italic}
+.envwrap:hover .letter,.envwrap:focus-within .letter{transform:translateY(-26px)}
+.envelope{position:relative;aspect-ratio:3/2;min-height:240px;padding:10px;border:1px solid rgba(43,42,38,.45);box-shadow:0 18px 28px -14px rgba(43,42,38,.45);background:repeating-linear-gradient(135deg,var(--clay) 0 14px,var(--cream) 14px 24px,var(--sage) 24px 38px,var(--cream) 38px 48px)}
+.face{position:relative;height:100%;background:var(--cream);padding:16px 18px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.ret{font:400 11px/1.6 var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
+.post{position:absolute;right:16px;top:14px;display:flex;gap:10px}
+.postage{width:64px;height:78px;border:2px dashed var(--ink);padding:4px;background:var(--sheet)}
+.postage svg,.pm svg{display:block;width:100%;height:100%}
+.pm{width:70px;height:70px;margin-top:20px;margin-right:-24px;order:-1;opacity:.75;transform:rotate(-12deg)}
+.to{padding-bottom:6px}
+.to .lbl{color:var(--ink-soft)}
+.mail{display:block;font-size:clamp(20px,4.6vw,36px);font-style:italic;line-height:1.1;overflow-wrap:anywhere;text-decoration:none;margin-top:6px;border-bottom:1.5px solid var(--ink);padding-bottom:6px;width:fit-content;max-width:100%}
+.mail:hover{background:var(--khaki)}
+.copy{margin-top:34px;min-height:46px;padding:0 22px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.copy:hover{background:var(--ink);color:var(--cream)}
+
+/* footer */
+footer{margin-top:120px;background:var(--ink);color:var(--cream);padding:72px 0 140px}
+footer :focus-visible{outline-color:var(--cream)}
+footer .big{font-size:clamp(40px,7vw,88px);font-style:italic;line-height:1;letter-spacing:-.02em}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(245,239,220,.35);color:var(--khaki)}
+
+@media (max-width:860px){
+  .about{grid-template-columns:minmax(0,1fr);gap:44px}
+}
+@media (max-width:760px){
+  :root{--base:70px;--step:42px;--tab-step:11%}
+  body{font-size:19px}
+  .nav ul{gap:16px}
+  .tag{display:none}
+  .folder{min-height:0;padding:14px 12px 10px}
+  .sheet{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "act" "art" "meta" "desc" "more";padding:20px 18px}
+  .act{margin-top:18px}
+  .art{min-height:140px;margin-top:20px}
+  .cols{grid-template-columns:minmax(0,1fr);gap:22px}
+  .pbody{grid-template-columns:minmax(0,1fr)}
+  .photo{width:110px;height:138px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top">M. Lindqvist</a>
+    <ul>
+      <li><a class="l" href="#files">Files</a></li>
+      <li><a class="l" href="#about">About</a></li>
+      <li><a class="l" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="tag lbl">Portfolio<br>2022 – 2025</div>
+    <div>
+      <h1><span>Mara</span><span>Lindqvist</span></h1>
+      <p class="role">Brand and editorial designer. I make careful, paper-minded work for shelves, screens and the odd museum wall.</p>
+      <div class="mini" aria-hidden="true">
+        <i style="width:22%;background:var(--khaki)"></i><i style="width:22%;background:var(--sage)"></i><i style="width:22%;background:var(--clay)"></i><i style="width:22%;background:var(--cream);border:1px solid rgba(43,42,38,.2);border-bottom:0"></i>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <p class="facts lbl"><span>Based in Gothenburg</span><span>Working since 2014</span><span>Booking from Feb 2027</span></p>
+      <a class="hint" href="#files">Scroll to open the files
+        <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v18M2 13l6 6 6-6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+  <section id="files" aria-labelledby="files-h">
+    <div class="files-head">
+      <p class="lbl">Index of work / 5 files</p>
+      <h2 id="files-h">Five files,<br>newest on top</h2>
+      <p class="files-note">Keep scrolling and the folders pile up like a real desk. Hover a tab to peek, then press a tab or the button to open the case study.</p>
+    </div>
+
+    <div class="stack">
+
+      <!-- FOLDER 0 -->
+      <article class="folder f-khaki" style="--i:0">
+        <button class="tab" aria-expanded="false" aria-controls="m0" data-toggle><b>Salt &amp; Ember</b><i>2025</i></button>
+        <div class="sheet">
+          <header class="head"><p class="lbl">File 01 / 05 · Identity &amp; packaging</p><h3>Salt &amp; Ember</h3><p class="rolel">Role: lead identity designer</p></header>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice">
+              <rect width="300" height="360" fill="#2B2A26"/>
+              <circle cx="150" cy="160" r="118" fill="none" stroke="#F5EFDC" stroke-width="1.5" stroke-dasharray="2 7"/>
+              <circle cx="150" cy="160" r="82" fill="#D98E6B"/>
+              <path d="M68 160a82 82 0 0 1 164 0z" fill="#F5EFDC"/>
+              <circle cx="150" cy="160" r="30" fill="#2B2A26"/>
+              <rect x="40" y="298" width="220" height="2" fill="#C9B88F"/>
+              <text x="40" y="324" font-family="DM Mono" font-size="11" letter-spacing="2" fill="#F5EFDC">HAVSALT · SMOKED FLAKE</text>
+            </svg>
+          </div>
+          <p class="desc">A family salt works on the Bohuslän coast wanted something you would leave on the table, not hide in the cupboard. I drew the mark from the shape of a drying pan and let the box do the talking.</p>
+          <dl class="meta">
+            <div><dt>Client</dt><dd>Havsalt Co., smoked sea salt</dd></div>
+            <div><dt>Scope</dt><dd>Identity, packaging, shelf kit</dd></div>
+            <div><dt>Timeline</dt><dd>14 weeks</dd></div>
+          </dl>
+          <div class="act"><button class="btn" aria-expanded="false" aria-controls="m0" data-toggle><span class="btn-t">Open case study</span><span class="plus" aria-hidden="true"></span></button></div>
+          <div class="more" id="m0"><div class="in"><div class="cols">
+            <section><h4>The brief</h4><p>Move from hardware-store tins to a giftable range without losing the honesty of a working salt house.</p></section>
+            <section><h4>What shipped</h4><ul><li>Seven box sizes, one colour of ink</li><li>A refill pouch that stands up</li><li>Shelf talkers for 40 stockists</li></ul></section>
+            <section><h4>Result</h4><p class="stat">+38%</p><p>repeat orders across the first full season.</p></section>
+          </div></div></div>
+        </div>
+        <p class="foot lbl">File 01 — keep flat, do not fold</p>
+      </article>
+
+      <!-- FOLDER 1 -->
+      <article class="folder f-sage" style="--i:1">
+        <button class="tab" aria-expanded="false" aria-controls="m1" data-toggle><b>Tidewrite</b><i>2024</i></button>
+        <div class="sheet">
+          <header class="head"><p class="lbl">File 02 / 05 · App &amp; brand</p><h3>Tidewrite</h3><p class="rolel">Role: product and brand designer</p></header>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice">
+              <rect width="300" height="360" fill="#8FA98C"/>
+              <circle cx="228" cy="82" r="30" fill="#D98E6B"/>
+              <path id="w" d="M-20 150q35-34 70 0t70 0t70 0t70 0t70 0" fill="none" stroke="#F5EFDC" stroke-width="2.5"/>
+              <use href="#w" y="34" opacity=".9"/><use href="#w" y="68" opacity=".8"/><use href="#w" y="102" opacity=".65"/>
+              <use href="#w" y="136" opacity=".5"/><use href="#w" y="170" opacity=".35"/>
+              <text x="30" y="332" font-family="DM Mono" font-size="11" letter-spacing="2" fill="#2B2A26">HIGH 06:42 · LOW 12:58</text>
+            </svg>
+          </div>
+          <p class="desc">A tide-pool diary for people who walk the shoreline with a notebook. Entries are laid out like a tide table, so a day reads as a rhythm instead of a feed.</p>
+          <dl class="meta">
+            <div><dt>Client</dt><dd>Nordhavn Labs</dd></div>
+            <div><dt>Scope</dt><dd>App UI, brand, onboarding</dd></div>
+            <div><dt>Timeline</dt><dd>20 weeks</dd></div>
+          </dl>
+          <div class="act"><button class="btn" aria-expanded="false" aria-controls="m1" data-toggle><span class="btn-t">Open case study</span><span class="plus" aria-hidden="true"></span></button></div>
+          <div class="more" id="m1"><div class="in"><div class="cols">
+            <section><h4>The brief</h4><p>Make logging a quiet habit. No streaks, no badges, nothing that shouts at someone standing in cold water.</p></section>
+            <section><h4>What shipped</h4><ul><li>A tide-table entry view</li><li>Offline-first drawing pad</li><li>A hand-lettered wordmark</li></ul></section>
+            <section><h4>Result</h4><p class="stat">4.8</p><p>average store rating in the launch month.</p></section>
+          </div></div></div>
+        </div>
+        <p class="foot lbl">File 02 — keep flat, do not fold</p>
+      </article>
+
+      <!-- FOLDER 2 -->
+      <article class="folder f-clay" style="--i:2">
+        <button class="tab" aria-expanded="false" aria-controls="m2" data-toggle><b>Kiln Works</b><i>2024</i></button>
+        <div class="sheet">
+          <header class="head"><p class="lbl">File 03 / 05 · Packaging system</p><h3>Kiln Works</h3><p class="rolel">Role: art direction and packaging</p></header>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice">
+              <rect width="300" height="360" fill="#F5EFDC"/>
+              <circle cx="50" cy="50" r="50" fill="#D98E6B"/>
+              <rect x="100" width="100" height="100" fill="#C9B88F"/>
+              <path d="M200 100V0a100 100 0 0 1 100 100z" fill="#8FA98C"/>
+              <path d="M0 200a50 50 0 0 1 100 0z" fill="#2B2A26"/>
+              <circle cx="150" cy="150" r="50" fill="#8FA98C"/><circle cx="150" cy="150" r="20" fill="#F5EFDC"/>
+              <rect x="200" y="100" width="100" height="100" fill="#D98E6B"/><path d="M200 200a50 50 0 0 1 100 0z" fill="#2B2A26" transform="translate(0 -50)"/>
+              <rect y="200" width="100" height="100" fill="#8FA98C"/><circle cx="50" cy="250" r="30" fill="#F5EFDC"/>
+              <path d="M100 300V200a100 100 0 0 1 100 100z" fill="#C9B88F"/>
+              <circle cx="250" cy="250" r="50" fill="#2B2A26"/>
+              <rect y="300" width="300" height="60" fill="#2B2A26"/>
+              <text x="24" y="336" font-family="DM Mono" font-size="11" letter-spacing="2" fill="#F5EFDC">KILN LOAD N° 41 · CELADON</text>
+            </svg>
+          </div>
+          <p class="desc">Hand-thrown mugs deserve a box that survives the postman. One die-cut sleeve, five glaze colours, and a stamp that changes with every kiln load.</p>
+          <dl class="meta">
+            <div><dt>Client</dt><dd>Kiln Works Ceramics</dd></div>
+            <div><dt>Scope</dt><dd>Packaging, labels, price tags</dd></div>
+            <div><dt>Timeline</dt><dd>9 weeks</dd></div>
+          </dl>
+          <div class="act"><button class="btn" aria-expanded="false" aria-controls="m2" data-toggle><span class="btn-t">Open case study</span><span class="plus" aria-hidden="true"></span></button></div>
+          <div class="more" id="m2"><div class="in"><div class="cols">
+            <section><h4>The brief</h4><p>Cut breakages and packing time for a two-person studio shipping a few hundred parcels each month.</p></section>
+            <section><h4>What shipped</h4><ul><li>A single flat-packed sleeve</li><li>Five glaze-coded labels</li><li>A numbered kiln-load stamp</li></ul></section>
+            <section><h4>Result</h4><p class="stat">0.3%</p><p>breakage rate, down from 2.1% the year before.</p></section>
+          </div></div></div>
+        </div>
+        <p class="foot lbl">File 03 — keep flat, do not fold</p>
+      </article>
+
+      <!-- FOLDER 3 -->
+      <article class="folder f-cream" style="--i:3">
+        <button class="tab" aria-expanded="false" aria-controls="m3" data-toggle><b>Fieldnotes Atlas</b><i>2023</i></button>
+        <div class="sheet">
+          <header class="head"><p class="lbl">File 04 / 05 · Book &amp; wayfinding</p><h3>Fieldnotes Atlas</h3><p class="rolel">Role: editorial designer</p></header>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice">
+              <rect width="300" height="360" fill="#C9B88F"/>
+              <g transform="rotate(-18 150 170)" fill="none" stroke="#2B2A26" stroke-width="1.3">
+                <ellipse cx="150" cy="170" rx="150" ry="104"/><ellipse cx="150" cy="170" rx="118" ry="80"/>
+                <ellipse cx="150" cy="170" rx="88" ry="58"/><ellipse cx="150" cy="170" rx="58" ry="36"/>
+                <ellipse cx="150" cy="170" rx="30" ry="16"/>
+              </g>
+              <path d="M30 300C80 250 110 290 150 230S220 190 262 90" fill="none" stroke="#F5EFDC" stroke-width="2.5" stroke-dasharray="3 7"/>
+              <circle cx="262" cy="90" r="9" fill="#D98E6B" stroke="#2B2A26" stroke-width="1.5"/>
+              <text x="30" y="334" font-family="DM Mono" font-size="11" letter-spacing="2" fill="#2B2A26">TRAIL 07 · 4.2 KM</text>
+            </svg>
+          </div>
+          <p class="desc">A regional heritage trust needed twelve walking trails to feel like one family. A 240-page field guide, a contour-line map style and signposts that read from ten metres.</p>
+          <dl class="meta">
+            <div><dt>Client</dt><dd>Älvdal Heritage Trust</dd></div>
+            <div><dt>Scope</dt><dd>Book, maps, trail signs</dd></div>
+            <div><dt>Timeline</dt><dd>11 months</dd></div>
+          </dl>
+          <div class="act"><button class="btn" aria-expanded="false" aria-controls="m3" data-toggle><span class="btn-t">Open case study</span><span class="plus" aria-hidden="true"></span></button></div>
+          <div class="more" id="m3"><div class="in"><div class="cols">
+            <section><h4>The brief</h4><p>One visual language for twelve trails, readable in rain, in a hurry, and by walkers aged nine to ninety.</p></section>
+            <section><h4>What shipped</h4><ul><li>A 240-page printed field guide</li><li>A map style with six line weights</li><li>86 signposts, one template</li></ul></section>
+            <section><h4>Result</h4><p class="stat">12</p><p>trails re-signed with the new system in one season.</p></section>
+          </div></div></div>
+        </div>
+        <p class="foot lbl">File 04 — keep flat, do not fold</p>
+      </article>
+
+      <!-- FOLDER 4 -->
+      <article class="folder f-sage" style="--i:4">
+        <button class="tab" aria-expanded="false" aria-controls="m4" data-toggle><b>Lamplight Press</b><i>2022</i></button>
+        <div class="sheet">
+          <header class="head"><p class="lbl">File 05 / 05 · Book covers</p><h3>Lamplight Press</h3><p class="rolel">Role: cover designer</p></header>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice">
+              <rect width="300" height="360" fill="#D98E6B"/>
+              <circle cx="150" cy="170" r="136" fill="#F5EFDC" opacity=".22"/>
+              <circle cx="150" cy="170" r="104" fill="#F5EFDC" opacity=".4"/>
+              <circle cx="150" cy="170" r="70" fill="#F5EFDC"/>
+              <path d="M104 150L134 74h32l30 76z" fill="#2B2A26"/>
+              <rect x="148" y="150" width="4" height="150" fill="#2B2A26"/>
+              <rect x="110" y="298" width="80" height="6" fill="#2B2A26"/>
+              <text x="150" y="334" text-anchor="middle" font-family="DM Mono" font-size="11" letter-spacing="2" fill="#2B2A26">THE QUIET HOUR</text>
+            </svg>
+          </div>
+          <p class="desc">A small publisher's crime-and-quiet list. One lamp, five colours, and a cover system that lets a new title be built in an afternoon without anyone losing sleep.</p>
+          <dl class="meta">
+            <div><dt>Client</dt><dd>Lamplight Press</dd></div>
+            <div><dt>Scope</dt><dd>Cover system, 24 titles</dd></div>
+            <div><dt>Timeline</dt><dd>Ongoing since 2022</dd></div>
+          </dl>
+          <div class="act"><button class="btn" aria-expanded="false" aria-controls="m4" data-toggle><span class="btn-t">Open case study</span><span class="plus" aria-hidden="true"></span></button></div>
+          <div class="more" id="m4"><div class="in"><div class="cols">
+            <section><h4>The brief</h4><p>A list with a recognisable face on a tiny budget, where every cover still feels chosen rather than templated.</p></section>
+            <section><h4>What shipped</h4><ul><li>One master lamp, five palettes</li><li>A spine and barcode grid</li><li>A one-page production guide</li></ul></section>
+            <section><h4>Result</h4><p class="stat">24</p><p>covers built from a single template, so far.</p></section>
+          </div></div></div>
+        </div>
+        <p class="foot lbl">File 05 — keep flat, do not fold</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <p class="lbl">Personnel file / No. 0417</p>
+    <h2 id="about-h">Who is behind<br>the folders</h2>
+    <div class="about">
+      <div>
+        <p class="lead">I trained as a typesetter's apprentice and never quite left the print shop, even when the work moved to screens.</p>
+        <p>For ten years I have worked with small makers, regional institutions and independent publishers who need a clear voice more than a loud one. I sketch on paper first, argue with the printer second, and only then open the laptop.</p>
+        <p>My studio is a single desk in a shared workshop in Gothenburg. I take on four projects a year so each one gets a proper beginning, middle and archive.</p>
+        <ul class="svc">
+          <li>Identity systems <span>logo · type · colour</span></li>
+          <li>Packaging <span>dielines · print</span></li>
+          <li>Editorial <span>books · maps</span></li>
+          <li>Digital products <span>UI · brand</span></li>
+        </ul>
+      </div>
+      <aside class="pcard" aria-label="Personnel card">
+        <header class="lbl"><span>Personnel card</span><span>Ref. ML-0417</span></header>
+        <div class="pbody">
+          <div class="photo" aria-hidden="true">
+            <svg viewBox="0 0 128 160">
+              <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#2B2A26" stroke-opacity=".18" stroke-width="1.5"/></pattern></defs>
+              <rect width="128" height="160" fill="#8FA98C"/><rect width="128" height="160" fill="url(#hatch)"/>
+              <path d="M14 160c4-44 28-58 50-58s46 14 50 58z" fill="#D98E6B"/>
+              <circle cx="64" cy="70" r="30" fill="#F5EFDC"/>
+              <path d="M34 66c2-26 20-34 34-32 16 2 26 14 26 32-10-12-26-16-42-14-8 1-14 6-18 14z" fill="#2B2A26"/>
+            </svg>
+          </div>
+          <dl class="fields">
+            <div><dt>Name</dt><dd>Mara Lindqvist</dd></div>
+            <div><dt>Occupation</dt><dd>Designer, brand and editorial</dd></div>
+            <div><dt>Station</dt><dd>Gothenburg, desk 4</dd></div>
+            <div><dt>Active since</dt><dd>2014</dd></div>
+            <div><dt>Instruments</dt><dd>Pencil, Figma, risograph</dd></div>
+            <div><dt>Languages</dt><dd>Swedish, English, some Portuguese</dd></div>
+          </dl>
+        </div>
+        <div class="pnote">
+          <p>Reliable, early, allergic to drop shadows on type.</p>
+          <span class="stamp">Cleared for<br>new work</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-h">
+    <p class="lbl">Correspondence</p>
+    <h2 id="contact-h">Send a letter,<br>or an email</h2>
+    <p class="sub">Tell me what you are making, who it is for and when it needs to exist. I answer every message within three working days.</p>
+    <div class="envwrap">
+      <div class="letter" aria-hidden="true"><p class="lbl">Dear Mara,</p><p>I have a project and a deadline&hellip;</p></div>
+      <div class="envelope">
+        <div class="face">
+          <p class="ret">M. Lindqvist, Studio<br>Kvarnbacken 12, desk 4<br>413 14 Göteborg</p>
+          <div class="post" aria-hidden="true">
+            <div class="pm"><svg viewBox="0 0 70 70" fill="none" stroke="#2B2A26" stroke-width="1.5"><circle cx="35" cy="35" r="30"/><circle cx="35" cy="35" r="22"/><path d="M8 30h54M8 40h54" stroke-dasharray="3 3"/><text x="35" y="36" text-anchor="middle" font-family="DM Mono" font-size="7" fill="#2B2A26" stroke="none">NOV 26</text></svg></div>
+            <div class="postage"><svg viewBox="0 0 56 70"><rect width="56" height="70" fill="#8FA98C"/><circle cx="28" cy="30" r="14" fill="#D98E6B"/><path d="M0 70V52c14-10 28 6 56-4v22z" fill="#2B2A26"/></svg></div>
+          </div>
+          <div class="to">
+            <p class="lbl">To: the studio</p>
+            <a class="mail" id="mail" href="mailto:hello@mara-lindqvist.studio">hello@mara-lindqvist.studio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="copy" id="copy" type="button">Copy address</button>
+  </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Thank you for<br>reading the files.</p>
+    <div class="fgrid lbl">
+      <span>&copy; 2026 Mara Lindqvist</span>
+      <span>Set in Instrument Serif &amp; DM Mono</span>
+      <a href="#top">Back to the top</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var folders=[].slice.call(document.querySelectorAll('.folder'));
+  function num(f,n){return parseFloat(getComputedStyle(f).getPropertyValue(n));}
+  function stickTop(f){return num(f,'--base')+num(f,'--i')*num(f,'--step');}
+
+  function setOpen(f,open){
+    f.classList.toggle('open',open);
+    f.querySelectorAll('[data-toggle]').forEach(function(b){b.setAttribute('aria-expanded',open);});
+    f.querySelector('.btn-t').textContent=open?'Close case study':'Open case study';
+  }
+  /* An open folder is taller than the screen, so it must stop being sticky
+     (class "free"). We re-scroll by the jump so nothing visibly moves. */
+  function toggle(f){
+    var willOpen=!f.classList.contains('open');
+    function top(){return f.getBoundingClientRect().top;}
+    if(willOpen){
+      var before=top();
+      f.classList.add('free');
+      window.scrollBy({top:top()-before,behavior:'instant'});
+      setOpen(f,true);
+    }else{
+      var t=stickTop(f),now=top();
+      if(now<t){window.scrollBy({top:now-t,behavior:'instant'});}
+      setOpen(f,false);
+      setTimeout(function(){if(!f.classList.contains('open')){f.classList.remove('free');}},600);
+    }
+  }
+  folders.forEach(function(f){
+    f.querySelectorAll('[data-toggle]').forEach(function(b){
+      b.addEventListener('click',function(){toggle(f);});
+    });
+  });
+
+  /* scroll-linked state: the last folder that has reached 55% of the screen is "active" */
+  var ticking=false;
+  function mark(){
+    ticking=false;
+    var line=innerHeight*.55,active=-1;
+    folders.forEach(function(f,i){if(f.getBoundingClientRect().top<line){active=i;}});
+    folders.forEach(function(f,i){
+      f.classList.toggle('is-active',i===active);
+      f.classList.toggle('is-stacked',i<active);
+    });
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(mark);}},{passive:true});
+  addEventListener('resize',mark);
+  mark();
+
+  var copy=document.getElementById('copy'),mail=document.getElementById('mail');
+  copy.addEventListener('click',async function(){
+    try{await navigator.clipboard.writeText(mail.textContent.trim());copy.textContent='Copied, thank you';}
+    catch(e){copy.textContent='Select the address above and copy it';}
+    setTimeout(function(){copy.textContent='Copy address';},2600);
+  });
+})();
+</script>
+<script>window.HOWTO={
+  title:"Stacked Folders Portfolio",
+  en:"Stacked Folder Cards",
+  oneLine:"On a warm paper desk, 5 tabbed folders pile up layer by layer as you scroll, showing only their offset tabs. Open one to expand the case study in place.",
+  structure:[
+    {name:"Nav .nav",desc:"An italic serif name on the left and 3 small monospace anchor links on the right (Files / About / Contact). It is not sticky, so it scrolls away with the page."},
+    {name:"Hero",desc:"A huge italic name, Mara / Lindqvist (second line indented), a one-line job intro, a small preview of four colored paper tabs, and a hanging tag at top right. At the bottom are a facts row and a \"Scroll to open the files\" hint (the arrow bobs up and down)."},
+    {name:"Files heading",desc:"A big \"Five files, newest on top\" heading plus one line of instructions that tells the reader how to play."},
+    {name:"Stacked folders .stack × 5",desc:"5 position:sticky folders. Each has an offset tab (project name + year) and a cream inner sheet with: title, role, cover illustration (SVG), summary, 3 info rows, an \"Open case study\" button, and an expandable brief / shipped / result section in three columns."},
+    {name:"About personnel card",desc:"Self-intro and a list of services on the left. On the right is a Personnel card with ruled-paper lines: an ID photo (SVG), 6 fields, and a red \"Cleared for new work\" stamp."},
+    {name:"Contact envelope",desc:"An airmail envelope with a striped border, holding a return address, postmark, stamp and a large email link. On hover, the letter rises out of the envelope. A \"Copy address\" button sits below."},
+    {name:"Footer",desc:"Cream text on an ink background reading \"Thank you for reading the files.\", plus copyright and font credits. It leaves 140px at the bottom for the floating button."}
+  ],
+  colors:[
+    {name:"Paper",hex:"#E9E2D0",use:"Page background, like warm paper on a desk"},
+    {name:"Ink",hex:"#2B2A26",use:"Body text, lines, buttons, footer background"},
+    {name:"Ink (light)",hex:"#5A5648",use:"Secondary captions and label text"},
+    {name:"Khaki",hex:"#C9B88F",use:"Folder 01 color, background of the 4th cover, email hover highlight"},
+    {name:"Sage",hex:"#8FA98C",use:"Folders 02 and 05, envelope stripes, ID photo background"},
+    {name:"Clay",hex:"#D98E6B",use:"Folder 03, personnel card header, envelope stripes"},
+    {name:"Cream",hex:"#F5EFDC",use:"Folder 04, envelope front, footer text"},
+    {name:"Sheet",hex:"#FBF8EE",use:"Folder inner sheets, personnel card, letter paper"},
+    {name:"Stamp red",hex:"#A8452B",use:"The Cleared stamp and the big result numbers"}
+  ],
+  fonts:[
+    {role:"Display / body",family:"Instrument Serif (regular + italic)",use:"Name, all headings, project titles, body paragraphs. All headings are italic."},
+    {role:"Labels / info",family:"DM Mono (400, 500)",use:"All small uppercase labels, meta rows, buttons and years, with letter-spacing of .1em–.14em"}
+  ],
+  scale:[
+    "Body 20px (19px on mobile), line-height 1.5, Instrument Serif",
+    "Name clamp(76px,19vw,250px), line-height .86, letter-spacing -.025em; section headings clamp(46px,7vw,92px), line-height .95",
+    "Project titles clamp(42px,5.4vw,72px); big case-study numbers 76px italic in stamp red",
+    "DM Mono labels 11–13px, all caps, letter-spacing .1em–.14em",
+    "Stack spacing: base --base:80px, each layer --step:52px (70px / 42px on phones); tab height --tab-h:38px, horizontal tab offset --tab-step:17% (11% on phones)",
+    "Folder padding 16px, sheet padding 28px, border radius 4px/16px; dashed dividers 1px dashed, solid dividers 1.5px",
+    "Page container min(1120px,100% - 32px); 140px at the bottom of the footer to clear the floating button"
+  ],
+  techniques:[
+    {title:"Offset sticky stacking with --i",why:"Each folder only tells CSS which number it is. CSS then works out how far from the top it should stop, so each later folder covers the one before it and leaves just a strip of tab showing.",
+     code:`<article class="folder f-sage" style="--i:1">
+.folder{
+  position:sticky;
+  top:calc(var(--base) + var(--i) * var(--step));
+  z-index:calc(var(--i) + 1);
+  min-height:580px;margin-bottom:14vh;
+}
+:root{ --base:80px; --step:52px; }`},
+    {title:"Draw the folder tab with pseudo-elements",why:"The tab is a rounded rectangle. A small pseudo-element on each side cuts an inward curve, so the tab blends into the folder body like a real divider page.",
+     code:`.tab{
+  position:absolute;
+  left:calc(var(--i) * var(--tab-step) + 22px);
+  top:calc(var(--tab-h) * -1);height:var(--tab-h);
+  background:var(--c);border-radius:12px 12px 0 0;
+}
+.tab::before,.tab::after{content:"";position:absolute;bottom:0;width:12px;height:12px}
+.tab::before{right:100%;background:radial-gradient(circle at 0 0,transparent 11.5px,var(--c) 12px)}
+.tab::after{left:100%;background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--c) 12px)}`},
+    {title:"Scroll link: enlarge the current folder slightly",why:"On every scroll, check which folders have their top past the 55% line of the screen. The last one is the 'current' folder. Give it a class and let CSS handle the scale-up animation.",
+     code:`var ticking=false;
+function mark(){
+  ticking=false;
+  var line=innerHeight*.55,active=-1;
+  folders.forEach(function(f,i){if(f.getBoundingClientRect().top<line){active=i;}});
+  folders.forEach(function(f,i){
+    f.classList.toggle('is-active',i===active);
+    f.classList.toggle('is-stacked',i<active);
+  });
+}
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(mark);}},{passive:true});`},
+    {title:"Layered gradients + SVG noise for a paper feel",why:"No images needed. Add a soft bright-spot gradient, a fine horizontal-line gradient, and a full-screen SVG noise layer blended with multiply. That gives the paper grain.",
+     code:`body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(1100px 520px at 15% -8%,rgba(255,255,255,.4),transparent 70%),
+    repeating-linear-gradient(0deg,rgba(43,42,38,.02) 0 1px,transparent 1px 3px);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .17 0 0 0 0 .16 0 0 0 0 .14 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}`},
+    {title:"Expand animation with grid rows 0fr → 1fr",why:"A normal height:auto cannot be animated. But a grid row going from 0fr to 1fr animates smoothly, and the real content height is worked out for you.",
+     code:`.more{grid-area:more;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+.open .more{grid-template-rows:1fr}
+.more .in{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .55s}
+.open .more .in{visibility:visible;transition-delay:0s}`},
+    {title:"Drop sticky when expanded and compensate the scroll",why:"An expanded folder can be taller than the screen. If it stayed sticky, you could not see the bottom half. So on expand it switches to normal positioning and the page is scrolled back, so nothing seems to jump.",
+     code:`function toggle(f){
+  var willOpen=!f.classList.contains('open');
+  function top(){return f.getBoundingClientRect().top;}
+  if(willOpen){
+    var before=top();
+    f.classList.add('free');
+    window.scrollBy({top:top()-before,behavior:'instant'});
+    setOpen(f,true);
+  }
+}
+.folder.free{position:relative;top:auto}`}
+  ],
+  steps:[
+    "Set up variables first: in :root define the paper color, ink color and four folder colors, then the stacking variables such as --base and --step. Give body a clear paper background.",
+    "Add the paper feel: layer two gradients on body, then use body::before to lay an SVG feTurbulence noise on top (pointer-events:none so it does not block clicks).",
+    "Build the page skeleton: nav → hero → Files heading → .stack (holding 5 article.folder) → About → Contact → footer.",
+    "Write the hero: a huge italic name, a one-line job intro, a monospace facts row and a \"scroll down\" hint, about one screen tall.",
+    "Build one folder: the outer .folder gets the folder color and holds a cream .sheet. The .tab button is absolutely positioned at the top, with ::before / ::after drawing the inward curves.",
+    "Copy it 5 times and only change style=\"--i:N\" and the color class. Both top and z-index are computed from --i, and the tab is offset sideways by --i.",
+    "Lay out the .sheet with grid-template-areas: title, cover illustration, summary, info rows, button. Draw 5 different abstract covers with inline SVG.",
+    "Add expanding: .more uses grid-template-rows 0fr→1fr. In JS, a click toggles .open. When expanding, remove sticky temporarily and compensate the scroll position.",
+    "Add the scroll-linked scale, the About personnel card (with stamp) and the Contact envelope (letter rises on hover). Finally add the phone breakpoint and prefers-reduced-motion."
+  ],
+  prompt:"Build a single-file HTML portfolio site (inline CSS and JS) for a fictional designer, Mara Lindqvist. The style is 'stacked folders on a paper desk'. Use a warm paper background #E9E2D0 and ink #2B2A26. Folder colors: khaki #C9B88F, sage #8FA98C, clay #D98E6B, cream #F5EFDC. Headings use italic Instrument Serif and labels use small uppercase DM Mono. Include a nav, a hero with a huge name, and a 'scroll to open the files' hint. The core is 5 project folders. Each is a tall card with a tab sticking out at the top left (project name + year), and the tabs are offset sideways by index. Use position:sticky with a CSS variable --i so that top is calc(80px + i*52px). As you scroll, the folders pile up and show only their tabs. The current folder scales up slightly (use IntersectionObserver or a scroll event), and a tab lifts on hover. Each folder holds a title, role, 3 info rows, a different abstract cover drawn with inline SVG, a summary and an 'Open case study' button. Clicking the button expands the details in place using grid-template-rows 0fr→1fr. Also add an About personnel card (with a stamp), a Contact airmail envelope (with a copyable email) and a footer. Use layered gradients and SVG noise for a paper texture. It must work on a 400px phone with no horizontal scroll, respect prefers-reduced-motion, and have clearly visible keyboard focus."
+};</script>
+<script src="howto.js"></script>
+</body>
+</html>

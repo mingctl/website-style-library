@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden &amp; Voss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F4F1; --ink:#111111; --red:#E63222; --muted:#6F6F69;
+  --m:clamp(20px,4vw,64px);            /* outer margin */
+  --gap:clamp(8px,1.4vw,24px);         /* gutter between columns */
+  --cols:12;
+  --wrap:min(1440px, 100% - 2*var(--m));
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Inter Tight",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:24px;font-weight:400;
+  padding-bottom:80px;overflow-x:clip;
+  font-feature-settings:"tnum" 0;
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+::selection{background:var(--red);color:var(--paper)}
+.tn{font-variant-numeric:tabular-nums}
+
+/* ---------- the grid ---------- */
+.wrap{width:var(--wrap);margin-inline:auto}
+.g{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap)}
+.s{grid-column:var(--c,1) / span var(--w,12)}   /* e.g. style="--c:4;--w:6" */
+
+.lab{font-size:12px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.lab b{font-weight:700;color:var(--ink)}
+
+/* ---------- grid overlay ---------- */
+.gridov{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;
+  background:repeating-linear-gradient(180deg,rgba(230,50,34,.08) 0 1px,transparent 1px 8px)}
+.gridov div{
+  height:100%;width:var(--wrap);margin-inline:auto;
+  --col:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  background:repeating-linear-gradient(90deg,
+    rgba(230,50,34,.16) 0, rgba(230,50,34,.16) var(--col),
+    transparent var(--col), transparent calc(var(--col) + var(--gap)));
+  box-shadow:inset 1px 0 0 rgba(230,50,34,.55), inset -1px 0 0 rgba(230,50,34,.55);
+}
+.show-grid .gridov{opacity:1;visibility:visible;transition:opacity .2s}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--ink)}
+.bar{align-items:center;min-height:56px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.04em;text-decoration:none;line-height:1}
+.logo i{font-style:normal;color:var(--red)}
+.nav{display:flex;gap:var(--s3);font-size:14px}
+.nav a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.nav a:hover{border-bottom-color:var(--ink)}
+.clock{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock span{color:var(--muted);margin-right:6px}
+.gridbtn{
+  justify-self:end;appearance:none;background:transparent;color:var(--ink);border:1px solid var(--ink);
+  font:inherit;font-size:13px;line-height:16px;padding:6px 12px 6px 10px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;
+  transition:background .15s,color .15s;
+}
+.gridbtn:hover{background:var(--ink);color:var(--paper)}
+.gridbtn .sw{width:8px;height:8px;border:1px solid currentColor}
+.gridbtn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--paper)}
+.gridbtn[aria-pressed="true"] .sw{background:var(--paper);border-color:var(--paper)}
+.gridbtn kbd{font:inherit;font-size:11px;opacity:.6}
+
+/* ---------- hero ---------- */
+section{scroll-margin-top:56px}
+.hero{padding-top:var(--s5)}
+.hero-top{padding-bottom:var(--s6)}
+.name{
+  font-weight:700;font-size:clamp(72px,17vw,260px);line-height:.82;letter-spacing:-.06em;
+  margin-left:-.05em;align-self:end;
+}
+.name .amp{color:var(--red)}
+.info{align-self:end;padding-bottom:.4em}
+.info div{border-top:1px solid var(--ink);padding:var(--s1) 0 var(--s2)}
+.info dt{margin-bottom:4px}
+.info dd{font-size:16px;line-height:24px}
+.info dd b{font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;background:var(--red);margin-right:8px}
+.hero-low{margin-top:var(--s6);border-top:1px solid var(--ink);padding-top:var(--s2);padding-bottom:var(--s7)}
+.lead{font-size:clamp(24px,2.7vw,40px);line-height:1.15;letter-spacing:-.03em;font-weight:700}
+.lead em{font-style:normal;color:var(--red)}
+.jump{display:inline-flex;gap:12px;align-items:center;font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.jump:hover{color:var(--red);border-color:var(--red)}
+
+/* ---------- section heads ---------- */
+.sec-head{border-top:1px solid var(--ink);padding-top:var(--s2);padding-bottom:var(--s6);align-items:end}
+.h2{font-weight:700;font-size:clamp(44px,8vw,128px);line-height:.88;letter-spacing:-.055em;margin-left:-.04em}
+.note{max-width:34ch}
+
+/* ---------- project index ---------- */
+.thead{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap);padding-bottom:var(--s1)}
+.list{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.item{border-bottom:1px solid var(--ink)}
+.row{
+  appearance:none;background:transparent;border:0;font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer;
+  display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap);align-items:baseline;
+  padding:var(--s2) 0;
+  transition:background .18s,color .18s,box-shadow .18s;
+}
+.row:hover,.row:focus-visible{
+  background:var(--ink);color:var(--paper);
+  box-shadow:calc(var(--gap) * -1) 0 0 var(--ink), var(--gap) 0 0 var(--ink);
+}
+.row:focus-visible{outline-offset:2px}
+.r-num{grid-column:1 / span 1;font-variant-numeric:tabular-nums;font-size:14px}
+.r-title{grid-column:2 / span 6;font-weight:700;font-size:clamp(24px,3.4vw,52px);line-height:1.08;letter-spacing:-.04em}
+.r-disc{grid-column:8 / span 3;font-size:15px}
+.r-year{grid-column:11 / span 1;font-variant-numeric:tabular-nums;font-size:15px}
+.r-tog{grid-column:12 / span 1;justify-self:end;font-size:28px;line-height:1;font-weight:400;transition:transform .25s}
+.item.open .r-tog{transform:rotate(45deg)}
+.item.open .r-num{color:var(--red)}
+
+.detail{display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s}
+.item.open .detail{grid-template-rows:1fr;visibility:visible;
+  transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.detail .in{min-height:0;overflow:hidden}
+.detail .g{padding:var(--s2) 0 var(--s5);align-items:start}
+.detail p{max-width:44ch;font-size:17px;line-height:24px}
+.detail dl div{border-top:1px solid var(--ink);padding:var(--s1) 0 var(--s2)}
+.detail dt{margin-bottom:2px}
+
+/* generative artwork: three colours, pure CSS */
+.art{position:relative;width:100%;aspect-ratio:4/5;background:var(--paper);overflow:hidden;container-type:inline-size;border:1px solid var(--ink)}
+.a1{background:
+  radial-gradient(circle at 68% 32%,var(--red) 0 24%,transparent 24.5%),
+  repeating-linear-gradient(0deg,var(--ink) 0 2px,transparent 2px 14px),var(--paper)}
+.a2{background:
+  linear-gradient(var(--ink),var(--ink)) 12% 18%/70% 5% no-repeat,
+  linear-gradient(var(--ink),var(--ink)) 12% 28%/50% 5% no-repeat,
+  linear-gradient(var(--red),var(--red)) 12% 38%/32% 5% no-repeat,
+  linear-gradient(var(--ink),var(--ink)) 12% 48%/62% 5% no-repeat,
+  linear-gradient(var(--ink),var(--ink)) 12% 58%/44% 5% no-repeat,
+  linear-gradient(var(--ink),var(--ink)) 12% 68%/70% 5% no-repeat,var(--paper)}
+.a3{background:
+  linear-gradient(var(--paper),var(--paper)) 50% 50%/18% 62% no-repeat,
+  linear-gradient(var(--paper),var(--paper)) 50% 50%/62% 18% no-repeat,var(--red)}
+.a4{background:var(--ink)}
+.a4::after{content:"Rg";position:absolute;left:8%;bottom:2%;font-weight:700;font-size:78cqw;line-height:1;letter-spacing:-.08em;color:var(--paper)}
+.a4::before{content:"";position:absolute;right:10%;top:9%;width:12%;aspect-ratio:1;background:var(--red);border-radius:50%}
+.a5{background:
+  radial-gradient(circle at 50% 100%,var(--red) 0 46%,transparent 46.5%),
+  radial-gradient(circle at 50% 0,var(--ink) 0 46%,transparent 46.5%),var(--paper)}
+.a6{background:
+  linear-gradient(135deg,var(--ink) 0 50%,transparent 50%),
+  linear-gradient(var(--red),var(--red)) 78% 78%/30% 24% no-repeat,var(--paper)}
+.a7{background:
+  linear-gradient(var(--red),var(--red)) 72% 100%/12% 64% no-repeat,
+  linear-gradient(var(--ink),var(--ink)) 48% 100%/12% 38% no-repeat,
+  linear-gradient(var(--ink),var(--ink)) 24% 100%/12% 22% no-repeat,
+  repeating-linear-gradient(180deg,var(--ink) 0 1px,transparent 1px 10%),var(--paper)}
+.a8{background:
+  radial-gradient(circle at 50% 50%,var(--red) 0 20%,transparent 20.5%),
+  radial-gradient(circle,var(--ink) 0 1.5px,transparent 2px) 0 0/16px 16px,var(--paper)}
+
+/* floating preview that follows the cursor */
+.peek{position:fixed;left:0;top:0;width:220px;z-index:60;pointer-events:none;background:var(--paper);border:1px solid var(--ink);
+  opacity:0;transition:opacity .15s;will-change:transform}
+.peek.on{opacity:1}
+.peek .art{border:0;border-bottom:1px solid var(--ink)}
+.peek .cap{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font-size:12px;line-height:16px}
+.peek .cap b{font-weight:700}
+
+/* ---------- about ---------- */
+.about{padding-bottom:var(--s8)}
+.statement{font-weight:700;font-size:clamp(28px,4.4vw,68px);line-height:1;letter-spacing:-.045em}
+.statement em{font-style:normal;color:var(--red)}
+.cols2{columns:2;column-gap:var(--gap);margin-top:var(--s6)}
+.cols2 p{break-inside:avoid-column;margin-bottom:var(--s3)}
+.facts{margin-top:var(--s6);display:grid;gap:var(--s3)}
+.facts div{border-top:1px solid var(--ink);padding-top:var(--s1)}
+.facts strong{display:block;font-size:clamp(40px,5vw,80px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+
+/* ---------- services ---------- */
+.svc-list{list-style:none;padding:0}
+.svc{border-top:1px solid var(--ink);padding:var(--s2) 0 var(--s5);align-items:start}
+.svc:last-child{border-bottom:1px solid var(--ink)}
+.num{font-weight:700;font-size:clamp(88px,15vw,224px);line-height:.78;letter-spacing:-.07em;font-variant-numeric:tabular-nums;transition:color .2s;margin-left:-.04em}
+.svc:hover .num{color:var(--red)}
+.svc h3{font-size:clamp(26px,3vw,44px);line-height:1.05;letter-spacing:-.035em;font-weight:700}
+.svc ul{list-style:none;padding:0;margin-top:var(--s2)}
+.svc li{font-size:15px;line-height:24px}
+.svc li::before{content:"\2013\00a0"}
+.svc p{max-width:40ch}
+
+/* ---------- contact ---------- */
+.contact{background:var(--ink);color:var(--paper);padding:var(--s2) 0 var(--s7)}
+.contact .lab{color:rgba(244,244,241,.6)}
+.contact .lab b{color:var(--paper)}
+.contact .rule{border-top:1px solid var(--paper);padding-top:var(--s2)}
+.ask{font-weight:700;font-size:clamp(28px,3.6vw,56px);line-height:1.02;letter-spacing:-.04em;margin:var(--s6) 0 var(--s4);max-width:22ch}
+.mail{
+  display:block;width:fit-content;max-width:100%;
+  font-weight:700;font-size:clamp(26px,7.4vw,118px);line-height:1.04;letter-spacing:-.05em;
+  text-decoration:none;overflow-wrap:anywhere;color:var(--paper);
+  background:linear-gradient(var(--red),var(--red)) 0 100%/0 .07em no-repeat;
+  transition:background-size .35s cubic-bezier(.2,.7,.2,1),color .2s;
+}
+.mail:hover{background-size:100% .07em;color:var(--red)}
+.contact-low{margin-top:var(--s7);row-gap:var(--s4)}
+.contact-low dt{margin-bottom:4px}
+.contact-low dd{font-size:16px}
+.copy{appearance:none;background:transparent;color:var(--paper);border:1px solid var(--paper);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer;margin-top:var(--s3);transition:background .15s,color .15s}
+.copy:hover{background:var(--paper);color:var(--ink)}
+
+/* ---------- footer ---------- */
+.foot{padding:var(--s2) 0 var(--s6)}
+.foot .rule{border-top:1px solid var(--ink);padding-top:var(--s2);row-gap:var(--s3)}
+.foot p{font-size:13px;line-height:20px;max-width:46ch}
+.foot kbd{font:inherit;font-weight:700;border:1px solid var(--ink);padding:0 5px}
+.foot a{text-underline-offset:3px}
+.foot a:hover{color:var(--red)}
+
+/* ---------- small screens: 12 -> 4 columns ---------- */
+@media (max-width:760px){
+  :root{--cols:4}
+  .g > .s{grid-column:1 / -1}
+  .top{position:static}
+  .bar{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);padding:var(--s2) 0}
+  .bar .logo{margin-right:auto}
+  .bar .nav{order:5;flex:0 0 100%;gap:var(--s3)}
+  .hero-top{padding-bottom:var(--s4)}
+  .name{font-size:24vw}
+  .info{margin-top:var(--s4)}
+  .hero-low{margin-top:var(--s4);padding-bottom:var(--s6)}
+  .hero-low .s + .s{margin-top:var(--s3)}
+  .sec-head{padding-bottom:var(--s4);row-gap:var(--s2)}
+  .thead{display:none}
+  .r-num{grid-column:1 / span 1}
+  .r-title{grid-column:2 / -1}
+  .r-disc{grid-column:2 / span 2;margin-top:4px;font-size:14px}
+  .r-year{grid-column:4 / span 1;justify-self:end;margin-top:4px;font-size:14px}
+  .r-tog{display:none}
+  .row{padding:var(--s2) 0}
+  .detail .g > *{margin-bottom:var(--s3)}
+  .detail .art{max-width:240px}
+  .cols2{columns:1;margin-top:var(--s4)}
+  .facts{margin-top:var(--s3)}
+  .about{padding-bottom:var(--s7)}
+  .svc{padding-bottom:var(--s4);row-gap:var(--s2)}
+  .num{font-size:96px}
+  .contact-low{margin-top:var(--s5)}
+  .contact-low .s{margin-bottom:var(--s1)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="gridov" aria-hidden="true"><div></div></div>
+
+<header class="top">
+  <div class="wrap g bar">
+    <a class="logo s" style="--c:1;--w:2" href="#top" aria-label="Halden &amp; Voss, top of page">H<i>&amp;</i>V</a>
+    <nav class="nav s" style="--c:3;--w:5" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="clock s" style="--c:8;--w:3" aria-label="Local time in Zürich"><span>ZRH</span><time id="clock">--:--:--</time></div>
+    <button class="gridbtn" id="gridbtn" type="button" aria-pressed="false" style="grid-column:11 / span 2" title="Toggle the 12-column grid overlay (G)"><i class="sw"></i>Grid <kbd>G</kbd></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero wrap" aria-label="Introduction">
+  <div class="g hero-top">
+    <p class="lab s" style="--c:1;--w:6"><b>Studio für Gestaltung</b><br>Identity, editorial, wayfinding</p>
+    <p class="lab s" style="--c:9;--w:4">Portfolio <b>2014&ndash;2026</b><br>Press <b>G</b> to see the grid beneath</p>
+  </div>
+
+  <div class="g">
+    <h1 class="name s" style="--c:1;--w:8">Halden<br><span class="amp">&amp;</span> Voss</h1>
+    <dl class="info s" style="--c:10;--w:3">
+      <div><dt class="lab">Index</dt><dd class="tn"><b>001</b> &ndash; 008 selected projects</dd></div>
+      <div><dt class="lab">Location</dt><dd>Fabrikstrasse 41<br>8005 Z&uuml;rich, CH</dd></div>
+      <div><dt class="lab">Established</dt><dd class="tn">2014 &middot; six designers</dd></div>
+      <div><dt class="lab">Status</dt><dd><span class="dot"></span>Booking from spring 2027</dd></div>
+    </dl>
+  </div>
+
+  <div class="g hero-low">
+    <p class="lead s" style="--c:1;--w:7">We build identities, publications and signage for institutions that would rather be <em>understood</em> than admired.</p>
+    <p class="s" style="--c:10;--w:3;align-self:end"><a class="jump" href="#work">Selected work <span aria-hidden="true">&darr;</span></a></p>
+  </div>
+</section>
+
+<section id="work" class="wrap" aria-labelledby="work-h">
+  <div class="g sec-head">
+    <h2 class="h2 s" id="work-h" style="--c:1;--w:8">Index of work</h2>
+    <p class="note s" style="--c:10;--w:3">Eight projects, 2022&ndash;2026. Hover a row to preview it, click to open the details.</p>
+  </div>
+
+  <div class="thead lab" aria-hidden="true">
+    <span style="grid-column:1 / span 1">No.</span>
+    <span style="grid-column:2 / span 6">Project</span>
+    <span style="grid-column:8 / span 3">Discipline</span>
+    <span style="grid-column:11 / span 1">Year</span>
+  </div>
+
+  <ul class="list" id="list">
+    <li class="item" data-art="a1">
+      <button class="row" type="button" aria-expanded="false" aria-controls="d1">
+        <span class="r-num">01</span><span class="r-title">Nordlicht Festival</span><span class="r-disc">Identity, motion</span><span class="r-year">2026</span><span class="r-tog" aria-hidden="true">+</span>
+      </button>
+      <div class="detail" id="d1"><div class="in"><div class="g">
+        <div class="s" style="--c:2;--w:3"><div class="art a1"></div></div>
+        <div class="s" style="--c:5;--w:5"><p>A winter light festival on the Baltic coast needed one mark that survives projection, banners and a 3 a.m. snowstorm. We drew a sun that never fully sets, then built a ruled system of horizon lines around it.</p></div>
+        <dl class="s" style="--c:10;--w:3"><div><dt class="lab">Client</dt><dd>Nordlicht e.V.</dd></div><div><dt class="lab">Scope</dt><dd>Mark, colour, type, 40-second title sequence</dd></div></dl>
+      </div></div></div>
+    </li>
+    <li class="item" data-art="a2">
+      <button class="row" type="button" aria-expanded="false" aria-controls="d2">
+        <span class="r-num">02</span><span class="r-title">Archiv der Stille</span><span class="r-disc">Editorial, book design</span><span class="r-year">2025</span><span class="r-tog" aria-hidden="true">+</span>
+      </button>
+      <div class="detail" id="d2"><div class="in"><div class="g">
+        <div class="s" style="--c:2;--w:3"><div class="art a2"></div></div>
+        <div class="s" style="--c:5;--w:5"><p>A 412-page catalogue of sound recordings from Alpine monasteries. Every page follows the same six-line baseline; the red bar marks the only recording that has never been played in public.</p></div>
+        <dl class="s" style="--c:10;--w:3"><div><dt class="lab">Client</dt><dd>Stiftung Klangraum</dd></div><div><dt class="lab">Scope</dt><dd>Book, index system, slipcase</dd></div></dl>
+      </div></div></div>
+    </li>
+    <li class="item" data-art="a3">
+      <button class="row" type="button" aria-expanded="false" aria-controls="d3">
+        <span class="r-num">03</span><span class="r-title">Lindqvist Klinik</span><span class="r-disc">Wayfinding, signage</span><span class="r-year">2025</span><span class="r-tog" aria-hidden="true">+</span>
+      </button>
+      <div class="detail" id="d3"><div class="in"><div class="g">
+        <div class="s" style="--c:2;--w:3"><div class="art a3"></div></div>
+        <div class="s" style="--c:5;--w:5"><p>Eleven floors, four languages, many frightened visitors. We removed every sign that did not answer &ldquo;where do I go next?&rdquo; and gave each wing a single colour, a single numeral and one direction of travel.</p></div>
+        <dl class="s" style="--c:10;--w:3"><div><dt class="lab">Client</dt><dd>Klinik Lindqvist AG</dd></div><div><dt class="lab">Scope</dt><dd>Signage system, 340 plans, pictograms</dd></div></dl>
+      </div></div></div>
+    </li>
+    <li class="item" data-art="a4">
+      <button class="row" type="button" aria-expanded="false" aria-controls="d4">
+        <span class="r-num">04</span><span class="r-title">Tarn Rail</span><span class="r-disc">Typeface, timetables</span><span class="r-year">2024</span><span class="r-tog" aria-hidden="true">+</span>
+      </button>
+      <div class="detail" id="d4"><div class="in"><div class="g">
+        <div class="s" style="--c:2;--w:3"><div class="art a4"></div></div>
+        <div class="s" style="--c:5;--w:5"><p>A regional railway asked for timetables that could be read on a wet platform at dusk. Tarn Grotesk has open apertures, a numeral 1 you cannot mistake for a 7, and tabular figures throughout.</p></div>
+        <dl class="s" style="--c:10;--w:3"><div><dt class="lab">Client</dt><dd>Tarntal Bahnen</dd></div><div><dt class="lab">Scope</dt><dd>Custom typeface, timetable grid, station posters</dd></div></dl>
+      </div></div></div>
+    </li>
+    <li class="item" data-art="a5">
+      <button class="row" type="button" aria-expanded="false" aria-controls="d5">
+        <span class="r-num">05</span><span class="r-title">Maison Orlo</span><span class="r-disc">Packaging, identity</span><span class="r-year">2024</span><span class="r-tog" aria-hidden="true">+</span>
+      </button>
+      <div class="detail" id="d5"><div class="in"><div class="g">
+        <div class="s" style="--c:2;--w:3"><div class="art a5"></div></div>
+        <div class="s" style="--c:5;--w:5"><p>A small bakery with a long queue. Two half-circles, one black and one red, become a croissant, a loaf, a coffee lid &mdash; and a stamp pressed into the paper bag by hand.</p></div>
+        <dl class="s" style="--c:10;--w:3"><div><dt class="lab">Client</dt><dd>Maison Orlo</dd></div><div><dt class="lab">Scope</dt><dd>Mark, bags, boxes, shopfront</dd></div></dl>
+      </div></div></div>
+    </li>
+    <li class="item" data-art="a6">
+      <button class="row" type="button" aria-expanded="false" aria-controls="d6">
+        <span class="r-num">06</span><span class="r-title">Kessel Museum</span><span class="r-disc">Exhibition graphics</span><span class="r-year">2023</span><span class="r-tog" aria-hidden="true">+</span>
+      </button>
+      <div class="detail" id="d6"><div class="in"><div class="g">
+        <div class="s" style="--c:2;--w:3"><div class="art a6"></div></div>
+        <div class="s" style="--c:5;--w:5"><p>&ldquo;Iron &amp; Weather&rdquo; filled a former boiler hall. Wall texts sit on a strict diagonal cut, so visitors always know whether they are reading the object or the argument about the object.</p></div>
+        <dl class="s" style="--c:10;--w:3"><div><dt class="lab">Client</dt><dd>Museum Kesselhaus</dd></div><div><dt class="lab">Scope</dt><dd>Wall graphics, labels, catalogue</dd></div></dl>
+      </div></div></div>
+    </li>
+    <li class="item" data-art="a7">
+      <button class="row" type="button" aria-expanded="false" aria-controls="d7">
+        <span class="r-num">07</span><span class="r-title">Pegel</span><span class="r-disc">Annual report</span><span class="r-year">2023</span><span class="r-tog" aria-hidden="true">+</span>
+      </button>
+      <div class="detail" id="d7"><div class="in"><div class="g">
+        <div class="s" style="--c:2;--w:3"><div class="art a7"></div></div>
+        <div class="s" style="--c:5;--w:5"><p>A water utility&rsquo;s report, designed like a gauge. Every figure is drawn to the same scale, so a bad year looks exactly as tall as it is. The client printed it anyway.</p></div>
+        <dl class="s" style="--c:10;--w:3"><div><dt class="lab">Client</dt><dd>Pegel Wasserwerke</dd></div><div><dt class="lab">Scope</dt><dd>Report, data graphics, microsite</dd></div></dl>
+      </div></div></div>
+    </li>
+    <li class="item" data-art="a8">
+      <button class="row" type="button" aria-expanded="false" aria-controls="d8">
+        <span class="r-num">08</span><span class="r-title">Open Atlas</span><span class="r-disc">Digital product</span><span class="r-year">2022</span><span class="r-tog" aria-hidden="true">+</span>
+      </button>
+      <div class="detail" id="d8"><div class="in"><div class="g">
+        <div class="s" style="--c:2;--w:3"><div class="art a8"></div></div>
+        <div class="s" style="--c:5;--w:5"><p>An open-data map for municipal planners. We kept the interface to one typeface, one accent and a dot grid that doubles as the loading state, the scale bar and the brand.</p></div>
+        <dl class="s" style="--c:10;--w:3"><div><dt class="lab">Client</dt><dd>Open Atlas Collective</dd></div><div><dt class="lab">Scope</dt><dd>Interface, design tokens, documentation</dd></div></dl>
+      </div></div></div>
+    </li>
+  </ul>
+</section>
+
+<section id="about" class="wrap about" aria-labelledby="about-h" style="margin-top:var(--s8)">
+  <div class="g sec-head">
+    <h2 class="h2 s" id="about-h" style="--c:1;--w:8">About</h2>
+    <p class="lab s" style="--c:10;--w:3">Studio profile<br><b>Z&uuml;rich, since 2014</b></p>
+  </div>
+  <div class="g">
+    <p class="statement s" style="--c:4;--w:9">Halden &amp; Voss is a small studio with a <em>strict</em> habit: before we draw anything, we decide how many columns it will stand on.</p>
+  </div>
+  <div class="g">
+    <div class="facts s" style="--c:1;--w:3">
+      <div><strong>12</strong><span class="lab">Years in practice</span></div>
+      <div><strong>148</strong><span class="lab">Commissions delivered</span></div>
+      <div><strong>6</strong><span class="lab">Designers, one printer</span></div>
+    </div>
+    <div class="cols2 s" style="--c:7;--w:6">
+      <p>Anna Halden and Jonas Voss met in a typesetting workshop in 2012 and spent two years arguing about leading before founding the studio. The argument never really ended; it became the method. We measure first, decorate never, and treat white space as an active material rather than leftover.</p>
+      <p>Our clients are museums, hospitals, small railways and a surprising number of bakeries. What they share is a need to be understood quickly by people who are tired, hurried or both. A grid is the kindest way we know to organise information for such a reader.</p>
+      <p>We work in small teams, usually three people per project, from first conversation to final proof. Everything is drawn on an eight-point baseline and checked on paper before it is checked on screen.</p>
+      <p>The studio is independent and owned by its designers. We take on about ten projects a year, which is why we can say no, and why the answer is sometimes &ldquo;not until spring&rdquo;.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="wrap" aria-labelledby="services-h">
+  <div class="g sec-head">
+    <h2 class="h2 s" id="services-h" style="--c:1;--w:8">Services</h2>
+    <p class="note s" style="--c:10;--w:3">Four disciplines, one method. Most projects use two or three.</p>
+  </div>
+  <ul class="svc-list">
+    <li class="g svc">
+      <div class="num s" style="--c:1;--w:4" aria-hidden="true">01</div>
+      <div class="s" style="--c:5;--w:4"><h3>Identity systems</h3></div>
+      <div class="s" style="--c:9;--w:4"><p>Marks, colour, typography and the rulebook that keeps them honest after we have left the room.</p>
+        <ul><li>Naming and positioning workshops</li><li>Logo and typographic system</li><li>Brand guidelines, 40 pages or fewer</li></ul></div>
+    </li>
+    <li class="g svc">
+      <div class="num s" style="--c:1;--w:4" aria-hidden="true">02</div>
+      <div class="s" style="--c:5;--w:4"><h3>Editorial &amp; print</h3></div>
+      <div class="s" style="--c:9;--w:4"><p>Books, catalogues, reports and posters, set with a baseline and proofed on the paper they will be printed on.</p>
+        <ul><li>Book and catalogue design</li><li>Annual and sustainability reports</li><li>Print supervision with partner presses</li></ul></div>
+    </li>
+    <li class="g svc">
+      <div class="num s" style="--c:1;--w:4" aria-hidden="true">03</div>
+      <div class="s" style="--c:5;--w:4"><h3>Wayfinding &amp; signage</h3></div>
+      <div class="s" style="--c:9;--w:4"><p>Systems that answer one question, where do I go next, in buildings, stations and exhibitions.</p>
+        <ul><li>Site audits and route mapping</li><li>Pictograms and sign families</li><li>Fabrication drawings and installation</li></ul></div>
+    </li>
+    <li class="g svc">
+      <div class="num s" style="--c:1;--w:4" aria-hidden="true">04</div>
+      <div class="s" style="--c:5;--w:4"><h3>Type &amp; digital</h3></div>
+      <div class="s" style="--c:9;--w:4"><p>Custom and adapted typefaces, plus websites and interfaces built on the same grid as the print work.</p>
+        <ul><li>Bespoke and licensed type families</li><li>Design tokens and component libraries</li><li>Responsive, accessible front-end builds</li></ul></div>
+    </li>
+  </ul>
+</section>
+
+<section id="contact" class="contact" style="margin-top:var(--s8)" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="g rule">
+      <h2 class="lab s" id="contact-h" style="--c:1;--w:4"><b>Contact</b></h2>
+      <p class="lab s" style="--c:9;--w:4">Replies within two working days<br>Mon&ndash;Thu, 09:00&ndash;17:30 CET</p>
+    </div>
+    <p class="ask">Tell us what needs to be understood, and by whom.</p>
+    <a class="mail" href="mailto:hello@haldenvoss.studio">hello@haldenvoss.studio</a>
+    <button class="copy" id="copy" type="button">Copy address</button>
+    <dl class="g contact-low">
+      <div class="s" style="--c:1;--w:3"><dt class="lab">Studio</dt><dd>Fabrikstrasse 41<br>8005 Z&uuml;rich</dd></div>
+      <div class="s" style="--c:4;--w:3"><dt class="lab">Telephone</dt><dd class="tn">+41 44 555 01 41</dd></div>
+      <div class="s" style="--c:7;--w:3"><dt class="lab">Press &amp; talks</dt><dd>press@haldenvoss.studio</dd></div>
+      <div class="s" style="--c:10;--w:3"><dt class="lab">Visits</dt><dd>By appointment, with coffee</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <div class="g rule">
+    <p class="s" style="--c:1;--w:4">&copy; 2026 Halden &amp; Voss Studio GmbH. A fictional studio, built as a real grid.</p>
+    <p class="s" style="--c:5;--w:4">Set in Inter Tight, 400 and 700. Twelve columns, eight-pixel baseline. Press <kbd>G</kbd> to see them.</p>
+    <p class="s" style="--c:10;--w:3"><a href="#top">Back to top &uarr;</a><br>Z&uuml;rich <span class="tn" id="clock2">--:--</span></p>
+  </div>
+</footer>
+<div class="peek" id="peek" aria-hidden="true"><div class="art a1"></div><div class="cap"><b class="tn">01</b><span>Preview</span></div></div>
+
+<script>
+(function(){
+  var d = document, root = d.documentElement;
+
+  /* ---- live clock, Zurich time ---- */
+  var clockEl = d.getElementById('clock'), clock2 = d.getElementById('clock2');
+  var fmt = null;
+  try {
+    fmt = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Zurich', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
+  } catch (err) { fmt = null; }
+  function tick(){
+    var t = fmt ? fmt.format(new Date()) : new Date().toTimeString().slice(0, 8);
+    clockEl.textContent = t;
+    if (clock2) clock2.textContent = t.slice(0, 5);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---- grid overlay: button + G key ---- */
+  var gbtn = d.getElementById('gridbtn');
+  function setGrid(on){
+    root.classList.toggle('show-grid', on);
+    gbtn.setAttribute('aria-pressed', String(on));
+  }
+  function toggleGrid(){ setGrid(!root.classList.contains('show-grid')); }
+  gbtn.addEventListener('click', toggleGrid);
+  d.addEventListener('keydown', function(e){
+    if (e.key.toLowerCase() !== 'g' || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    toggleGrid();
+  });
+
+  /* ---- floating preview that follows the cursor ---- */
+  var peek = d.getElementById('peek');
+  var pArt = peek.querySelector('.art'), pNum = peek.querySelector('.cap b'), pTitle = peek.querySelector('.cap span');
+  var finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+
+  function loop(){
+    var k = reduce.matches ? 1 : 0.18;
+    cx += (tx - cx) * k;
+    cy += (ty - cy) * k;
+    peek.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+    if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) raf = requestAnimationFrame(loop);
+    else raf = 0;
+  }
+  function aim(x, y){
+    var w = peek.offsetWidth, h = peek.offsetHeight;
+    var nx = x + 28;
+    if (nx + w > innerWidth - 8) nx = x - w - 28;
+    tx = nx;
+    ty = Math.min(Math.max(y - h / 2, 8), innerHeight - h - 8);
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function showPeek(item, x, y){
+    if (item.classList.contains('open')) { peek.classList.remove('on'); return; }
+    pArt.className = 'art ' + item.getAttribute('data-art');
+    pNum.textContent = item.querySelector('.r-num').textContent;
+    pTitle.textContent = item.querySelector('.r-title').textContent;
+    aim(x, y);
+    if (!peek.classList.contains('on')) { cx = tx; cy = ty; }
+    peek.classList.add('on');
+  }
+  function hidePeek(){ peek.classList.remove('on'); }
+
+  /* ---- project rows: preview + inline expand ---- */
+  var items = [].slice.call(d.querySelectorAll('.item'));
+  items.forEach(function(item){
+    var btn = item.querySelector('.row');
+    btn.addEventListener('pointerenter', function(e){
+      if (e.pointerType === 'mouse' && finePointer.matches) showPeek(item, e.clientX, e.clientY);
+    });
+    btn.addEventListener('pointermove', function(e){
+      if (e.pointerType === 'mouse' && finePointer.matches) showPeek(item, e.clientX, e.clientY);
+    });
+    btn.addEventListener('pointerleave', hidePeek);
+    btn.addEventListener('focus', function(){
+      if (!btn.matches(':focus-visible')) return;
+      var r = btn.getBoundingClientRect();
+      showPeek(item, r.right - 300, r.top + r.height / 2);
+    });
+    btn.addEventListener('blur', hidePeek);
+    btn.addEventListener('click', function(){
+      var willOpen = !item.classList.contains('open');
+      items.forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.row').setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        hidePeek();
+      }
+    });
+  });
+
+  /* ---- copy e-mail ---- */
+  var cp = d.getElementById('copy');
+  cp.addEventListener('click', function(){
+    var done = function(){
+      cp.textContent = 'Copied';
+      setTimeout(function(){ cp.textContent = 'Copy address'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('hello@haldenvoss.studio').then(done, function(){});
+    }
+  });
+})();
+</script>
+<script>window.HOWTO={
+title:"Swiss Grid Portfolio",
+en:"Swiss Grid Portfolio",
+oneLine:"A visible 12-column grid holds up the whole page: huge tightly-spaced headings, 1px black lines, black and white plus one red. Press the G key to see how everything lines up on the columns.",
+structure:[
+{name:"Grid overlay .gridov",desc:"Semi-transparent red 12-column guides (plus 8px baseline stripes) fixed to the viewport. Hidden by default; shown with the Grid button or the G key."},
+{name:"Header header.top",desc:"A sticky header with a 1px bottom line: the H&V logo, four anchor links, a live Zurich clock and a Grid toggle button. On narrow screens it becomes a non-sticky two-row header."},
+{name:"Hero",desc:"Two small labels at the top, a giant Halden & Voss spanning 8 columns (the & is red), and an Index / Location / Established / Status info column in columns 10–12. Below are a lead sentence and jump links."},
+{name:"Work index #work",desc:"A table-like list of 8 rows: number, title, category, year. On hover the whole row inverts and a geometric preview card follows the mouse. Clicking a row expands the project details below (image, description, client and scope)."},
+{name:"About #about",desc:"Stats on the left in columns 1–3 (12 years, 148 projects, 6 people), a large statement in columns 4–12, and two-column body text aligned to the grid in columns 7–12."},
+{name:"Services #services",desc:"Four service items, each split by 1px lines into three parts: a huge number 01–04, the service name, and a description with a list. The number turns red on hover."},
+{name:"Contact #contact",desc:"A full black block with white text: an invitation line, a giant email link (red underline grows on hover), a copy-address button, and four columns for address, phone, press and visits."},
+{name:"Footer footer",desc:"Under a 1px line, three bits of small text: copyright, a font and grid note (with the G key hint), and back-to-top plus Zurich time."}
+],
+colors:[
+{name:"Paper white",hex:"#F4F4F1",use:"Page and body background, text on black blocks, text on inverted rows"},
+{name:"Ink black",hex:"#111111",use:"Body text, every 1px divider, background of inverted rows and the contact block"},
+{name:"Signal red",hex:"#E63222",use:"The only accent color: the & symbol, the & in the logo, focus ring, on state, big numbers on hover, grid guides (semi-transparent rgba(230,50,34,.16))"},
+{name:"Gray",hex:"#6F6F69",use:"Secondary text such as the small labels (.lab)"}
+],
+fonts:[
+{role:"Only font on the site",family:"Inter Tight (Google Fonts, weights 400 and 700)",use:"Headings and big numbers use 700 with negative letter-spacing; body and captions use 400. Time, years and numbers use tabular-nums."}
+],
+scale:[
+"Spacing scale in multiples of 8: --s1:8 / --s2:16 / --s3:24 / --s4:32 / --s5:48 / --s6:64 / --s7:96 / --s8:128px. All padding and margin come from this list.",
+"Body 16px / line-height 24px (a multiple of 8), small labels 12px / 16px, uppercase, letter-spacing .06em, lead text clamp(24px,2.7vw,40px).",
+"Hero title clamp(72px,17vw,260px), line-height .82, letter-spacing -.06em; section headings clamp(44px,8vw,128px), letter-spacing -.055em; service numbers clamp(88px,15vw,224px), letter-spacing -.07em; email clamp(26px,7.4vw,118px).",
+"Outer margin --m:clamp(20px,4vw,64px), column gap --gap:clamp(8px,1.4vw,24px), max content width 1440px. On narrow screens (≤760px) the 12 columns become 4, and every spanning block becomes full width.",
+"Lines are always 1px solid. No rounded corners and no shadows (the box-shadow on inverted rows is only used to extend the background outward)."
+],
+techniques:[
+{title:"12-column grid + spanning with variables",why:"Cut the page into 12 equal parts, then use --c (start column) and --w (how many columns) to tell each element where to stand. The whole page lines up automatically.",code:`.g{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap)}
+.s{grid-column:var(--c,1) / span var(--w,12)}   /* e.g. style="--c:4;--w:6" */
+
+<h1 class="name s" style="--c:1;--w:8">Halden<br><span class="amp">&amp;</span> Voss</h1>
+<dl class="info s" style="--c:10;--w:3">`},
+{title:"Draw the grid overlay with repeating-linear-gradient",why:"A repeating gradient draws vertical bars: colored where the column is, transparent in the gap. It uses the same variables as the real grid, so the guides match the content exactly.",code:`.gridov div{
+  height:100%;width:var(--wrap);margin-inline:auto;
+  --col:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  background:repeating-linear-gradient(90deg,
+    rgba(230,50,34,.16) 0, rgba(230,50,34,.16) var(--col),
+    transparent var(--col), transparent calc(var(--col) + var(--gap)));
+}
+.show-grid .gridov{opacity:1;visibility:visible;transition:opacity .2s}`},
+{title:"8px spacing scale and baseline rhythm",why:"Make the line height and every spacing a multiple of 8. Then text and white space land on the same invisible horizontal lines, and the layout looks tidy.",code:`:root{
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+}
+body{font-size:16px;line-height:24px}
+.gridov{background:repeating-linear-gradient(180deg,rgba(230,50,34,.08) 0 1px,transparent 1px 8px)}`},
+{title:"Invert the whole row on hover",why:"On hover and keyboard focus, only the background and text color change. A left and right box-shadow pushes the black out into the page margins a little, while the row text stays on the grid columns.",code:`.row:hover,.row:focus-visible{
+  background:var(--ink);color:var(--paper);
+  box-shadow:calc(var(--gap) * -1) 0 0 var(--ink), var(--gap) 0 0 var(--ink);
+}
+.r-num{grid-column:1 / span 1;font-variant-numeric:tabular-nums;font-size:14px}
+.r-title{grid-column:2 / span 6;font-weight:700;font-size:clamp(24px,3.4vw,52px);line-height:1.08;letter-spacing:-.04em}`},
+{title:"Preview card that follows the mouse",why:"The card is fixed at the top left of the viewport. Each frame, JS makes it 'chase' the mouse target a small step (easing), then moves it with translate3d. This is smooth and does not trigger reflow.",code:`function loop(){
+  var k = reduce.matches ? 1 : 0.18;
+  cx += (tx - cx) * k;
+  cy += (ty - cy) * k;
+  peek.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+  if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) raf = requestAnimationFrame(loop);
+  else raf = 0;
+}
+function aim(x, y){
+  var w = peek.offsetWidth, h = peek.offsetHeight;
+  var nx = x + 28;
+  if (nx + w > innerWidth - 8) nx = x - w - 28;
+  tx = nx;
+  ty = Math.min(Math.max(y - h / 2, 8), innerHeight - h - 8);
+  if (!raf) raf = requestAnimationFrame(loop);
+}`},
+{title:"Tabular numbers and a live clock",why:"Time and years use tabular-nums so every digit has the same width, and the text does not wobble as seconds tick. The clock uses Intl to read the Zurich time zone directly.",code:`.clock{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+fmt = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Zurich', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
+function tick(){
+  var t = fmt ? fmt.format(new Date()) : new Date().toTimeString().slice(0, 8);
+  clockEl.textContent = t;
+}
+tick();
+setInterval(tick, 1000);`}
+],
+steps:[
+"Start with a blank page: set the viewport, background color #F4F4F1 and text color #111, load Inter Tight 400/700, and set body to 16px / line-height 24px.",
+"Define variables: outer margin --m, column gap --gap, column count --cols:12, the 8-multiple spacing scale --s1…--s8, and the content width --wrap.",
+"Write .g (display:grid + repeat(12,1fr)) and .s (uses --c and --w to span columns). After that, every block is just a placement within the 12 columns.",
+"Build the hero first: Halden & Voss in weight 700, huge size, negative letter-spacing and line-height .82, spanning 8 columns. On the right, in columns 10–12, put a stack of info rows with 1px top lines.",
+"Build the work index: each row is a button holding number, title, category, year and plus sign in 1 / 6 / 3 / 1 / 1 columns. Add hover inversion and 1px dividers.",
+"Use grid-template-rows:0fr→1fr for the in-row expansion. Write 8 gradient-only geometric images .a1–.a8, one per project, shared by the expanded area and the preview card.",
+"Write the JS: a mouse-following preview card (easing + translate3d), the accordion expansion, and the Zurich clock.",
+"Build the grid overlay: fixed position + repeating-linear-gradient, toggled with .show-grid by the Grid button and the G key.",
+"Finish About / Services / Contact / Footer, then add the 760px breakpoint (12 columns become 4), focus rings and prefers-reduced-motion."
+],
+prompt:"Write me a single-file HTML portfolio page for a Swiss International Style design studio. The fictional studio is called Halden & Voss and is based in Zurich. Use only off-white #F4F4F1, black #111 and one red, #E63222. Use only the font Inter Tight (400 and 700), with huge headings, negative letter-spacing and tight line-height. Build the whole page on a visible 12-column CSS Grid with generous outer margins. Use two variables, --c and --w, to control how many columns each element spans, and make all spacing a multiple of 8px. The header is sticky and has navigation, a live Zurich clock (tabular-nums) and a Grid button. Clicking it, or pressing the G key, overlays semi-transparent red 12-column guides made with repeating-linear-gradient. In the hero, the name spans 8 columns, with an info column in columns 10–12. The work index is a table-like list of 8 rows (number, title, category, year). Hovering inverts the whole row and shows a preview card that follows the mouse (pure CSS gradient geometry, different for each project). Clicking expands the details inside the row. Also add a two-column About text, a services list with huge numbers, a black contact block with a giant email link, and a footer. It must be responsive (4 columns on narrow screens), have no horizontal scroll, respect prefers-reduced-motion, show visible focus, and leave 80px of space at the bottom."
+};</script>
+<script src="howto.js"></script>
+</body>
+</html>

@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot Okafor Loud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF4D6;
+  --ink:#000;
+  --paper:#fff;
+  --yellow:#FFDE59;
+  --pink:#FF6B9D;
+  --cyan:#5CE1E6;
+  --lime:#B6F03C;
+  --bw:3px;
+  --sh:6px 6px 0 var(--ink);
+  --sh-sm:3px 3px 0 var(--ink);
+  --f-head:"Archivo Black",Impact,sans-serif;
+  --f-body:"Space Grotesk",system-ui,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#0d0d0d;
+  --ink:#FFF4D6;
+  --paper:#1a1a1a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 1.05rem/1.55 var(--f-body);
+  padding-bottom:80px;
+  overflow-x:hidden;
+  transition:background .2s,color .2s;
+}
+h1,h2,h3{font-family:var(--f-head);font-weight:400;line-height:.98;margin:0;text-transform:uppercase}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+section{position:relative}
+.sec{padding:clamp(56px,9vw,110px) 0}
+.band{border-block:var(--bw) solid var(--ink);color:#000}
+.band .paper,.band .acc,.band .field{color:var(--ink)}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 28px;margin-bottom:clamp(28px,5vw,52px)}
+.sec-head h2{font-size:clamp(2.3rem,6.4vw,4.4rem)}
+.sec-head p{max-width:34ch}
+.kicker{display:inline-block;border:var(--bw) solid var(--ink);background:var(--paper);color:var(--ink);padding:2px 10px;box-shadow:var(--sh-sm);margin-bottom:14px;transform:rotate(-2deg)}
+
+/* focus: thick black + yellow */
+:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 3px var(--yellow)}
+.btn:focus-visible,.field:focus-visible,.drag:focus-visible{box-shadow:var(--sh),0 0 0 3px var(--yellow)}
+
+/* button: physical press */
+.btn{
+  display:inline-block;font:700 1rem/1 var(--f-body);text-transform:uppercase;letter-spacing:.03em;
+  text-decoration:none;color:#000;background:var(--yellow);
+  border:var(--bw) solid var(--ink);padding:.85em 1.25em;
+  box-shadow:var(--sh);cursor:pointer;
+  transition:transform .08s,box-shadow .08s;
+}
+.btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+.btn.pink{background:var(--pink)}
+.btn.cyan{background:var(--cyan)}
+.btn.lime{background:var(--lime)}
+.btn.white{background:#fff}
+.btn.sm{padding:.6em .9em;font-size:.85rem;box-shadow:var(--sh-sm)}
+.btn.sm:hover{box-shadow:1px 1px 0 var(--ink)}
+.btn.sm:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:var(--bw) solid var(--ink)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.logo{font:400 1.45rem/1 var(--f-head);text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--pink);border:var(--bw) solid var(--ink);display:block}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.nav ul a{font:700 .9rem var(--f-body);text-decoration:none;padding:6px 10px;border:var(--bw) solid transparent}
+.nav ul a:hover{border-color:var(--ink);background:var(--yellow);color:#000}
+@media(max-width:900px){.nav ul{display:none}}
+@media(max-width:480px){.nav .hire{display:none}}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,72px) 0 clamp(70px,10vw,120px)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.8rem,11.2vw,8.6rem);letter-spacing:-.02em;line-height:.9}
+.hero h1 span{display:block}
+.hl{display:inline-block;background:var(--yellow);color:#000;border:var(--bw) solid var(--ink);padding:0 .14em;box-shadow:var(--sh);transform:rotate(-2deg);margin:.06em 0}
+.hero .lede{max-width:44ch;font-size:1.2rem;margin:26px 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:18px}
+.hero-art{position:relative;padding:34px 10px 54px}
+.win{background:var(--paper);color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:var(--sh);transform:rotate(2deg)}
+.win-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:var(--bw) solid var(--ink);background:var(--cyan);color:#000}
+.win-bar i{width:12px;height:12px;border-radius:50%;border:2px solid #000;background:#fff}
+.win-bar span{margin-left:8px;font:500 .72rem var(--f-mono)}
+.win-body{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:230px}
+.blk{border:var(--bw) solid var(--ink)}
+.b1{grid-column:1/3;background:var(--pink);height:84px;display:grid;place-items:center;font:400 1.5rem var(--f-head);color:#000}
+.b2{background:var(--lime)}
+.b3{background:var(--yellow);display:grid;place-items:center;font:400 2.6rem var(--f-head);color:#000}
+.tbadge{position:absolute;z-index:3;border:var(--bw) solid var(--ink);box-shadow:var(--sh-sm);padding:6px 12px;font:500 .8rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#000;white-space:nowrap}
+.tb-open{background:var(--pink);top:6px;left:-6px;transform:rotate(-8deg);font-size:.95rem}
+.tb-lorem{background:var(--cyan);bottom:22px;left:6%;transform:rotate(4deg)}
+.spin{position:absolute;right:-8px;bottom:-14px;width:min(40%,168px);z-index:4;filter:drop-shadow(5px 5px 0 var(--ink))}
+.spin .ring{transform-box:view-box;transform-origin:50% 50%;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:460px;width:100%;margin:0 auto}}
+
+/* marquee tape */
+.tape-zone{overflow:hidden;padding:30px 0;margin-top:-30px}
+.tape{
+  background:#000;color:var(--yellow);
+  border-block:var(--bw) solid var(--ink);
+  transform:rotate(-3deg);width:110%;margin-left:-5%;
+  overflow:hidden;white-space:nowrap;
+}
+.tape.t2{transform:rotate(1.6deg);background:var(--pink);color:#000;margin-top:-34px;border-color:var(--ink)}
+.tape .track{display:inline-flex;animation:marquee 26s linear infinite;padding:12px 0}
+.tape.t2 .track{animation-direction:reverse;animation-duration:32s}
+.tape span{font:400 1.5rem/1 var(--f-head);text-transform:uppercase;padding-right:1.4rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* work cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,44px)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{
+  position:relative;color:#000;border:var(--bw) solid var(--ink);box-shadow:var(--sh);
+  padding:clamp(20px,3vw,30px);transform:rotate(var(--r,0deg));
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;
+  display:flex;flex-direction:column;gap:14px;
+}
+.card:hover{transform:rotate(0deg) translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+.card .num{font:400 clamp(4rem,9vw,6.5rem)/.8 var(--f-head);-webkit-text-stroke:var(--bw) #000;color:transparent}
+.card h3{font-size:clamp(1.6rem,3vw,2.1rem)}
+.card p{max-width:36ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{border:2px solid #000;background:#fff;color:#000;border-radius:999px;padding:3px 12px;font:500 .74rem var(--f-mono);text-transform:uppercase;letter-spacing:.05em}
+.card .foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.c1{--r:-1.5deg;background:var(--pink)}
+.c2{--r:1.2deg;background:var(--cyan)}
+.c3{--r:1.8deg;background:var(--lime)}
+.c4{--r:-1deg;background:var(--yellow)}
+
+/* accordion */
+.acc{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh);margin-bottom:22px}
+.acc-q{
+  all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:16px;
+  padding:18px clamp(14px,3vw,26px);font:400 clamp(1.2rem,3vw,1.9rem)/1.05 var(--f-head);text-transform:uppercase;color:var(--ink)
+}
+.acc-q:focus-visible{outline:3px solid #000;outline-offset:-6px;box-shadow:inset 0 0 0 3px var(--yellow)}
+.acc-q .n{font:500 .8rem var(--f-mono);border:2px solid var(--ink);padding:2px 8px;background:var(--yellow);color:#000}
+.acc-q .plus{margin-left:auto;font-style:normal;width:38px;height:38px;flex:none;display:grid;place-items:center;border:var(--bw) solid var(--ink);background:var(--pink);color:#000;font-size:1.5rem;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.acc:hover .plus{background:var(--cyan)}
+.acc.open .plus{transform:rotate(135deg)}
+.acc-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.34,1.56,.64,1)}
+.acc.open .acc-a{grid-template-rows:1fr}
+.acc-in{overflow:hidden;min-height:0}
+.acc-in div{padding:4px clamp(14px,3vw,26px) 24px;border-top:var(--bw) dashed var(--ink);padding-top:18px;display:grid;grid-template-columns:1fr auto;gap:12px 28px;align-items:end}
+.acc.open .acc-in div{animation:bounce .65s ease-out}
+@keyframes bounce{0%{transform:translateY(-22px)}40%{transform:translateY(9px)}65%{transform:translateY(-5px)}85%{transform:translateY(2px)}100%{transform:none}}
+.acc-in .price{font:500 .8rem var(--f-mono);text-transform:uppercase;border:2px solid var(--ink);padding:4px 10px;background:var(--lime);color:#000;white-space:nowrap}
+@media(max-width:600px){.acc-in div{grid-template-columns:1fr}}
+
+/* sticker playground */
+.pad{
+  position:relative;height:480px;border:var(--bw) solid var(--ink);box-shadow:var(--sh);
+  background-color:#D9A066;
+  background-image:radial-gradient(#B9824A 2px,transparent 2.5px),radial-gradient(#B9824A 1.5px,transparent 2px);
+  background-size:22px 22px,34px 34px;background-position:0 0,11px 17px;
+  overflow:hidden;touch-action:none;
+}
+.pad-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);text-align:center;font:400 clamp(1.6rem,5vw,3.2rem)/1 var(--f-head);text-transform:uppercase;color:#000;opacity:.22;pointer-events:none;width:80%}
+.drag{
+  position:absolute;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  border:var(--bw) solid #000;box-shadow:4px 4px 0 #000;color:#000;
+  transform:rotate(var(--r,0deg));transition:box-shadow .1s,transform .1s;
+  display:grid;place-items:center;font:400 1.4rem/1 var(--f-head);text-transform:uppercase;text-align:center;
+}
+.drag.lift{cursor:grabbing;box-shadow:10px 10px 0 #000;transform:rotate(var(--r,0deg)) scale(1.07)}
+.drag svg{display:block}
+.s1{width:110px;height:110px;background:var(--yellow);border-radius:50%;--r:-8deg}
+.s2{padding:14px 18px;background:var(--pink);--r:6deg;font-size:1.7rem}
+.s3{width:100px;height:100px;background:var(--cyan);--r:10deg}
+.s4{padding:10px 16px;background:var(--lime);--r:-5deg;font:500 .85rem var(--f-mono);letter-spacing:.06em}
+.s5{width:96px;height:96px;background:#fff;border-radius:50%;--r:-12deg}
+.s6{padding:16px 14px;background:var(--yellow);--r:4deg;font-size:1.1rem;line-height:1.1}
+.pad-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:30px}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:center}
+@media(max-width:900px){.prices{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+.plan{background:var(--paper);color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:26px;display:flex;flex-direction:column;gap:16px;position:relative}
+.plan.mid{background:var(--yellow);color:#000;transform:rotate(-2.5deg) scale(1.05);box-shadow:10px 10px 0 var(--ink);padding-block:38px}
+.plan h3{font-size:1.8rem}
+.plan .amt{font:400 clamp(2.6rem,5vw,3.6rem)/1 var(--f-head)}
+.plan .amt small{font:500 .8rem var(--f-mono);letter-spacing:.04em}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.28em;width:16px;height:16px;background:var(--lime);border:2px solid #000}
+.plan .btn{text-align:center;margin-top:auto}
+.pop{position:absolute;top:-18px;right:-12px;background:var(--pink);color:#000;border:var(--bw) solid #000;box-shadow:var(--sh-sm);padding:4px 12px;transform:rotate(6deg)}
+
+/* faq */
+details{background:var(--paper);color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:var(--sh-sm);margin-bottom:18px}
+summary{cursor:pointer;list-style:none;padding:16px 20px;font:700 1.1rem/1.3 var(--f-body);display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.6rem/1 var(--f-head);flex:none}
+details[open] summary::after{content:"\2212"}
+details[open] summary{background:var(--cyan);color:#000;border-bottom:var(--bw) solid var(--ink)}
+details p{padding:16px 20px}
+summary:focus-visible{outline-offset:-6px}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:start}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.contact-grid h2{font-size:clamp(2.6rem,7vw,5rem)}
+form{background:var(--paper);color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:var(--sh);padding:clamp(18px,3vw,30px);display:grid;gap:18px}
+label{display:grid;gap:6px;font:500 .78rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.field{font:400 1rem/1.4 var(--f-body);color:var(--ink);background:var(--bg);border:var(--bw) solid var(--ink);padding:12px;width:100%;border-radius:0;box-shadow:var(--sh-sm)}
+textarea.field{min-height:120px;resize:vertical}
+.field::placeholder{color:var(--ink);opacity:.5}
+.win-ok{margin-top:26px;background:var(--lime);color:#000;border:var(--bw) solid #000;box-shadow:var(--sh);padding:20px 22px;transform:rotate(-2deg);animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+.win-ok[hidden]{display:none}
+.win-ok h3{font-size:1.7rem;margin-bottom:6px}
+@keyframes pop{from{transform:rotate(-12deg) scale(.3);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}
+
+/* footer */
+footer{background:#000;color:var(--yellow);border-top:var(--bw) solid var(--ink);padding:56px 0 calc(32px + 80px)}
+:root[data-theme="dark"] footer{background:#000}
+footer .big{font:400 clamp(3rem,14vw,11rem)/.85 var(--f-head);text-transform:uppercase;color:var(--yellow);margin-bottom:34px;overflow-wrap:anywhere}
+footer .cols{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-start;justify-content:space-between}
+footer ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+footer a{color:#fff}
+footer a:hover{background:var(--yellow);color:#000}
+footer .mono{color:var(--pink)}
+footer small{display:block;margin-top:34px;color:#fff;opacity:.7}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .tape .track{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Dot Okafor</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#stickers">Stickers</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <button class="btn sm white" id="theme" type="button" aria-pressed="false">Mode: <span>Light</span></button>
+    <a class="btn sm pink hire" href="#contact">Hire me</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker mono">Freelance web designer / Lagos + Leeds</p>
+      <h1>
+        <span>I make</span>
+        <span><em class="hl" style="font-style:normal">loud</em></span>
+        <span>websites.</span>
+      </h1>
+      <p class="lede">Hi, I'm Dot. I design and build bold, fast, slightly rude websites for small brands that are tired of looking like everyone else. Big type, flat colour, zero beige.</p>
+      <div class="cta">
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn pink" href="#contact">Book a call</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span>dotokafor.fun/loud</span></div>
+        <div class="win-body">
+          <div class="blk b1">BIG. FLAT. LOUD.</div>
+          <div class="blk b2"></div>
+          <div class="blk b3">?!</div>
+        </div>
+      </div>
+      <span class="tbadge tb-open">Open for work</span>
+      <span class="tbadge tb-lorem">0% lorem ipsum</span>
+      <svg class="spin" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs><path id="circ" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs>
+        <circle cx="100" cy="100" r="96" fill="#B6F03C" stroke="#000" stroke-width="6"/>
+        <g class="ring">
+          <text font-family="Archivo Black, Impact, sans-serif" font-size="19" fill="#000" letter-spacing="1">
+            <textPath href="#circ" textLength="430" lengthAdjust="spacing">BOOKING JANUARY • SAY HI • NO BORING •</textPath>
+          </text>
+        </g>
+        <circle cx="100" cy="100" r="36" fill="#FF6B9D" stroke="#000" stroke-width="5"/>
+        <polygon points="100,78 106,94 123,94 109,104 114,120 100,110 86,120 91,104 77,94 94,94" fill="#FFDE59" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="tape-zone" aria-hidden="true">
+  <div class="tape"><div class="track">
+    <span>Brand sites</span><span>★</span><span>Web shops</span><span>★</span><span>Motion</span><span>★</span><span>Design systems</span><span>★</span><span>Rescue missions</span><span>★</span>
+    <span>Brand sites</span><span>★</span><span>Web shops</span><span>★</span><span>Motion</span><span>★</span><span>Design systems</span><span>★</span><span>Rescue missions</span><span>★</span>
+  </div></div>
+  <div class="tape t2"><div class="track">
+    <span>Booking January</span><span>●</span><span>Replies in 24h</span><span>●</span><span>Fixed prices</span><span>●</span><span>No lorem ipsum</span><span>●</span>
+    <span>Booking January</span><span>●</span><span>Replies in 24h</span><span>●</span><span>Fixed prices</span><span>●</span><span>No lorem ipsum</span><span>●</span>
+  </div></div>
+</div>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker mono">01 / Selected work</span><h2>Things I<br>made loud</h2></div>
+      <p>Four recent projects. Each one started with a client saying "we don't want to look corporate" and ended with them being right.</p>
+    </div>
+    <div class="grid">
+      <article class="card c1">
+        <div class="num">01</div>
+        <h3>Pogo Pet Food</h3>
+        <p>A rebrand and online shop for a dog-treat startup. Sales of the "Sad Biscuit" bundle tripled in six weeks.</p>
+        <ul class="tags"><li>Branding</li><li>Web shop</li><li>Illustration</li></ul>
+        <div class="foot"><span class="mono">2025 / 8 weeks</span><a class="btn sm white" href="#contact">View →</a></div>
+      </article>
+      <article class="card c2">
+        <div class="num">02</div>
+        <h3>Tuesday Tides</h3>
+        <p>A tide-table app site for surfers in Cornwall. Every tide gets a colour, every colour gets a mood.</p>
+        <ul class="tags"><li>Product site</li><li>Motion</li><li>Data viz</li></ul>
+        <div class="foot"><span class="mono">2025 / 5 weeks</span><a class="btn sm white" href="#contact">View →</a></div>
+      </article>
+      <article class="card c3">
+        <div class="num">03</div>
+        <h3>Mango Court</h3>
+        <p>A co-op of 40 mango farmers needed one place to sell crates directly. Now they ship to 11 countries.</p>
+        <ul class="tags"><li>Web shop</li><li>Design system</li><li>i18n</li></ul>
+        <div class="foot"><span class="mono">2024 / 10 weeks</span><a class="btn sm white" href="#contact">View →</a></div>
+      </article>
+      <article class="card c4">
+        <div class="num">04</div>
+        <h3>Basement Radio</h3>
+        <p>Community radio with a live "now playing" ticker and a schedule you can actually read at 2am.</p>
+        <ul class="tags"><li>Web app</li><li>Audio</li><li>Accessibility</li></ul>
+        <div class="foot"><span class="mono">2024 / 6 weeks</span><a class="btn sm white" href="#contact">View →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="services" style="background:var(--lime)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker mono">02 / What I do</span><h2>Four ways<br>to hire me</h2></div>
+      <p>Click a row. Prices are real, fixed, and written down so nobody has to send an awkward email.</p>
+    </div>
+    <div class="acc open">
+      <button class="acc-q" id="q1" aria-expanded="true" aria-controls="a1"><span class="n">01</span>Brand sites<i class="plus" aria-hidden="true">+</i></button>
+      <div class="acc-a" id="a1" role="region" aria-labelledby="q1"><div class="acc-in"><div>
+        <p>A one-to-six page site that sounds like you and looks like nobody else. Includes a type system, a colour kit, and a homepage you can edit yourself without calling me at midnight.</p>
+        <span class="price">from $2,400</span>
+      </div></div></div>
+    </div>
+    <div class="acc">
+      <button class="acc-q" id="q2" aria-expanded="false" aria-controls="a2"><span class="n">02</span>Web shops<i class="plus" aria-hidden="true">+</i></button>
+      <div class="acc-a" id="a2" role="region" aria-labelledby="q2"><div class="acc-in"><div>
+        <p>Shopify or custom checkout, product pages that make people hungry, and a cart that does not feel like a tax form. I also write the product copy if you hate doing it.</p>
+        <span class="price">from $5,200</span>
+      </div></div></div>
+    </div>
+    <div class="acc">
+      <button class="acc-q" id="q3" aria-expanded="false" aria-controls="a3"><span class="n">03</span>Motion + play<i class="plus" aria-hidden="true">+</i></button>
+      <div class="acc-a" id="a3" role="region" aria-labelledby="q3"><div class="acc-in"><div>
+        <p>Buttons that squish, cards that wobble, scroll moments that earn their keep. Always light, always optional, and always switched off for people who prefer reduced motion.</p>
+        <span class="price">from $1,200</span>
+      </div></div></div>
+    </div>
+    <div class="acc">
+      <button class="acc-q" id="q4" aria-expanded="false" aria-controls="a4"><span class="n">04</span>Rescue missions<i class="plus" aria-hidden="true">+</i></button>
+      <div class="acc-a" id="a4" role="region" aria-labelledby="q4"><div class="acc-in"><div>
+        <p>Your site exists, it is beige, and nobody clicks anything. Give me five days: I audit it, fix the three things hurting you most, and hand back a punch list for the rest.</p>
+        <span class="price">flat $900</span>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="stickers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker mono">03 / Playground</span><h2>Stick it<br>anywhere</h2></div>
+      <p>My sticker drawer, spilled onto a cork board. Grab one with a mouse, finger or pen. Focus one and use the arrow keys, too.</p>
+    </div>
+    <div class="pad" id="pad">
+      <div class="pad-hint" aria-hidden="true">Make a mess</div>
+      <div class="drag s1" tabindex="0" role="img" aria-label="Star sticker, draggable" data-x="6" data-y="8"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 40,24 62,24 44,38 51,60 32,46 13,60 20,38 2,24 24,24" fill="#FF6B9D" stroke="#000" stroke-width="4" stroke-linejoin="round"/></svg></div>
+      <div class="drag s2" tabindex="0" role="img" aria-label="WOW sticker, draggable" data-x="48" data-y="6">Wow!</div>
+      <div class="drag s3" tabindex="0" role="img" aria-label="Lightning sticker, draggable" data-x="68" data-y="36"><svg width="56" height="64" viewBox="0 0 56 64" aria-hidden="true"><polygon points="34,2 6,36 26,36 18,62 50,24 30,24" fill="#FFDE59" stroke="#000" stroke-width="4" stroke-linejoin="round"/></svg></div>
+      <div class="drag s4" tabindex="0" role="img" aria-label="Snack sticker, draggable" data-x="8" data-y="46">100% snack</div>
+      <div class="drag s5" tabindex="0" role="img" aria-label="Smiley sticker, draggable" data-x="38" data-y="60"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="20" cy="22" r="4" fill="#000"/><circle cx="40" cy="22" r="4" fill="#000"/><path d="M12 36 Q30 54 48 36" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/></svg></div>
+      <div class="drag s6" tabindex="0" role="img" aria-label="Drag me sticker, draggable" data-x="62" data-y="72">Drag<br>me</div>
+    </div>
+    <div class="pad-bar">
+      <button class="btn lime" id="reset" type="button">Tidy up</button>
+      <span class="mono">6 stickers / 0 rules</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="pricing" style="background:var(--cyan)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker mono">04 / Pricing</span><h2>Pick a<br>size</h2></div>
+      <p>Fixed price, fixed scope, half up front. Revisions are included. Surprises are not.</p>
+    </div>
+    <div class="prices">
+      <article class="plan">
+        <h3>Poster</h3>
+        <div class="amt">$2.4k <small>/ one page</small></div>
+        <ul><li>One long, loud landing page</li><li>Custom type + colour kit</li><li>Delivered in 2 weeks</li><li>2 rounds of changes</li></ul>
+        <a class="btn" href="#contact">Get a Poster</a>
+      </article>
+      <article class="plan mid">
+        <span class="pop mono">Most picked</span>
+        <h3>Billboard</h3>
+        <div class="amt">$6.8k <small>/ up to 6 pages</small></div>
+        <ul><li>Everything in Poster</li><li>CMS you can edit alone</li><li>Motion + play layer</li><li>Delivered in 5 weeks</li><li>30 days of free fixes</li></ul>
+        <a class="btn pink" href="#contact">Get a Billboard</a>
+      </article>
+      <article class="plan">
+        <h3>Parade</h3>
+        <div class="amt">$14k+ <small>/ the whole thing</small></div>
+        <ul><li>Brand, site and shop</li><li>Design system handoff</li><li>Weekly show-and-tell calls</li><li>Launch-day support</li></ul>
+        <a class="btn" href="#contact">Plan a Parade</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq-grid">
+    <div class="sec-head" style="margin:0">
+      <div><span class="kicker mono">05 / Questions</span><h2>Asked<br>a lot</h2></div>
+    </div>
+    <div>
+      <details open>
+        <summary>Is loud the same as unreadable?</summary>
+        <p>Never. Every colour pair on this page passes contrast checks, and the body text is plain. Loud is for headlines and buttons. The paragraphs behave.</p>
+      </details>
+      <details>
+        <summary>How fast can you start?</summary>
+        <p>I take two projects at a time. Right now the next open slot is the first week of January. Book a call and I will tell you honestly if that works.</p>
+      </details>
+      <details>
+        <summary>Do you work with big companies?</summary>
+        <p>Sometimes, if there is one person with the power to say yes. Committees and I do not get along. Small teams, founders and co-ops are my sweet spot.</p>
+      </details>
+      <details>
+        <summary>Will the site be fast?</summary>
+        <p>Yes. No heavy frameworks unless you need them, no stock photo carousels, no mystery scripts. My sites usually load in under a second on a mid-range phone.</p>
+      </details>
+      <details>
+        <summary>Can I edit it myself afterwards?</summary>
+        <p>That is the point. You get a simple editor, a 20-minute recorded walkthrough, and my phone number for the first month.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="contact" style="background:var(--pink)">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="kicker mono">06 / Say hi</span>
+      <h2>Got a<br>quiet site?<br>Let's fix it.</h2>
+      <p style="margin-top:22px;max-width:38ch;font-size:1.15rem">Tell me what you are making and when you need it. I reply within 24 hours, usually with a question and a bad joke.</p>
+    </div>
+    <div>
+      <form id="form" novalidate>
+        <label>Your name<input class="field" id="f-name" name="name" type="text" placeholder="Ada Lovelace" required autocomplete="name"></label>
+        <label>Email<input class="field" id="f-email" name="email" type="email" placeholder="ada@example.com" required autocomplete="email"></label>
+        <label>What are you making?<textarea class="field" id="f-msg" name="message" placeholder="A shop for handmade kites, launching in March..." required></textarea></label>
+        <p id="form-err" class="mono" role="alert" style="color:var(--ink)" hidden></p>
+        <button class="btn" type="submit">Send it →</button>
+      </form>
+      <div class="win-ok" id="ok" role="status" hidden>
+        <h3>Message launched!</h3>
+        <p>A very confident pigeon has your note. (Nothing was actually sent. This is a demo, so the pigeon is fictional.)</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Stay loud.</div>
+    <div class="cols">
+      <div>
+        <span class="mono">Dot Okafor</span>
+        <p style="max-width:30ch;margin-top:8px;color:#fff">Independent web designer. Made in a small room with a very large monitor.</p>
+      </div>
+      <div>
+        <span class="mono">Elsewhere</span>
+        <ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#pricing">Pricing</a></li></ul>
+      </div>
+      <div>
+        <span class="mono">Say hi</span>
+        <ul><li><a href="#contact">hello@dotokafor.example</a></li><li><a href="#top">Back to top ↑</a></li></ul>
+      </div>
+    </div>
+    <small class="mono">© 2026 Dot Okafor. All stickers removable.</small>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* dark mode: flip a data attribute, CSS variables do the rest */
+  const root = document.documentElement;
+  const tbtn = document.getElementById('theme');
+  tbtn.addEventListener('click', () => {
+    const dark = root.dataset.theme === 'dark';
+    root.dataset.theme = dark ? 'light' : 'dark';
+    tbtn.setAttribute('aria-pressed', String(!dark));
+    tbtn.querySelector('span').textContent = dark ? 'Light' : 'Dark';
+  });
+
+  /* accordion: one open at a time */
+  document.querySelectorAll('.acc-q').forEach(q => q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.acc-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!wasOpen) {
+      item.classList.add('open');
+      q.setAttribute('aria-expanded', 'true');
+    }
+  }));
+
+  /* draggable stickers */
+  const pad = document.getElementById('pad');
+  const stickers = pad.querySelectorAll('.drag');
+  let z = 10;
+  function place(el, x, y) {
+    const p = pad.getBoundingClientRect();
+    x = Math.max(0, Math.min(x, p.width - el.offsetWidth));
+    y = Math.max(0, Math.min(y, p.height - el.offsetHeight));
+    el.style.left = (x / p.width * 100) + '%';
+    el.style.top = (y / p.height * 100) + '%';
+  }
+  function home() {
+    stickers.forEach(el => {
+      el.style.left = el.dataset.x + '%';
+      el.style.top = el.dataset.y + '%';
+    });
+  }
+  home();
+  stickers.forEach(el => {
+    let ox = 0, oy = 0;
+    el.addEventListener('pointerdown', e => {
+      el.setPointerCapture(e.pointerId);
+      ox = e.clientX - pad.getBoundingClientRect().left - el.offsetLeft;
+      oy = e.clientY - pad.getBoundingClientRect().top - el.offsetTop;
+      el.classList.add('lift');
+      el.style.zIndex = ++z;
+    });
+    el.addEventListener('pointermove', e => {
+      if (!el.hasPointerCapture(e.pointerId)) return;
+      const p = pad.getBoundingClientRect();
+      place(el, e.clientX - p.left - ox, e.clientY - p.top - oy);
+    });
+    ['pointerup', 'pointercancel'].forEach(t =>
+      el.addEventListener(t, () => el.classList.remove('lift')));
+    el.addEventListener('keydown', e => {
+      const d = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -14], ArrowDown: [0, 14] }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      el.style.zIndex = ++z;
+      place(el, el.offsetLeft + d[0], el.offsetTop + d[1]);
+    });
+  });
+  document.getElementById('reset').addEventListener('click', home);
+
+  /* fake form submit: no network */
+  const form = document.getElementById('form');
+  const ok = document.getElementById('ok');
+  const err = document.getElementById('form-err');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = form.elements.name.value.trim();
+    const email = form.elements.email.value.trim();
+    const msg = form.elements.message.value.trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) {
+      err.textContent = 'Need a name, a real-looking email, and a message.';
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    form.reset();
+    ok.hidden = false;
+    ok.style.animation = 'none';
+    void ok.offsetWidth;
+    ok.style.animation = '';
+  });
+})();
+</script>
+
+<script>window.HOWTO={
+  title:"Neo-Brutalist Sticker Portfolio",
+  en:"Neo-brutalism Sticker Portfolio",
+  oneLine:"Cream background + thick solid black borders + hard shadows with no blur + flat saturated color blocks. Every element is made into a 'sticker', and buttons really feel pressed down.",
+  structure:[
+    {name:"Nav bar",desc:"A sticky cream bar. Logo on the left, anchor links in the middle, and on the right a dark mode switch and a Hire me button."},
+    {name:"Hero",desc:"A huge stacked headline with \"LOUD\" highlighted in an outlined yellow block. On the right is a browser-window illustration with an \"OPEN FOR WORK\" sticker on top and a rotating circular text badge."},
+    {name:"Diagonal Marquee",desc:"Two crossing diagonal bands: yellow text on black, and black text on pink. The text scrolls forever."},
+    {name:"Work",desc:"4 project cards, each with a different background color, a slight tilt, a huge number, pill tags and a \"View →\" button."},
+    {name:"Services accordion",desc:"A green full-width band with 4 clickable service rows. Content bounces open and the price is shown."},
+    {name:"Sticker playground",desc:"A cork-board panel with 6 draggable stickers. It works with mouse, touch and arrow keys, and has a \"Tidy up\" reset button."},
+    {name:"Pricing",desc:"A cyan full-width band with three price cards. The middle one is bigger and tilted, with a small \"Most picked\" label."},
+    {name:"FAQ",desc:"5 questions and answers built with native details/summary. The heading turns cyan when open."},
+    {name:"Contact",desc:"A pink full-width band with a name / email / message form. Submitting does not go online. It just pops up a funny \"Message launched!\" success sticker."},
+    {name:"Footer",desc:"Pure black background, a huge \"Stay loud.\", three columns of links and a copyright line."}
+  ],
+  colors:[
+    {name:"Cream",hex:"#FFF4D6",use:"Page background, input background"},
+    {name:"Pure black",hex:"#000000",use:"All borders, hard shadows and body text (becomes cream in dark mode)"},
+    {name:"Paper white",hex:"#FFFFFF",use:"Background of the accordion, form, price cards and pill tags"},
+    {name:"Yellow",hex:"#FFDE59",use:"Main button, highlight block, marquee text, focus ring"},
+    {name:"Pink",hex:"#FF6B9D",use:"Contact band background, badge, second button"},
+    {name:"Cyan",hex:"#5CE1E6",use:"Pricing band background, cards, open FAQ heading"},
+    {name:"Lime",hex:"#B6F03C",use:"Services band background, rotating badge, checkbox squares"},
+    {name:"Dark background",hex:"#0D0D0D",use:"Page background in dark mode"},
+    {name:"Dark paper",hex:"#1A1A1A",use:"Card / form background in dark mode"},
+    {name:"Cork",hex:"#D9A066",use:"Sticker panel background (dot texture #B9824A)"}
+  ],
+  fonts:[
+    {role:"Headings",family:"Archivo Black",use:"All h1/h2/h3, big numbers, and large text other than buttons. All uppercase."},
+    {role:"Body",family:"Space Grotesk",use:"Paragraphs, buttons, nav, form inputs"},
+    {role:"Labels",family:"DM Mono",use:"Pill tags, small kicker headings, prices, form labels. All uppercase with letter-spacing."}
+  ],
+  scale:[
+    "Borders are always 3px (variable --bw) in the --ink color. Hard shadow is 6px 6px 0 (small: 3px 3px 0). Never use a blur value.",
+    "Hero title clamp(2.8rem, 11.2vw, 8.6rem), line-height .9, letter-spacing -.02em; section headings clamp(2.3rem, 6.4vw, 4.4rem), line-height .98.",
+    "Body 1.05rem / 1.55; lead text 1.2rem; monospace labels .78rem, letter-spacing .06em, uppercase.",
+    "Section vertical spacing clamp(56px, 9vw, 110px), max container width 1180px, side margins clamp(16px, 4vw, 32px).",
+    "Card rotation only from -1.5deg to 1.8deg; middle price card -2.5deg with scale(1.05); buttons move 2px on hover and 6px when pressed.",
+    "Leave 80px of extra space at the page bottom to make room for an external floating button. Responsive breakpoints at 900px / 860px / 760px."
+  ],
+  techniques:[
+    {title:"Define borders and shadows with CSS variables, then flip the palette",why:"Store colors, borders and shadows as variables. To switch themes you only change a few variables, and the whole page inverts.",code:`:root{
+  --bg:#FFF4D6;
+  --ink:#000;
+  --paper:#fff;
+  --bw:3px;
+  --sh:6px 6px 0 var(--ink);
+}
+:root[data-theme="dark"]{
+  --bg:#0d0d0d;
+  --ink:#FFF4D6;
+  --paper:#1a1a1a;
+}
+/* JS: toggle data-theme when the button is clicked */
+tbtn.addEventListener('click', () => {
+  const dark = root.dataset.theme === 'dark';
+  root.dataset.theme = dark ? 'light' : 'dark';
+});`},
+    {title:"A button that gets 'pressed down'",why:"On hover the button moves toward its shadow and the shadow gets shorter. On press it sits flat on the shadow, like pushing a real physical button.",code:`.btn{
+  display:inline-block;font:700 1rem/1 var(--f-body);text-transform:uppercase;letter-spacing:.03em;
+  text-decoration:none;color:#000;background:var(--yellow);
+  border:var(--bw) solid var(--ink);padding:.85em 1.25em;
+  box-shadow:var(--sh);cursor:pointer;
+  transition:transform .08s,box-shadow .08s;
+}
+.btn:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}`},
+    {title:"Tilted cards",why:"Each card only sets its own --r angle variable. On hover it turns back to 0 degrees and springs up with an elastic curve, like a sticker being peeled off.",code:`.card{
+  position:relative;color:#000;border:var(--bw) solid var(--ink);box-shadow:var(--sh);
+  padding:clamp(20px,3vw,30px);transform:rotate(var(--r,0deg));
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;
+  display:flex;flex-direction:column;gap:14px;
+}
+.card:hover{transform:rotate(0deg) translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+.c1{--r:-1.5deg;background:var(--pink)}
+.c2{--r:1.2deg;background:var(--cyan)}`},
+    {title:"Rotating text badge with SVG textPath",why:"First draw a circular path. Then lay the text along that path. Finally, rotate only that group of text.",code:`<svg class="spin" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><path id="circ" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs>
+  <circle cx="100" cy="100" r="96" fill="#B6F03C" stroke="#000" stroke-width="6"/>
+  <g class="ring">
+    <text font-family="Archivo Black, Impact, sans-serif" font-size="19" fill="#000" letter-spacing="1">
+      <textPath href="#circ" textLength="430" lengthAdjust="spacing">BOOKING JANUARY • SAY HI • NO BORING •</textPath>
+    </text>
+  </g>
+</svg>
+/* CSS */
+.spin .ring{transform-box:view-box;transform-origin:50% 50%;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}`},
+    {title:"Endless diagonal marquee",why:"Write the same line of text twice. Move the whole strip left by half its length, then loop. It looks like seamless scrolling. Rotate the strip a few degrees and it becomes diagonal tape.",code:`.tape{
+  background:#000;color:var(--yellow);
+  border-block:var(--bw) solid var(--ink);
+  transform:rotate(-3deg);width:110%;margin-left:-5%;
+  overflow:hidden;white-space:nowrap;
+}
+.tape .track{display:inline-flex;animation:marquee 26s linear infinite;padding:12px 0}
+@keyframes marquee{to{transform:translateX(-50%)}}`},
+    {title:"Drag stickers with Pointer Events",why:"On press, 'capture' the pointer. On move, convert the pointer position to a percentage and write it to left/top. Mouse, finger and pen can all drag, and resizing the window will not misplace anything.",code:`function place(el, x, y) {
+  const p = pad.getBoundingClientRect();
+  x = Math.max(0, Math.min(x, p.width - el.offsetWidth));
+  y = Math.max(0, Math.min(y, p.height - el.offsetHeight));
+  el.style.left = (x / p.width * 100) + '%';
+  el.style.top = (y / p.height * 100) + '%';
+}
+el.addEventListener('pointerdown', e => {
+  el.setPointerCapture(e.pointerId);
+  ox = e.clientX - pad.getBoundingClientRect().left - el.offsetLeft;
+  oy = e.clientY - pad.getBoundingClientRect().top - el.offsetTop;
+  el.classList.add('lift');
+  el.style.zIndex = ++z;
+});
+el.addEventListener('pointermove', e => {
+  if (!el.hasPointerCapture(e.pointerId)) return;
+  const p = pad.getBoundingClientRect();
+  place(el, e.clientX - p.left - ox, e.clientY - p.top - oy);
+});`}
+  ],
+  steps:[
+    "Set up variables in :root first: cream background, black --ink, 4 saturated colors, --bw:3px, --sh:6px 6px 0 var(--ink). Also prepare a data-theme dark override on html.",
+    "Load three fonts: Archivo Black, Space Grotesk, DM Mono. Headings are all caps, body uses Space Grotesk, labels use DM Mono.",
+    "Build the page skeleton: sticky nav, hero, diagonal marquee, work, services, stickers, pricing, FAQ, contact, footer. Each section uses .sec for the same vertical spacing.",
+    "Build the hero: a huge stacked headline with one word in an inline-block yellow outlined block rotated -2deg. On the right, build a browser window out of divs, then add a rotated sticker badge and a circular SVG textPath badge.",
+    "Write .btn: border + hard shadow. :hover moves 2px and shortens the shadow. :active moves 6px with no shadow. Every other button reuses it.",
+    "Build the work cards: each gets a different background and a --r angle variable. Numbers are big hollow outlined text and tags are rounded pills. Cards turn upright on hover.",
+    "Build the services accordion: transition grid-template-rows from 0fr to 1fr, with an elastic cubic-bezier and a bounce keyframe. Use JS to toggle .open and aria-expanded.",
+    "Build the sticker board: cork color + radial-gradient dots, stickers with position:absolute, dragged with Pointer Events, plus arrow key support.",
+    "Finish up: three price cards (middle one tilted and enlarged), details for the FAQ, a fake-submit form, and finally the dark mode switch, focus ring, prefers-reduced-motion and 80px of space at the page bottom."
+  ],
+  prompt:"Build a single-file HTML (inline CSS and JS, only Google Fonts may be loaded) portfolio for a freelance designer in a 'neo-brutalism + sticker' style. The fictional designer is Dot Okafor, with the tagline I make loud websites. Use a cream #FFF4D6 background, 3px solid black borders everywhere, and hard 6px 6px 0 shadows everywhere, with no blur allowed. Fill colors are only yellow #FFDE59, pink #FF6B9D, cyan #5CE1E6 and lime #B6F03C. Fonts: Archivo Black for headings, Space Grotesk for body, DM Mono for labels. The page includes: a sticky nav with a dark mode switch (invert using CSS variables plus data-theme); a hero with a huge stacked headline where one word sits in a yellow outlined highlight block, with a rotating OPEN FOR WORK sticker and a circular rotating text badge made with SVG textPath; two diagonal marquees with yellow text on black; 4 project cards with different background colors, slight tilts, big numbers and pill tags; a services accordion with a bounce animation on click; 6 stickers on a cork board that can be dragged with Pointer Events; three price cards (the middle one tilted and enlarged); an FAQ; a contact form that pops up a funny success sticker after a fake submit; and a black footer. Buttons move 2px and shrink the shadow on hover, and move until the shadow is 0 on active. It must fit a 400px width with no horizontal scroll, respect prefers-reduced-motion, use a black-and-yellow focus ring, and leave 80px of space at the page bottom."
+};</script><script src="howto.js"></script>
+</body>
+</html>

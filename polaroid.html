@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noa's Shoebox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wood:#C9A57A;
+  --ink:#3A2A1C;
+  --ink-soft:rgba(58,42,28,.74);
+  --paper:#FBF8F1;
+  --cream:#F3ECDD;
+  --map:#EADFC4;
+  --label:#2B2A33;
+  --label-text:#F4F1E8;
+  --stamp:#A63D2F;
+  --pink:#E7A9A0;
+  --mustard:#E3B55B;
+  --rule:rgba(80,120,170,.28);
+  --pw:200px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--wood);
+  background-image:
+    radial-gradient(ellipse at 28% 0%,rgba(255,240,210,.38),transparent 62%),
+    repeating-linear-gradient(90deg,transparent 0 158px,rgba(58,34,14,.5) 158px 160px),
+    repeating-linear-gradient(90deg,rgba(255,236,200,.14) 0 160px,transparent 160px 320px,rgba(70,38,12,.09) 320px 480px),
+    repeating-linear-gradient(90deg,rgba(90,52,20,.08) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(90deg,rgba(90,52,20,.05) 0 2px,transparent 2px 19px);
+  color:var(--ink);
+  font:400 17px/1.6 Fraunces,Georgia,serif;
+  padding-bottom:80px;
+  overflow-x:clip;
+  min-height:100vh;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:16px}
+.mono{font-family:"Courier Prime",monospace}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;padding-top:20px;padding-bottom:6px}
+.mark{font-style:italic;font-weight:600;font-size:21px;text-decoration:none}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{font:700 13px "Courier Prime",monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .85fr;gap:36px;align-items:center;padding-top:34px;padding-bottom:30px}
+.kicker{font:700 13px "Courier Prime",monospace;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
+.label-h{font:700 clamp(25px,6vw,52px)/1.1 "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:26px}
+.strip{
+  display:block;width:fit-content;max-width:100%;
+  background:linear-gradient(#3b3a46,var(--label) 45%,#1f1e25);
+  color:var(--label-text);
+  padding:.28em .6em .24em;border-radius:3px;
+  text-shadow:0 -1px 0 rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.28);
+  box-shadow:0 3px 0 rgba(0,0,0,.2),0 12px 16px -8px rgba(40,22,8,.7);
+  animation:print 1.1s steps(18,end) backwards;
+}
+.strip.a{transform:rotate(-1.4deg)}
+.strip.b{transform:rotate(.9deg) translateX(1.4em);margin-top:.35em;animation-delay:1s;background:linear-gradient(#f0ece0,#e1dccd 50%,#cbc5b3);color:var(--label);text-shadow:0 1px 0 rgba(255,255,255,.7)}
+@keyframes print{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.lede{font-size:clamp(17px,2.4vw,20px);max-width:34em;margin-bottom:14px}
+.lede em{font-style:italic}
+.byline{font:500 26px/1 Caveat,cursive;margin-top:20px}
+.print{position:relative;width:min(300px,86%);margin:0 auto;background:var(--paper);padding:5.5% 5.5% 0;transform:rotate(4deg);
+  box-shadow:0 1px 1px rgba(58,34,14,.3),0 18px 30px -10px rgba(58,34,14,.55)}
+.print .ph{aspect-ratio:1}
+.print figcaption{font:500 28px/1 Caveat,cursive;text-align:center;padding:14px 0 18px}
+.washi{position:absolute;width:112px;height:30px;opacity:.9;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 5px,transparent 5px 10px),var(--pink);
+  clip-path:polygon(0 0,4% 12%,0 25%,4% 38%,0 50%,4% 62%,0 75%,4% 88%,0 100%,100% 100%,96% 88%,100% 75%,96% 62%,100% 50%,96% 38%,100% 25%,96% 12%,100% 0);
+  box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.washi.m{background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 4px,transparent 4px 14px),var(--mustard)}
+.print .washi{top:-14px;left:50%;margin-left:-56px;transform:rotate(-4deg)}
+
+/* section heads */
+.sec{padding-top:56px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px}
+h2{font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.01em}
+.hand{font:500 25px/1.15 Caveat,cursive;max-width:30em}
+
+/* controls */
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:22px}
+.tabs,.acts{display:flex;gap:8px;flex-wrap:wrap}
+.tab,.btn{
+  font:700 14px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;
+  min-height:44px;padding:8px 16px;cursor:pointer;color:var(--ink);
+  background:var(--paper);border:2px solid var(--ink);border-radius:6px;
+  box-shadow:0 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s;
+}
+.tab small{font:inherit;font-weight:400;opacity:.7;margin-left:4px}
+.tab[aria-selected="true"]{background:var(--label);color:var(--label-text);text-shadow:0 -1px 0 #000}
+.btn:hover,.tab:hover{transform:translateY(-1px)}
+.btn:active,.tab:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.chap{margin-top:18px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline}
+.chap b{font:700 14px "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase}
+.chap span{font-style:italic}
+
+/* the desk and its prints */
+.desk{position:relative;margin-top:14px;border:2px dashed rgba(58,42,28,.3);border-radius:14px;background:rgba(110,66,24,.1);transition:height .4s}
+.pola{
+  position:absolute;left:0;top:0;width:var(--pw);height:calc(var(--pw)*1.2);
+  transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s,1));
+  perspective:900px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.pola.glide{transition:transform .65s cubic-bezier(.3,1.25,.5,1)}
+.pola.toss{animation:toss .85s cubic-bezier(.2,.8,.3,1) var(--d,0s) backwards}
+@keyframes toss{
+  from{transform:translate(var(--x),calc(var(--y) - 520px)) rotate(calc(var(--r) + 50deg)) scale(1.3);opacity:0}
+  55%{opacity:1}
+  72%{transform:translate(var(--x),calc(var(--y) + 8px)) rotate(calc(var(--r) - 3deg)) scale(.99)}
+}
+.pola.lift{--s:1.05;cursor:grabbing}
+.pola:focus-visible{outline:none}
+.pola:focus-visible .front{outline:3px dashed var(--ink);outline-offset:4px}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.15,.4,1)}
+.pola.flipped .flip{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:2px;
+  box-shadow:0 1px 1px rgba(58,34,14,.3),0 6px 12px -4px rgba(58,34,14,.45);
+  transition:box-shadow .2s;
+}
+.pola.lift .face{box-shadow:0 2px 3px rgba(58,34,14,.25),0 22px 26px -8px rgba(58,34,14,.55)}
+.front{background:var(--paper);padding:calc(var(--pw)*.07) calc(var(--pw)*.07) 0}
+.ph{position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.ph svg{display:block;width:100%;aspect-ratio:1;pointer-events:none}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.34),transparent 38%,transparent 70%,rgba(255,255,255,.08))}
+.cap{font:500 calc(var(--pw)*.112)/.95 Caveat,cursive;text-align:center;padding:calc(var(--pw)*.04) 2px 0;overflow:hidden;max-height:calc(var(--pw)*.26)}
+.back{
+  transform:rotateY(180deg);background-color:var(--cream);
+  background-image:repeating-linear-gradient(180deg,transparent 0 calc(var(--pw)*.1 - 1px),var(--rule) calc(var(--pw)*.1 - 1px) calc(var(--pw)*.1));
+  padding:calc(var(--pw)*.08) calc(var(--pw)*.09);
+}
+.back .date{font:700 calc(var(--pw)*.058)/1 "Courier Prime",monospace;letter-spacing:.12em;margin-bottom:calc(var(--pw)*.03)}
+.back .note{font:500 calc(var(--pw)*.108)/calc(var(--pw)*.1) Caveat,cursive;max-width:92%;margin-top:calc(var(--pw)*.04)}
+.back .no{position:absolute;left:calc(var(--pw)*.09);bottom:calc(var(--pw)*.07);font:400 calc(var(--pw)*.05)/1 "Courier Prime",monospace;opacity:.6}
+.stamp{position:absolute;right:calc(var(--pw)*.04);bottom:calc(var(--pw)*.05);width:calc(var(--pw)*.5);color:var(--stamp);opacity:.88;transform:rotate(-10deg);mix-blend-mode:multiply}
+
+/* journal */
+.book{
+  position:relative;margin-top:26px;max-width:820px;
+  background-color:var(--cream);
+  background-image:repeating-linear-gradient(180deg,transparent 0 27px,var(--rule) 27px 28px);
+  background-position:0 6px;
+  border-radius:4px 10px 10px 4px;padding:28px 18px 28px 40px;
+  box-shadow:0 1px 1px rgba(58,34,14,.3),0 24px 36px -16px rgba(58,34,14,.6);
+  --dcol:74px;
+}
+.book::before{content:"";position:absolute;left:calc(40px + var(--dcol) + 12px);top:0;bottom:0;width:2px;background:rgba(166,61,47,.55)}
+.book::after{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:16px;background:radial-gradient(circle,rgba(58,42,28,.6) 0 5px,transparent 6px) 0 0/16px 56px repeat-y}
+.entry{display:grid;grid-template-columns:var(--dcol) 1fr;gap:0 24px;margin-top:28px}
+.entry:first-child{margin-top:0}
+.day{font:700 15px/28px "Courier Prime",monospace;letter-spacing:.06em}
+.day span{display:block;font-weight:400;font-size:12px;letter-spacing:.1em;opacity:.75}
+.place{font:700 30px/28px Caveat,cursive}
+.entry p{font-size:16px;line-height:28px}
+.mood{display:inline-block;font:700 11px/1 "Courier Prime",monospace;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--stamp);color:var(--stamp);padding:3px 6px;border-radius:3px;transform:rotate(-3deg);vertical-align:2px;margin-left:8px}
+
+/* route */
+.map{
+  position:relative;margin-top:26px;padding:26px 16px 14px;background-color:var(--map);
+  background-image:linear-gradient(rgba(58,42,28,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(58,42,28,.07) 1px,transparent 1px),linear-gradient(90deg,transparent 49.6%,rgba(58,42,28,.2) 50%,rgba(255,255,255,.4) 50.5%,transparent 51%);
+  background-size:28px 28px,28px 28px,100% 100%;
+  box-shadow:0 1px 1px rgba(58,34,14,.3),0 20px 30px -14px rgba(58,34,14,.55);
+}
+.map svg{display:block;width:100%;max-width:700px;margin:0 auto}
+.map .washi{top:-12px}
+.map .washi.l{left:18px;transform:rotate(-8deg)}
+.map .washi.r{right:18px;transform:rotate(6deg)}
+.map text{font-family:Caveat,cursive;font-weight:700;font-size:22px;fill:var(--ink);text-anchor:middle}
+.map .n{font-family:"Courier Prime",monospace;font-size:9px;fill:var(--paper);font-weight:700}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.stat{position:relative;background:var(--paper);padding:26px 18px 18px;text-align:center;box-shadow:0 1px 1px rgba(58,34,14,.3),0 14px 22px -10px rgba(58,34,14,.55)}
+.stat:nth-child(1){transform:rotate(-1.6deg)}
+.stat:nth-child(2){transform:rotate(1.1deg)}
+.stat:nth-child(3){transform:rotate(-.6deg)}
+.stat .washi{top:-13px;left:50%;margin-left:-45px;width:90px;height:26px}
+.stat b{display:block;font-weight:600;font-size:clamp(40px,7vw,60px);line-height:1;letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;font:700 13px "Courier Prime",monospace;letter-spacing:.18em;text-transform:uppercase}
+.stat i{display:block;font:500 22px/1.1 Caveat,cursive;margin-top:6px;opacity:.85}
+
+/* footer */
+.foot{margin-top:70px}
+.foot-card{position:relative;max-width:620px;margin:0 auto;background:var(--paper);padding:34px 24px 26px;text-align:center;transform:rotate(-.8deg);box-shadow:0 1px 1px rgba(58,34,14,.3),0 18px 28px -12px rgba(58,34,14,.55)}
+.foot-card .washi{top:-14px;left:50%;margin-left:-70px;width:140px;transform:rotate(2deg)}
+.foot-card p{font-size:15px}
+.foot-card .sign{font:500 30px/1.1 Caveat,cursive;margin-bottom:6px}
+.foot-card a{font:700 13px "Courier Prime",monospace;letter-spacing:.14em;text-transform:uppercase;display:inline-block;margin-top:12px;padding:8px 4px}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:34px}
+  .print{margin-bottom:6px}
+}
+@media (max-width:560px){
+  .book{padding-right:12px;--dcol:62px}
+  .entry{gap:0 20px}
+  .place{font-size:27px}
+  .stats{grid-template-columns:1fr;gap:26px}
+  .stat{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 14px;padding-top:28px}
+  .stat span,.stat i{margin-top:0}
+  .stat i{flex-basis:100%;margin-top:6px}
+  .strip.b{transform:rotate(.9deg) translateX(.6em)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="mark" href="#top">Noa's Shoebox</a>
+  <nav aria-label="Sections"><a href="#desk">The Desk</a><a href="#journal">Journal</a><a href="#route">Route</a></nav>
+</header>
+
+<section class="hero wrap" id="top">
+  <div>
+    <p class="kicker">Travel journal &middot; Summer 2026</p>
+    <h1 class="label-h"><span class="strip a">Eleven Cities,</span><span class="strip b">One Summer</span></h1>
+    <p class="lede">Ninety-nine days, one backpack with a broken zip, and a secondhand instant camera that gave me exactly one try at everything. This is the shoebox, <em>emptied onto the desk</em>.</p>
+    <p class="lede">Pick a chapter below and I'll deal the prints. Drag them wherever you like, and turn one over to read what I scribbled on the back.</p>
+    <p class="byline">&mdash; Noa Kessler, written on trains</p>
+  </div>
+  <figure class="print">
+    <span class="washi" aria-hidden="true"></span>
+    <div class="ph" id="heroPhoto"></div>
+    <figcaption>day one, jet-lagged &amp; happy</figcaption>
+  </figure>
+</section>
+
+<section class="wrap sec" id="desk">
+  <div class="sec-head">
+    <h2>The Desk</h2>
+    <p class="hand">Grab a print and move it. Tap it to flip.</p>
+  </div>
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="Chapters">
+      <button class="tab" role="tab" id="tab0" data-c="0" aria-selected="true">Lisbon <small>Jun</small></button>
+      <button class="tab" role="tab" id="tab1" data-c="1" aria-selected="false" tabindex="-1">Kyoto <small>Jul</small></button>
+      <button class="tab" role="tab" id="tab2" data-c="2" aria-selected="false" tabindex="-1">Reykjav&iacute;k <small>Sep</small></button>
+    </div>
+    <div class="acts">
+      <button class="btn" id="shuffle" type="button">Shuffle</button>
+      <button class="btn" id="tidy" type="button">Tidy up</button>
+    </div>
+  </div>
+  <p class="chap" id="chap" aria-live="polite"></p>
+  <div class="desk" id="deskArea" role="tabpanel" aria-label="Photo prints on the desk"></div>
+</section>
+
+<section class="wrap sec" id="journal">
+  <div class="sec-head">
+    <h2>Journal</h2>
+    <p class="hand">Seven days I'd happily live again.</p>
+  </div>
+  <div class="book">
+    <article class="entry"><div class="day">DAY 01<span>03 JUN</span></div><div><h3 class="place">Lisbon<em class="mood">sunburnt</em></h3><p>Landed at dawn on no sleep. First tram, first custard tart, first sunburn &mdash; left forearm only, from the window seat.</p></div></article>
+    <article class="entry"><div class="day">DAY 06<span>08 JUN</span></div><div><h3 class="place">Porto</h3><p>Rain all day. Found a bookshop with a red staircase and read the same page four times because the roof was loud.</p></div></article>
+    <article class="entry"><div class="day">DAY 19<span>21 JUN</span></div><div><h3 class="place">Granada<em class="mood">too hot</em></h3><p>Nobody walks before seven in the evening. I learned to nap like a local and eat dinner like a night owl.</p></div></article>
+    <article class="entry"><div class="day">DAY 38<span>10 JUL</span></div><div><h3 class="place">Vienna</h3><p>Night train in, coffee under chandeliers out. Ordered the wrong thing, drank it anyway, felt very grown up.</p></div></article>
+    <article class="entry"><div class="day">DAY 44<span>16 JUL</span></div><div><h3 class="place">Kyoto<em class="mood">cicadas</em></h3><p>Climbed to the gates at seven, before anyone. The maples are green in July, so green they look lit from inside.</p></div></article>
+    <article class="entry"><div class="day">DAY 58<span>30 JUL</span></div><div><h3 class="place">Kanazawa</h3><p>Gold-leaf ice cream. Absurd, flaky, delicious. I ate it on a bridge and wore a little of it home.</p></div></article>
+    <article class="entry"><div class="day">DAY 99<span>09 SEP</span></div><div><h3 class="place">Reykjav&iacute;k<em class="mood">first aurora</em></h3><p>Green sky over black sand. I cried a bit and blamed the wind. The last film in the camera went here.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap sec" id="route">
+  <div class="sec-head">
+    <h2>The Route</h2>
+    <p class="hand">Trains, one very long flight, two ferries.</p>
+  </div>
+  <div class="map">
+    <span class="washi l" aria-hidden="true"></span><span class="washi m r" aria-hidden="true"></span>
+    <div id="routeBox"></div>
+  </div>
+  <div class="stats" aria-label="Trip numbers">
+    <div class="stat"><span class="washi m" aria-hidden="true"></span><b>11</b><span>Cities</span><i>one per week, roughly</i></div>
+    <div class="stat"><span class="washi" aria-hidden="true"></span><b>21,400</b><span>Kilometres</span><i>most of it sitting down</i></div>
+    <div class="stat"><span class="washi m" aria-hidden="true"></span><b>412</b><span>Photos</span><i>38 of them in focus</i></div>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  <div class="foot-card">
+    <span class="washi" aria-hidden="true"></span>
+    <p class="sign">Thanks for looking through my things.</p>
+    <p>Prints scanned on a kitchen table in Ghent, January 2027. Every caption was written in the moment, spelling mistakes included.</p>
+    <a href="#top">Back to the top</a>
+  </div>
+</footer>
+
+<script>
+/* ---------- 1. Photo scenes: stylised "photographs" drawn as inline SVG ---------- */
+const seeded=s=>()=>((s=(s*16807)%2147483647)-1)/2147483646;
+let uid=0;
+const lg=(id,st,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${st.map((c,i)=>`<stop offset="${(i/(st.length-1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const lgo=(id,st)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${st.map((s,i)=>`<stop offset="${(i/(st.length-1)).toFixed(2)}" stop-color="${s[0]}" stop-opacity="${s[1]}"/>`).join('')}</linearGradient>`;
+const sun=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r*2.6}" fill="${c}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r*1.6}" fill="${c}" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const ridge=(y,amp,f,ph,fill,o=1)=>{let d='M0 200';for(let x=0;x<=200;x+=5){d+=`L${x} ${(y+Math.sin(x/f+ph)*amp+Math.sin(x/(f*.37)+ph*2)*amp*.35).toFixed(1)}`}return `<path d="${d}L200 200Z" fill="${fill}" opacity="${o}"/>`};
+const stars=(r,n,ymax)=>{let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(r()*200).toFixed(1)}" cy="${(r()*ymax).toFixed(1)}" r="${(.3+r()*.7).toFixed(2)}" fill="#fff" opacity="${(.4+r()*.6).toFixed(2)}"/>`;return s};
+const town=(r,y,cols,lit)=>{let s='';for(let x=-4;x<200;){const w=11+r()*15,h=14+r()*30,c=cols[(r()*cols.length)|0];s+=`<rect x="${x.toFixed(1)}" y="${(y-h).toFixed(1)}" width="${w.toFixed(1)}" height="${(h+40).toFixed(1)}" fill="${c}"/>`;if(lit){for(let j=0;j<3;j++)if(r()>.4)s+=`<rect x="${(x+2+r()*(w-6)).toFixed(1)}" y="${(y-h+4+j*8).toFixed(1)}" width="3" height="4" fill="${lit}"/>`}else s+=`<rect x="${x.toFixed(1)}" y="${(y-h).toFixed(1)}" width="${w.toFixed(1)}" height="2.5" fill="#b4573a" opacity=".85"/>`;x+=w+r()*2}return s};
+const tram=(x,y,s,rot,win)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-24-2h48" stroke="#2a1a14" stroke-width="2"/><rect x="-22" y="-23" width="44" height="19" rx="3" fill="#e9b52c"/><rect x="-22" y="-12" width="44" height="3" fill="#fff6d8" opacity=".8"/><path d="M-19-21h10v8h-10zM-7-21h10v8h-10zM5-21h10v8H5z" fill="${win}"/><rect x="17" y="-21" width="4" height="12" fill="#c98f1a"/><circle cx="-14" cy="-3" r="2.6" fill="#2a1a14"/><circle cx="14" cy="-3" r="2.6" fill="#2a1a14"/><path d="M0-23V-34" stroke="#2a1a14" stroke-width="1"/></g>`;
+const torii=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="-22" y="-52" width="5" height="52"/><rect x="17" y="-52" width="5" height="52"/><rect x="-26" y="-40" width="52" height="4"/><path d="M-34-58Q0-50 34-58L31-51Q0-44-31-51Z"/><rect x="-1.5" y="-50" width="3" height="10"/><rect x="-23" y="-5" width="7" height="5" fill="#2a1a14"/><rect x="16" y="-5" width="7" height="5" fill="#2a1a14"/></g>`;
+const MAPLE='M0-6L1.6-2.4 5.4-3.6 3.4-.4 6 2.2 2.4 2.4 2 6 0 3.6-2 6-2.4 2.4-6 2.2-3.4-.4-5.4-3.6-1.6-2.4Z';
+const leaves=(k,r,n,cols,x0,x1,y0,y1,sz)=>{let s='';for(let i=0;i<n;i++){s+=`<use href="#${k}m" transform="translate(${(x0+r()*(x1-x0)).toFixed(1)} ${(y0+r()*(y1-y0)).toFixed(1)}) rotate(${(r()*360)|0}) scale(${(sz*(.6+r()*.8)).toFixed(2)})" fill="${cols[(r()*cols.length)|0]}" opacity="${(.78+r()*.22).toFixed(2)}"/>`}return s};
+const aurora=(k,r,c1,c2,y0)=>{let s=`<g style="mix-blend-mode:screen" filter="url(#${k}b)">`;for(let i=0;i<3;i++){const y=y0+i*13,a=y-20+r()*14,b=y+18-r()*14,c=y-12+r()*12;s+=`<path d="M-10 ${y}C40 ${a} 80 ${b} 130 ${c}S190 ${y-24} 210 ${y}L210 200L-10 200Z" fill="url(#${k}a${i%2})" opacity="${(.85-i*.2).toFixed(2)}"/>`}return s+'</g>'};
+const auroraDefs=(k,c1,c2)=>`<filter id="${k}b"><feGaussianBlur stdDeviation="2.2"/></filter>`+lgo(k+'a0',[[c1,.95],[c1,.45],[c1,0]])+lgo(k+'a1',[[c2,.95],[c2,.4],[c2,0]]);
+
+function lisHill(k,r,o){
+  const d=lg(k+'s',o.sky);
+  const ty=(172-(o.tx+5)*(40/210)).toFixed(1);
+  const b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+sun(o.sx,o.sy,o.sr||14,o.sun)+ridge(112,8,23,1,o.far,.9)+town(r,140,o.cols,o.lit)
+    +`<path d="M-5 172L205 132V200H-5Z" fill="${o.road}"/><path d="M-5 171L205 131" stroke="${o.rail}" stroke-width="1.4"/>`
+    +`<path d="M0 ${70+o.sc*4}L200 ${52+o.sc*4}" stroke="#2a1a14" stroke-width=".6" opacity=".6"/>`+tram(o.tx,ty,o.sc,-10.8,o.win);
+  return [d,b]
+}
+const PAST=['#f0c9a0','#e8a87c','#f4dfb8','#d98b6a','#e9d3c0'];
+const NIGHTC=['#3a3358','#4a3d63','#5a4670','#33304f'];
+function lisBridge(k,r){
+  const d=lg(k+'s',['#2d2a5e','#b4558a','#f59a62','#ffd08a'])+lg(k+'w',['#f5a86a','#8a4a7a','#2b2a5a']);
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+sun(100,98,15,'#fff0c8')+ridge(104,5,17,2,'#5a3f73')
+    +`<rect y="108" width="200" height="92" fill="url(#${k}w)"/>`;
+  for(let i=0;i<8;i++){const w=32-i*3.2;b+=`<rect x="${100-w/2}" y="${112+i*9}" width="${w}" height="2.4" fill="#ffd9a0" opacity="${(.8-i*.08).toFixed(2)}"/>`}
+  b+=`<path d="M-5 106Q30 70 58 58Q100 100 142 58Q170 70 205 106" fill="none" stroke="#b8452e" stroke-width="1.5"/>`;
+  for(let t=.1;t<1;t+=.1){const x=58+84*t,y=(1-t)*(1-t)*58+2*(1-t)*t*100+t*t*58;b+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}V106" stroke="#b8452e" stroke-width=".5"/>`}
+  b+=`<rect x="55.5" y="52" width="5" height="58" fill="#b8452e"/><rect x="139.5" y="52" width="5" height="58" fill="#b8452e"/><rect y="106" width="200" height="3.6" fill="#8f3322"/>`
+    +`<rect x="55.5" y="112" width="5" height="40" fill="#1c1530" opacity=".3"/><rect x="139.5" y="112" width="5" height="40" fill="#1c1530" opacity=".3"/>`+ridge(186,5,30,0,'#1c1530');
+  return [d,b]
+}
+function lisTile(k){
+  const d=`<pattern id="${k}t" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f4efe2"/><path d="M20 4L36 20 20 36 4 20Z" fill="none" stroke="#2f5fa8" stroke-width="2.4"/><circle cx="20" cy="20" r="5" fill="#2f5fa8"/><circle cx="20" cy="20" r="2" fill="#f4efe2"/><path d="M0 0h8M0 0v8M40 0h-8M40 0v8M0 40h8M0 40v-8M40 40h-8M40 40v-8" stroke="#6f9ad4" stroke-width="2"/></pattern>`+lg(k+'l',['#ffe7b0','#2a1a14'],1,1)+lg(k+'d',['#3d7a62','#2e5b4a']);
+  const b=`<rect width="200" height="200" fill="url(#${k}t)"/><path d="M62 200V108a38 38 0 0 1 76 0V200Z" fill="#6b5a46"/><path d="M68 200V108a32 32 0 0 1 64 0V200Z" fill="url(#${k}d)"/><path d="M80 200V110a20 20 0 0 1 40 0V200Z" fill="none" stroke="#244a3a" stroke-width="2"/><path d="M100 90V200" stroke="#244a3a" stroke-width="1.5"/><circle cx="110" cy="152" r="3.2" fill="#e3b55b"/><rect x="0" y="186" width="200" height="14" fill="#c9b99a"/><rect width="200" height="200" fill="url(#${k}l)" opacity=".34"/>`;
+  return [d,b]
+}
+function lisRoofs(k){
+  const roof=['#c9633c','#d9774a','#b4502f','#e08a58'],cl=['#f4efe2','#2f5fa8','#e7a9a0','#e3b55b'];
+  const d=lg(k+'s',['#f6c78a','#fbe3b4','#fff1d2']);
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+sun(150,64,16,'#fff4d0')+ridge(100,6,20,0,'#c98a6a',.75);
+  for(let row=0;row<4;row++){const y=108+row*22;for(let i=-1;i<6;i++){const x=i*44-row*14+(row%2)*10;b+=`<path d="M${x} ${y+22}L${x+8} ${y}H${x+36}L${x+46} ${y+22}Z" fill="${roof[(i+row*3+8)%roof.length]}" stroke="#7a3a24" stroke-width=".6"/><path d="M${x+6} ${y+6}H${x+40}M${x+4} ${y+12}H${x+42}" stroke="#7a3a24" stroke-width=".5" opacity=".45"/>`}}
+  b+=`<rect y="192" width="200" height="8" fill="#7a3a24"/><path d="M8 62Q100 92 192 58" fill="none" stroke="#3a2a1c" stroke-width="1"/>`;
+  [.16,.34,.52,.7,.86].forEach((t,i)=>{const x=(1-t)*(1-t)*8+2*(1-t)*t*100+t*t*192,y=(1-t)*(1-t)*62+2*(1-t)*t*92+t*t*58;b+=`<rect x="${(x-5).toFixed(1)}" y="${y.toFixed(1)}" width="10" height="${13+i%2*5}" fill="${cl[i%4]}" transform="rotate(${i%2?4:-3} ${x.toFixed(1)} ${y.toFixed(1)})"/>`});
+  return [d,b]
+}
+function kyoSky(k,sk,sx,sy){return lg(k+'s',sk)+`<path id="${k}m" d="${MAPLE}"/>`}
+const GREEN=['#6fa43a','#8cc04a','#4e8a2f','#b6d65a','#a2cf55'];
+function kyoGate(k,r){
+  const d=kyoSky(k,['#cfe0c0','#f3e6c4','#f7d9a8']);
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+sun(150,40,16,'#fff8d8')+ridge(96,8,26,0,'#8fb0a0',.6)+ridge(116,7,19,2,'#5f8a6a',.85)
+    +`<path d="M70 200L92 120H108L130 200Z" fill="#6a5a4a"/><path d="M76 180H124M81 160H119M86 140H114" stroke="#3f342a" stroke-width="1.2"/>`+torii(100,122,1.1,'#c2371f')+`<rect y="120" width="200" height="14" fill="#cfe0c0" opacity=".3"/>`+torii(100,170,2.3,'#c2371f')
+    +`<path d="M-5 22Q60 44 120 12" stroke="#4a3322" stroke-width="3" fill="none"/>`
+    +leaves(k,r,80,GREEN,0,200,-6,56,2.6)+leaves(k,r,30,GREEN,-6,40,40,150,2.8)+leaves(k,r,30,GREEN,160,206,40,150,2.8)+leaves(k,r,6,['#d6532b','#e0762f'],10,190,10,50,2.2);
+  return [d,b]
+}
+function kyoSteps(k,r){
+  const d=kyoSky(k,['#dfe6d6','#eef0e2']);
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+ridge(84,10,15,1,'#7d9a80',.65)+`<path d="M60 200L90 70H110L140 200Z" fill="#8c8a80"/>`;
+  [[100,108,.45],[100,118,.7],[100,134,1.05],[100,160,1.6],[100,200,2.4]].forEach(g=>{b+=torii(g[0],g[1],g[2],'#c2371f')+`<rect y="0" width="200" height="200" fill="#eef0e2" opacity=".2"/>`});
+  b+=leaves(k,r,40,['#3f7a2a','#2f5f22','#558a35'],-6,50,-6,200,3.6)+leaves(k,r,40,['#3f7a2a','#2f5f22','#558a35'],150,206,-6,200,3.6);
+  return [d,b]
+}
+function kyoPagoda(k){
+  const d=kyoSky(k,['#f2a7a0','#f8c9a0','#fbe6c0']);
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+sun(124,92,22,'#fff3d6')+ridge(98,10,22,0,'#c58a98',.65)+ridge(116,9,18,1.5,'#9a6f86',.85)+ridge(134,8,16,3,'#6c5675');
+  for(let i=0;i<5;i++){const y=158-i*22,w=28-i*4;b+=`<path d="M${70-w} ${y}L${70-w*.55} ${y-8}H${70+w*.55}L${70+w} ${y}Z" fill="#2e2236"/><rect x="${70-w*.45}" y="${y}" width="${w*.9}" height="14" fill="#2e2236"/>`}
+  b+=`<path d="M70 48V20" stroke="#2e2236" stroke-width="1.6"/><circle cx="70" cy="30" r="2" fill="#2e2236"/><circle cx="70" cy="38" r="2.4" fill="#2e2236"/>`+ridge(168,5,12,0,'#2e2236')+`<path d="M150 170L158 120L166 170ZM166 172L176 108L186 172Z" fill="#241a2a"/>`;
+  return [d,b]
+}
+function kyoBokeh(k,r){
+  const d=kyoSky(k,['#1f3a1c','#4b7a2c','#a9c64a'])+`<filter id="${k}b"><feGaussianBlur stdDeviation="3.2"/></filter>`;
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/><g filter="url(#${k}b)">`;
+  for(let i=0;i<16;i++)b+=`<circle cx="${(r()*200).toFixed(0)}" cy="${(r()*200).toFixed(0)}" r="${(8+r()*16).toFixed(1)}" fill="${i%3?'#e6f58a':'#fff3b0'}" opacity="${(.2+r()*.3).toFixed(2)}"/>`;
+  b+=`</g><use href="#${k}m" transform="translate(70 78) rotate(-16) scale(9)" fill="#8cc04a"/><use href="#${k}m" transform="translate(150 130) rotate(24) scale(6.4)" fill="#6fa43a"/><use href="#${k}m" transform="translate(40 168) rotate(60) scale(4.2)" fill="#d6532b"/><path d="M70 78L52 140" stroke="#2f5a1a" stroke-width="2" opacity=".6"/>`;
+  return [d,b]
+}
+function kyoLantern(k){
+  const d=lg(k+'s',['#141633','#2b2150','#6b3a58'])+`<radialGradient id="${k}g"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>`;
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/><path d="M0 10L70 60V140L0 192Z" fill="#2a1c1a"/><path d="M200 10L130 60V140L200 192Z" fill="#2a1c1a"/><rect x="70" y="60" width="60" height="80" fill="#4a2e4a"/><path d="M0 192L70 140H130L200 192V200H0Z" fill="#2b2430"/>`;
+  for(let i=0;i<6;i++)b+=`<path d="M${6+i*8} ${28+i*21}L${66-i*0} ${64+i*13}" stroke="#4a342c" stroke-width=".8"/><path d="M${194-i*8} ${28+i*21}L134 ${64+i*13}" stroke="#4a342c" stroke-width=".8"/>`;
+  [[28,70,6],[50,92,5],[150,92,5],[172,70,6],[64,108,3.5],[136,108,3.5],[100,96,2.5]].forEach(l=>{b+=`<path d="M${l[0]} 0V${l[1]-l[2]}" stroke="#14100d" stroke-width=".5"/><circle cx="${l[0]}" cy="${l[1]}" r="${l[2]*3.4}" fill="url(#${k}g)"/><rect x="${l[0]-l[2]*.8}" y="${l[1]-l[2]}" width="${l[2]*1.6}" height="${l[2]*2}" rx="${l[2]*.7}" fill="#ffb35a"/><path d="M${l[0]} ${l[1]+l[2]+130 - l[1]*0}V${l[1]+l[2]+(190-l[1]-l[2])}" stroke="#ffb35a" stroke-width="${l[2]*.4}" opacity=".16"/>`});
+  return [d,b]
+}
+function kyoBamboo(k,r){
+  const d=lg(k+'s',['#e5f0c8','#9cc27a','#3f6d3b'])+lg(k+'t',['#2f5a2b','#8fbf5f','#2a4f28'],1,0);
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`;
+  for(let i=0;i<14;i++)b+=`<rect x="${(r()*200).toFixed(0)}" y="0" width="${(2+r()*3).toFixed(1)}" height="200" fill="#7fa76a" opacity=".38"/>`;
+  [[18,12],[58,16],[110,13],[150,18],[188,11]].forEach(s=>{b+=`<rect x="${s[0]}" y="0" width="${s[1]}" height="200" fill="url(#${k}t)"/>`;for(let y=r()*30;y<200;y+=36+r()*10)b+=`<rect x="${s[0]-1}" y="${y.toFixed(0)}" width="${s[1]+2}" height="2.6" fill="#1e3a1c" opacity=".65"/>`});
+  b+=`<path d="M40 0L70 0L20 200L-30 200Z" fill="#fff" opacity=".14"/><path d="M110 0L130 0L90 200L60 200Z" fill="#fff" opacity=".1"/>`;
+  return [d,b]
+}
+function reyCoast(k,r){
+  const d=lg(k+'s',['#050d24','#0b2840','#12435a'])+lg(k+'w',['#10303f','#071c2a'])+auroraDefs(k,'#46ffb0','#7a5cff');
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+stars(r,46,80)+aurora(k,r,'','',40)+`<rect y="126" width="200" height="36" fill="url(#${k}w)"/><path d="M148 128L154 92L158 104L164 84L170 128Z" fill="#06101a"/>`;
+  for(let i=0;i<5;i++)b+=`<path d="M${i*44-6} ${134+i%3*7}q14-4 28 0t28 0" stroke="#dff" stroke-width=".7" fill="none" opacity=".3"/>`;
+  b+=`<path d="M0 200V164Q50 144 110 156T200 150V200Z" fill="#121218"/><path d="M0 166Q50 146 110 158T200 152" stroke="#6f9fb8" stroke-width="1" fill="none" opacity=".4"/><ellipse cx="70" cy="178" rx="40" ry="5" fill="#46ffb0" opacity=".13"/>`;
+  return [d,b]
+}
+function reyTower(k,r){
+  const d=lg(k+'s',['#0a0f2c','#1d2c63','#46417a'])+auroraDefs(k,'#7dffb2','#ff5fb0');
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+stars(r,40,90)+aurora(k,r,'','',34)+`<path d="M0 200V168Q100 158 200 168V200Z" fill="#cfd8ec"/>`;
+  for(let i=0;i<5;i++){const h=62-i*11,w=7;b+=`<rect x="${100-18-i*w}" y="${170-h}" width="${w}" height="${h}" fill="#e8edf8"/><rect x="${100+11+i*w}" y="${170-h}" width="${w}" height="${h}" fill="#e8edf8"/><rect x="${100-18-i*w}" y="${170-h}" width="2.2" height="${h}" fill="#3a4672"/><rect x="${100+18+i*w}" y="${170-h}" width="2.2" height="${h}" fill="#3a4672"/>`}
+  b+=`<path d="M86 172V70L100 22L114 70V172Z" fill="#eef2fb"/><path d="M100 22L114 70V172H100Z" fill="#8b98c4"/><rect x="97" y="86" width="6" height="14" fill="#ffd27a"/><rect x="97" y="116" width="6" height="14" fill="#ffd27a"/><path d="M100 22V8" stroke="#eef2fb" stroke-width="1.4"/><ellipse cx="100" cy="176" rx="46" ry="5" fill="#7dffb2" opacity=".14"/>`;
+  return [d,b]
+}
+function reyFall(k,r){
+  const d=lg(k+'s',['#aab7b3','#d6dcd6'])+lg(k+'f',['#ffffff','#cfe3ea'])+`<filter id="${k}b"><feGaussianBlur stdDeviation="3.4"/></filter>`;
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/><rect y="40" width="200" height="130" fill="#2f3b34"/><path d="M0 40L0 190L58 190L66 120L78 40ZM200 40L200 190L142 190L134 120L122 40Z" fill="#3a4a40"/>`+ridge(40,3,10,0,'#7da25a')
+    +`<path d="M80 42H120L128 168H72Z" fill="url(#${k}f)"/>`;
+  for(let x=84;x<=116;x+=4)b+=`<path d="M${x} 44V${130+r()*30|0}" stroke="#fff" stroke-width=".8" opacity="${(.3+r()*.5).toFixed(2)}"/>`;
+  b+=`<rect y="166" width="200" height="34" fill="#2c4a52"/><g filter="url(#${k}b)"><ellipse cx="100" cy="168" rx="46" ry="12" fill="#fff" opacity=".85"/><ellipse cx="100" cy="150" rx="30" ry="22" fill="#fff" opacity=".35"/></g><path d="M0 200V182Q40 176 70 186T140 184T200 180V200Z" fill="#1d2f33"/>`;
+  return [d,b]
+}
+function reyHouses(k,r){
+  const d=lg(k+'s',['#c7cfd6','#e8ebea'])+`<pattern id="${k}c" width="3" height="4" patternUnits="userSpaceOnUse"><rect width="1.1" height="4" fill="#000" opacity=".16"/></pattern>`;
+  const wall=['#d94f3d','#3f7fb5','#e8b83c','#f1ede2','#4f9a7a','#c96a9a'],roofC=['#3a3a44','#a63d2f','#2f4f6a','#5a4a3a'];
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+ridge(88,10,22,0,'#8c9aa8',.8)+ridge(112,8,18,2,'#7a8a62');
+  const house=(x,y,w,h,i)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${wall[i%6]}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${k}c)"/><path d="M${x-3} ${y}L${x+w/2} ${y-w*.45}L${x+w+3} ${y}Z" fill="${roofC[i%4]}"/><rect x="${x+w*.18}" y="${y+h*.28}" width="${w*.22}" height="${h*.26}" fill="#fbf8f1"/><rect x="${x+w*.6}" y="${y+h*.28}" width="${w*.22}" height="${h*.26}" fill="#fbf8f1"/><rect x="${x+w*.4}" y="${y+h*.62}" width="${w*.2}" height="${h*.38}" fill="#3a2a1c"/>`;
+  [[10,108,26,22,2],[52,104,24,26,5],[96,106,28,24,0],[140,102,26,26,3]].forEach((h,i)=>{b+=house(h[0],h[1],h[2],h[3],h[4])});
+  [[-4,134,36,36,0],[40,128,34,42,1],[80,136,38,34,2],[124,130,34,40,4],[164,134,38,36,5]].forEach(h=>{b+=house(h[0],h[1],h[2],h[3],h[4])});
+  b+=`<rect y="170" width="200" height="30" fill="#5b5f66"/><path d="M0 186H200" stroke="#e8e4d4" stroke-width="1.4" stroke-dasharray="10 8"/>`;
+  return [d,b]
+}
+function reyStacks(k,r){
+  const d=lg(k+'s',['#4a3a6a','#c76d8a','#f6b88a','#ffe3b0'])+lg(k+'w',['#f5b98a','#8a5a82','#3a2f58']);
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+sun(60,112,12,'#fff0cc')+`<rect y="118" width="200" height="82" fill="url(#${k}w)"/>`;
+  for(let i=0;i<6;i++){const w=22-i*3;b+=`<rect x="${60-w/2}" y="${122+i*10}" width="${w}" height="2" fill="#ffe3b0" opacity="${(.7-i*.1).toFixed(2)}"/>`}
+  b+=`<path d="M120 142L128 82L134 94L142 56L150 100L156 78L164 142Z" fill="#1d1830"/><path d="M168 144L172 112L178 124L184 104L190 144Z" fill="#241d3a"/><path d="M118 146Q140 156 166 146" stroke="#fff" stroke-width=".8" fill="none" opacity=".4"/>`
+    +`<path d="M30 46q4-4 8 0q4-4 8 0M52 34q3-3 6 0q3-3 6 0M20 62q3-3 6 0q3-3 6 0" stroke="#2a2040" stroke-width="1" fill="none"/>`+`<path d="M0 200V178Q30 168 60 180T120 178T200 184V200Z" fill="#14101f"/>`;
+  return [d,b]
+}
+function reyPool(k,r){
+  const d=lg(k+'s',['#101c44','#3d5290','#c58aa0','#f6b894'])+lg(k+'w',['#9fe3dc','#3fa9b0'])+`<filter id="${k}b"><feGaussianBlur stdDeviation="3"/></filter><radialGradient id="${k}g"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>`;
+  let b=`<rect width="200" height="200" fill="url(#${k}s)"/>`+stars(r,16,40)+ridge(96,8,24,0,'#26325e')+`<path d="M0 118Q50 108 100 120T200 112V200H0Z" fill="#232638"/><ellipse cx="100" cy="160" rx="92" ry="32" fill="#3a3d52"/><ellipse cx="100" cy="160" rx="86" ry="28" fill="url(#${k}w)"/>`
+    +`<path d="M112 168Q114 150 124 152Q134 150 136 168Z" fill="#2a2430"/><circle cx="124" cy="146" r="5.4" fill="#2a2430"/>`+`<g filter="url(#${k}b)" fill="#fff"><ellipse cx="60" cy="140" rx="22" ry="9" opacity=".4"/><ellipse cx="86" cy="118" rx="16" ry="12" opacity=".34"/><ellipse cx="150" cy="132" rx="24" ry="10" opacity=".36"/><ellipse cx="130" cy="104" rx="14" ry="12" opacity=".28"/></g>`
+    +`<path d="M24 120V84" stroke="#14101f" stroke-width="2"/><circle cx="24" cy="82" r="22" fill="url(#${k}g)"/><circle cx="24" cy="82" r="3" fill="#ffe9b8"/><path d="M0 200L0 186H200V200Z" fill="#4a3a30"/><path d="M0 192H200M0 197H200" stroke="#2a1d17" stroke-width=".8"/>`;
+  return [d,b]
+}
+const SC=[
+  [(k,r)=>lisHill(k,r,{sky:['#3b3a6b','#c4608a','#f6a45e','#ffd98a'],sun:'#fff1c2',sx:140,sy:112,far:'#6b4a7a',cols:PAST,road:'#3c2a2e',rail:'#e2c9a8',tx:70,sc:1,win:'#2f3d4a'}),
+   (k,r)=>lisHill(k,r,{sky:['#6fb7de','#bfe3ef','#fbeccb'],sun:'#fffbe8',sx:160,sy:30,sr:10,far:'#8fb0c8',cols:PAST,road:'#4b4048',rail:'#e2c9a8',tx:95,sc:1.9,win:'#2f3d4a'}),
+   lisBridge,lisTile,lisRoofs,
+   (k,r)=>lisHill(k,r,{sky:['#141c3e','#34407f','#c9708a','#f4a572'],sun:'#ffd9a0',sx:40,sy:128,sr:8,far:'#2a2a5a',cols:NIGHTC,lit:'#ffd36a',road:'#1d1a2e',rail:'#8a7fb0',tx:120,sc:1.3,win:'#ffe9a8'})],
+  [kyoGate,kyoSteps,kyoPagoda,kyoBokeh,kyoLantern,kyoBamboo],
+  [reyCoast,reyTower,reyFall,reyHouses,reyStacks,reyPool]
+];
+function wrapSvg(k,d,b){return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>${d}<radialGradient id="${k}v" cx=".5" cy=".5" r=".78"><stop offset=".55" stop-color="#2a1608" stop-opacity="0"/><stop offset="1" stop-color="#2a1608" stop-opacity=".45"/></radialGradient><filter id="${k}n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .55 0"/></filter></defs>${b}<rect width="200" height="200" fill="url(#${k}v)"/><rect width="200" height="200" filter="url(#${k}n)" opacity=".38"/></svg>`}
+function scene(c,v){const k='p'+(++uid);const out=SC[c][v](k,seeded(11+v*7+c*3));return wrapSvg(k,out[0],out[1])}
+
+/* ---------- 2. Content ---------- */
+const CITIES=[
+  {name:'Lisbon',country:'Portugal',dates:'3 – 7 June',stamp:'LISBOA',blurb:'Seven hills, one yellow tram, and a river that turns peach around eight.',shots:[
+    ['golden hour, the 28','04 JUN 2026','Rode the back step for three stops. The front was full. Worth the bruise.'],
+    ['yellow, very yellow','04 JUN 2026','The tram squeezes through streets with an inch to spare. Nobody flinches.'],
+    ['red bridge at dusk','05 JUN 2026','Sat on the pier until the water went peach. Bought a second tiny cherry liqueur.'],
+    ['a door in blue tile','06 JUN 2026','Every wall is a picture book. I stopped asking whose door it was.'],
+    ['sunday washing','06 JUN 2026','Laundry as flags. Someone sang from a window and the whole street clapped.'],
+    ['last tram home','07 JUN 2026','Blue hour, sore feet, custard tart crumbs in my bag. Goodbye, hills.']]},
+  {name:'Kyoto',country:'Japan',dates:'14 – 22 July',stamp:'KYOTO',blurb:'Green maples in July, cicadas like machinery, and lanterns after rain.',shots:[
+    ['green maple gate, 7am','15 JUL 2026','Went before the crowds. Only me, a cat, and one extremely loud cicada.'],
+    ['stairs in the fog','16 JUL 2026','Counted 214 steps and then lost count. The mist ate the rest.'],
+    ['pagoda at first light','17 JUL 2026','Pink sky for ten minutes. A monk swept the same square metre twice.'],
+    ['one leaf, held to the sun','18 JUL 2026','Green so bright it hums. Pressed it in my notebook. It left a stain.'],
+    ['lantern alley after rain','19 JUL 2026','Everything shone. I ate skewers standing up and burned my tongue.'],
+    ['bamboo, forty steps in','21 JUL 2026','The city just stops. Even my footsteps felt rude.']]},
+  {name:'Reykjavík',country:'Iceland',dates:'8 – 14 September',stamp:'REYKJAVÍK',blurb:'Black sand, tin houses in loud colours, and the first green sky of my life.',shots:[
+    ['black sand, green sky','09 SEP 2026','Cold enough to hurt my teeth. The sky unrolled anyway. Cried a little.'],
+    ['the tower under the lights','10 SEP 2026','Stood at its foot like an ant, neck bent back. The whole queue went quiet.'],
+    ['waterfall, wet to the knees','11 SEP 2026','The spray found every gap in my jacket. Zero regrets.'],
+    ['tin houses, loud colours','12 SEP 2026','Paint it bright, the winter is long. Good rule for houses and people.'],
+    ['sea stacks, 8pm light','13 SEP 2026','Pink and gold for an hour. The birds did not care. I did.'],
+    ['hot pool, cold nose','14 SEP 2026','Steam, strangers, a thermometer on a stick. Best last night of the trip.']]}
+];
+const stampSvg=(city,date)=>`<svg class="stamp" viewBox="0 0 90 60" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="30" cy="30" r="25" stroke-width="2"/><circle cx="30" cy="30" r="21" stroke-width=".8"/><path d="M58 18q6-5 12 0t12 0M58 26q6-5 12 0t12 0M58 34q6-5 12 0t12 0" stroke-width="1.6" stroke-linecap="round"/></g><text x="30" y="28" text-anchor="middle" font-size="6.6" font-weight="700" fill="currentColor" font-family="Courier Prime,monospace">${city}</text><text x="30" y="37" text-anchor="middle" font-size="6" fill="currentColor" font-family="Courier Prime,monospace">${date}</text></svg>`;
+
+/* ---------- 3. The desk: deal, scatter, tidy, drag, flip ---------- */
+const $=s=>document.querySelector(s);
+const area=$('#deskArea'),tabs=[...document.querySelectorAll('.tab')];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const GAP=16;
+let cur=0,zTop=10,cards=[],W=0,H=0,PW=200,PH=240,lastW=0,lastMode='scatter',drag=null;
+
+function metrics(){
+  W=area.clientWidth;lastW=W;
+  const cols=W<480?2:W<760?3:4,rows=Math.ceil(6/cols);
+  PW=Math.min(210,Math.floor((W-GAP*(cols+1))/cols));PH=Math.round(PW*1.2);
+  H=rows*(PH+GAP)+GAP+28;
+  area.style.setProperty('--pw',PW+'px');area.style.height=H+'px';
+  return {cols,rows};
+}
+function cell(i,m){
+  const r=Math.floor(i/m.cols),c=i%m.cols,inRow=Math.min(m.cols,6-r*m.cols);
+  const rowW=inRow*PW+(inRow-1)*GAP;
+  return {x:(W-rowW)/2+c*(PW+GAP),y:GAP+14+r*(PH+GAP)};
+}
+function place(el,x,y,r){
+  el._x=x;el._y=y;
+  el.style.setProperty('--x',x.toFixed(1)+'px');
+  el.style.setProperty('--y',y.toFixed(1)+'px');
+  el.style.setProperty('--r',r.toFixed(1)+'deg');
+}
+function layout(mode,deal){
+  lastMode=mode;
+  const m=metrics(),order=cards.map((_,i)=>i);
+  if(mode==='scatter')order.sort(()=>Math.random()-.5);
+  cards.forEach((el,i)=>{
+    const c=cell(order[i],m);let x=c.x,y=c.y,r;
+    if(mode==='scatter'){x+=rnd(-.3,.3)*PW;y+=rnd(-.18,.18)*PH;r=rnd(-9,9)}
+    else r=rnd(-.8,.8);
+    place(el,clamp(x,4,W-PW-4),clamp(y,4,H-PH-4),r);
+    if(deal){
+      el.style.setProperty('--d',(i*110)+'ms');
+      el.classList.add('toss');
+      el.addEventListener('animationend',()=>{el.classList.remove('toss');el.classList.add('glide')},{once:true});
+    }else{
+      el.classList.add('glide');
+      el.style.transitionDelay=(i*45)+'ms';
+    }
+  });
+}
+function flip(el,on){
+  const v=on===undefined?!el.classList.contains('flipped'):on;
+  el.classList.toggle('flipped',v);
+  el.setAttribute('aria-pressed',String(v));
+}
+function deal(i){
+  cur=i;const C=CITIES[i];
+  tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1});
+  $('#chap').innerHTML=`<b>${C.name}, ${C.country} &middot; ${C.dates}</b><span>${C.blurb}</span>`;
+  area.innerHTML='';
+  cards=C.shots.map((s,n)=>{
+    const el=document.createElement('div');
+    el.className='pola';el.tabIndex=0;
+    el.setAttribute('role','button');el.setAttribute('aria-pressed','false');
+    el.setAttribute('aria-label',`Print ${n+1} of 6: ${s[0]}. Press Enter to flip, arrow keys to move.`);
+    el.style.zIndex=++zTop;
+    el.innerHTML=`<div class="flip"><div class="face front"><div class="ph">${scene(i,n)}</div><p class="cap">${s[0]}</p></div><div class="face back"><p class="date">${s[1]}</p><p class="note">${s[2]}</p>${stampSvg(C.stamp,s[1].slice(0,6))}<span class="no">no. 0${n+1} / 06</span></div></div>`;
+    area.appendChild(el);return el;
+  });
+  layout('scatter',true);
+}
+
+area.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.pola');
+  if(!el||e.button>0)return;
+  el.setPointerCapture(e.pointerId);
+  el.style.zIndex=++zTop;
+  el.classList.remove('glide','toss');el.style.transitionDelay='';
+  drag={el,id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:el._x,oy:el._y,moved:false};
+});
+area.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(!drag.moved&&Math.hypot(dx,dy)>5){drag.moved=true;drag.el.classList.add('lift')}
+  if(drag.moved){
+    const r=parseFloat(drag.el.style.getPropertyValue('--r'));
+    place(drag.el,clamp(drag.ox+dx,2,W-PW-2),clamp(drag.oy+dy,2,H-PH-2),r);
+  }
+});
+function release(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const d=drag;drag=null;
+  d.el.classList.remove('lift');
+  if(!d.moved&&e.type==='pointerup')flip(d.el);
+}
+area.addEventListener('pointerup',release);
+area.addEventListener('pointercancel',release);
+area.addEventListener('keydown',e=>{
+  const el=e.target.closest('.pola');if(!el)return;
+  const step={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(el)}
+  else if(step){
+    e.preventDefault();el.style.zIndex=++zTop;el.classList.remove('glide');el.style.transitionDelay='';
+    place(el,clamp(el._x+step[0],2,W-PW-2),clamp(el._y+step[1],2,H-PH-2),parseFloat(el.style.getPropertyValue('--r')));
+  }
+});
+
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>deal(i));
+  t.addEventListener('keydown',e=>{
+    const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+    if(d){const n=(i+d+3)%3;tabs[n].focus();deal(n)}
+  });
+});
+$('#shuffle').addEventListener('click',()=>{cards.forEach(el=>{flip(el,false);el.style.zIndex=++zTop});layout('scatter',false)});
+$('#tidy').addEventListener('click',()=>layout('tidy',false));
+new ResizeObserver(()=>{if(cards.length&&area.clientWidth!==lastW)layout(lastMode,false)}).observe(area);
+
+/* ---------- 4. Route strip (SVG dotted line + pins) ---------- */
+const STOPS=['Lisbon','Porto','Granada','Marseille','Turin','Vienna','Kyoto','Osaka','Kanazawa','Akureyri','Reykjavík'];
+const BIG={Lisbon:1,Kyoto:1,'Reykjavík':1};
+let routePer=0;
+function route(){
+  const per=window.innerWidth<640?4:6;
+  if(per===routePer)return;routePer=per;
+  const VW=600,rh=104,rows=Math.ceil(STOPS.length/per),VH=48+(rows-1)*rh+66;
+  const pts=STOPS.map((n,i)=>{
+    const row=Math.floor(i/per),c=i%per,cc=row%2?per-1-c:c;
+    return {n,row,x:60+cc*(VW-120)/(per-1),y:48+row*rh+(i%2?10:-6)};
+  });
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){
+    const a=pts[i-1],b=pts[i],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    const cx=a.row!==b.row?a.x+(a.row%2?-48:48):mx,cy=a.row!==b.row?my:my+(i%2?-16:16);
+    d+=`Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  }
+  let s=`<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Route through eleven cities: ${STOPS.join(', ')}"><path d="${d}" fill="none" stroke="#3A2A1C" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 9"/>`;
+  pts.forEach((p,i)=>{
+    const big=BIG[p.n],sc=big?1.45:1;
+    s+=`<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${sc})"><path d="M0 0C-7-9-9-14-9-18a9 9 0 1 1 18 0C9-14 7-9 0 0Z" fill="${big?'#A63D2F':'#3A2A1C'}"/><circle cy="-18" r="5.2" fill="#FBF8F1" opacity=".18"/><text class="n" y="-15" style="text-anchor:middle">${i+1}</text></g><text x="${p.x.toFixed(1)}" y="${(p.y+26+(big?10:0)).toFixed(1)}" style="font-size:${big?26:21}px">${p.n}</text>`;
+  });
+  $('#routeBox').innerHTML=s+'</svg>';
+}
+route();
+window.addEventListener('resize',route);
+
+/* ---------- 5. Start ---------- */
+$('#heroPhoto').innerHTML=scene(0,0);
+deal(0);
+</script>
+<script>window.HOWTO={
+title:"Polaroid Travel Album",
+en:"Polaroid Scatter Album",
+oneLine:"A wooden desk with instant photos scattered across it. You can drag them, flip them over, and tidy them up with one click. Handwriting and typewriter dates make it feel like a real travel album.",
+structure:[
+{name:"Top bar",desc:"On the left is the italic brand name Noa's Shoebox. On the right are three anchor links (The Desk / Journal / Route) in monospace capital letters."},
+{name:"Hero opening",desc:"On the left, a dark 'label maker' tape strip spells out the title Eleven Cities, One Summer (with a printing animation), followed by two short intro paragraphs and a handwritten signature. On the right is a tilted Polaroid with washi tape on it (an SVG drawing of a Lisbon tram)."},
+{name:"The Desk (core)",desc:"Three chapter tabs (Lisbon / Kyoto / Reykjavík), Shuffle and Tidy up buttons, a note about the current chapter, and a dashed-border desktop. Switching tabs 'tosses' 6 Polaroids onto the desk one by one. Each one can be dragged, or clicked to flip over and show the handwritten note, date and postmark on the back."},
+{name:"Journal",desc:"A lined notebook page with a red margin line and binder holes. It has 7 day-by-day entries. The left column shows DAY and the date in a typewriter font. The right column shows the handwritten city name, a small stamp-style mood tag and the text."},
+{name:"The Route",desc:"A map sheet with two strips of washi tape. JavaScript generates the SVG: a winding dotted line connects pins for 11 cities, and the three main cities get bigger, redder pins. Below are three slightly tilted stat cards (11 cities / 21,400 km / 412 photos)."},
+{name:"Footer",desc:"A small white card with pink washi tape. It holds a thank-you note, a scanning note and a back-to-top link. The page also leaves an extra 80px of space at the bottom."}
+],
+colors:[
+{name:"Wood (wood)",hex:"#C9A57A",use:"Page background color, with gradients layered on top to draw the wood-plank texture"},
+{name:"Ink (ink)",hex:"#3A2A1C",use:"All body text, borders, button outlines and the dotted route line"},
+{name:"Soft ink (ink-soft)",hex:"rgba(58,42,28,.74)",use:"A lighter ink color variable for secondary text"},
+{name:"Paper (paper)",hex:"#FBF8F1",use:"White borders on photo fronts, buttons, stat cards and the footer card"},
+{name:"Cream (cream)",hex:"#F3ECDD",use:"Polaroid backs and the notebook page"},
+{name:"Map paper (map)",hex:"#EADFC4",use:"Paper color of the route map"},
+{name:"Label tape (label)",hex:"#2B2A33",use:"Label-maker title tape and the selected chapter tab"},
+{name:"Label text (label-text)",hex:"#F4F1E8",use:"Raised white letters on the label maker"},
+{name:"Postmark red (stamp)",hex:"#A63D2F",use:"Postmarks, mood stamps, the notebook's red margin line and the main city pins"},
+{name:"Pink washi (pink)",hex:"#E7A9A0",use:"Washi tape (diagonal stripes)"},
+{name:"Mustard washi (mustard)",hex:"#E3B55B",use:"Washi tape in a second color"},
+{name:"Rule blue (rule)",hex:"rgba(80,120,170,.28)",use:"Pale blue lines on the notebook and the Polaroid backs"}
+],
+fonts:[
+{role:"Handwriting",family:"Caveat 500 / 700",use:"Photo captions, notes on the back, notebook city names, route place names, signature"},
+{role:"Typewriter",family:"Courier Prime 400 / 700",use:"Dates, buttons, chapter tabs, uppercase small headings, label-maker title"},
+{role:"Body serif",family:"Fraunces 400 / 600 / italic 400",use:"Brand name, H2 headings, intro text, journal body, big stat numbers"}
+],
+scale:[
+"Body text 17px / line-height 1.6. Intro paragraph clamp(17px,2.4vw,20px).",
+"H1 label-maker title clamp(25px,6vw,52px), Courier Prime bold, all caps, letter-spacing .1em. H2 clamp(30px,5vw,46px), letter-spacing -.01em.",
+"Small handwritten tagline 25px, Caveat. Polaroid caption size scales with the paper width: var(--pw)*.112. Back-of-card note var(--pw)*.108. Date var(--pw)*.058 with .12em letter-spacing.",
+"Small labels (buttons, nav, stat titles) 13–14px, all caps, letter-spacing .06em–.2em.",
+"Polaroids have a fixed 1 : 1.2 ratio. The white border is paper width *.07 and the photo is square. The desk width decides 2 / 3 / 4 cards per row. Cards are at most 210px wide with a 16px gap.",
+"Scattered rotation is ±9°. After tidying, only ±0.8° is left for a hand-placed feel. A picked-up card scales up 1.05x.",
+"Notebook lines are 28px apart and the body line-height is also 28px, so the text sits right on the lines.",
+"Page container is at most 1120px wide with 16px side margins. Each big section has 56px above it. Buttons are at least 44px tall. The bottom of the page has an extra 80px."
+],
+techniques:[
+{title:"Draw the wood desk texture with repeating gradients",why:"No images. Just a few layers of repeating-linear-gradient: one draws the plank seams, one makes each plank a slightly different shade, and two thin-line layers draw the wood grain.",code:`:root{--wood:#C9A57A}
+body{
+  background-color:var(--wood);
+  background-image:
+    radial-gradient(ellipse at 28% 0%,rgba(255,240,210,.38),transparent 62%),
+    repeating-linear-gradient(90deg,transparent 0 158px,rgba(58,34,14,.5) 158px 160px),
+    repeating-linear-gradient(90deg,rgba(255,236,200,.14) 0 160px,transparent 160px 320px,rgba(70,38,12,.09) 320px 480px),
+    repeating-linear-gradient(90deg,rgba(90,52,20,.08) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(90deg,rgba(90,52,20,.05) 0 2px,transparent 2px 19px);
+}`},
+{title:"Store position and random rotation in CSS variables",why:"Each photo keeps its x, y and rotation in its own CSS variables. JS only changes the variables, and CSS combines them into a transform, so animation and dragging can both reuse it.",code:`.pola{
+  position:absolute;left:0;top:0;width:var(--pw);height:calc(var(--pw)*1.2);
+  transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s,1));
+}
+.pola.lift{--s:1.05}
+/* JS */
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function place(el,x,y,r){
+  el._x=x;el._y=y;
+  el.style.setProperty('--x',x.toFixed(1)+'px');
+  el.style.setProperty('--y',y.toFixed(1)+'px');
+  el.style.setProperty('--r',r.toFixed(1)+'deg');
+}
+// When scattered: r=rnd(-9,9); when tidied: r=rnd(-.8,.8)`},
+{title:"Pointer Events dragging + setPointerCapture",why:"On press, the photo 'grabs' the pointer, so it isn't lost even if the finger or mouse leaves the photo. Mouse and touch share the same code, and the position is computed as 'start point + movement'.",code:`area.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.pola');
+  if(!el||e.button>0)return;
+  el.setPointerCapture(e.pointerId);
+  el.style.zIndex=++zTop;
+  el.classList.remove('glide','toss');el.style.transitionDelay='';
+  drag={el,id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:el._x,oy:el._y,moved:false};
+});
+area.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(!drag.moved&&Math.hypot(dx,dy)>5){drag.moved=true;drag.el.classList.add('lift')}
+  if(drag.moved){
+    const r=parseFloat(drag.el.style.getPropertyValue('--r'));
+    place(drag.el,clamp(drag.ox+dx,2,W-PW-2),clamp(drag.oy+dy,2,H-PH-2),r);
+  }
+});`},
+{title:"A z-index counter + telling a click from a drag",why:"An ever-increasing number is used as the layer, so whichever photo you pick up ends up on top. On release, if it moved less than 5px it counts as a click and flips over.",code:`let zTop=10;
+el.style.zIndex=++zTop;   // Every pick-up (or deal) gets a bigger number
+function release(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const d=drag;drag=null;
+  d.el.classList.remove('lift');
+  if(!d.moved&&e.type==='pointerup')flip(d.el);
+}
+area.addEventListener('pointerup',release);
+area.addEventListener('pointercancel',release);`},
+{title:"3D flip: preserve-3d + backface-visibility",why:"Front and back sit in the same spot, with the back pre-rotated 180°. When the whole card flips, the side facing you shows and the side facing away hides automatically.",code:`.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.15,.4,1)}
+.pola.flipped .flip{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.back{transform:rotateY(180deg)}
+/* The outer .pola needs perspective:900px for the 3D effect */
+function flip(el,on){
+  const v=on===undefined?!el.classList.contains('flipped'):on;
+  el.classList.toggle('flipped',v);
+  el.setAttribute('aria-pressed',String(v));
+}`},
+{title:"Staggered 'toss' animation",why:"All photos share one keyframes, but each has its own --d delay, like a dealer tossing cards one by one. The end point is exactly its final position, so nothing jumps.",code:`.pola.toss{animation:toss .85s cubic-bezier(.2,.8,.3,1) var(--d,0s) backwards}
+@keyframes toss{
+  from{transform:translate(var(--x),calc(var(--y) - 520px)) rotate(calc(var(--r) + 50deg)) scale(1.3);opacity:0}
+  55%{opacity:1}
+  72%{transform:translate(var(--x),calc(var(--y) + 8px)) rotate(calc(var(--r) - 3deg)) scale(.99)}
+}
+/* JS: stagger each card by 110ms, then switch to a sliding transition when the animation ends */
+el.style.setProperty('--d',(i*110)+'ms');
+el.classList.add('toss');
+el.addEventListener('animationend',()=>{el.classList.remove('toss');el.classList.add('glide')},{once:true});`}
+],
+steps:[
+"Pick the style first: warm wood desk #C9A57A, ink #3A2A1C, white photo paper, and three fonts (handwriting / typewriter / serif). Write the colors as CSS variables in :root.",
+"Layer 4–5 repeating-linear-gradient backgrounds on body to draw plank seams and wood grain, and leave 80px of space at the bottom.",
+"Build the Hero: a dark gradient block with a slight text shadow makes the label-maker tape title, and a clip-path animation mimics 'printing'. On the right, put a tilted photo with a zigzag-edged washi tape strip on top.",
+"Draw the photos: each is an inline SVG with a 200×200 viewBox, layered with a sky gradient, sun, ridge, buildings and foreground. Cover all of them with a vignette and feTurbulence noise, like film grain.",
+"Build the desk: set .desk to position:relative and each .pola to absolute. Put position and rotation in --x --y --r variables. JS works out 2/3/4 cards per row from the desk width, and uses a grid plus random offsets to 'scatter'. Without the offsets, it's 'tidy'.",
+"Build front and back: put .front and .back inside .flip, and add preserve-3d and backface-visibility. The back shows the date, a handwritten note and an SVG postmark.",
+"Add interaction: in pointerdown call setPointerCapture and ++zTop. In pointermove update the position. In pointerup flip the card if it wasn't dragged. Then add the keyboard (Enter to flip, arrow keys to move).",
+"When a chapter tab is switched, clear the desk and deal again, giving each card a different --d delay. Shuffle and Tidy up just call the same layout function with different parameters and add a .glide transition.",
+"Finally add the journal (lined background + 28px line-height), the JS-generated SVG route map, the stat cards and the footer. Turn off animation with prefers-reduced-motion and test at 400px width."
+],
+prompt:"Build a single-file HTML web page: a 'Polaroid travel album'. The star is a fictional traveler named Noa, and the title is Eleven Cities, One Summer. The whole page is a warm wooden desk (base color #C9A57A, with plank seams and wood grain drawn using repeating-linear-gradient). The photos are white photo paper, captions use Caveat handwriting, dates use Courier Prime typewriter text, and the ink color is #3A2A1C. Make the opening title a label-maker tape strip with a printing animation. The core is the Desk section: three chapter tabs (Lisbon / Kyoto / Reykjavik). When you switch tabs, 6 Polaroids get 'tossed' onto the desk one by one, with random rotation angles stored in CSS variables. Each one can be dragged with pointer events + setPointerCapture. When picked up it gets a higher z-index and a deeper shadow. A click flips it with preserve-3d and backface-visibility, and the back shows a handwritten note, a date and a postmark. Add Shuffle (scatter again) and Tidy up (snap into a neat grid). Draw all photos with inline SVG gradients (a tram on a hillside at sunset, a torii gate and maple leaves, a black sand beach and aurora), plus film grain and a vignette. Below that, add a lined journal timeline, an SVG dotted route map with pins, a stats row, and a footer with washi tape. Requirements: no images or libraries, only Google Fonts; fit a 400px width with no horizontal scroll; support prefers-reduced-motion; make everything keyboard-focusable; leave 80px of space at the bottom of the page."
+};</script><script src="howto.js"></script>
+</body>
+</html>
