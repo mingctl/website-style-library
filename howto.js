@@ -22,6 +22,8 @@
   .back{position:fixed;left:max(8px,env(safe-area-inset-left,0px));top:max(8px,env(safe-area-inset-top,0px));z-index:2147483000;display:flex;align-items:center;height:34px;max-width:34px;overflow:hidden;white-space:nowrap;font:700 13px/1 system-ui,"PingFang SC","Noto Sans SC",sans-serif;background:#ffe14d;color:#111;border:2px solid #111;border-radius:99px;padding:0 9px;text-decoration:none;box-shadow:2px 2px 0 #111;cursor:pointer;opacity:.9;transition:max-width .25s ease,opacity .2s}
   .back:hover,.back:focus-visible{max-width:140px;opacity:1}
   .back b{font-size:16px;line-height:1;margin-right:7px}
+  .wm{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:2147482999;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:rgba(255,255,255,.6);text-shadow:0 0 3px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.45);text-decoration:none;padding:4px 2px}
+  .wm:hover{color:#fff}
   .fab:focus-visible,.back:focus-visible,button:focus-visible{outline:2px solid #ff7a52;outline-offset:2px}
   .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147483001;opacity:0;pointer-events:none;transition:opacity .25s}
   .panel{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:#15161a;color:#ecebe8;z-index:2147483002;transform:translateX(100%);transition:transform .3s;overflow:auto;font:14px/1.7 system-ui,"PingFang SC","Noto Sans SC",sans-serif;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 48px 22px}
@@ -42,6 +44,7 @@
   .prompt{white-space:pre-wrap;font:13px/1.7 system-ui,"PingFang SC","Noto Sans SC",sans-serif;color:#e3e2dd}
   `;
   var h='<style>'+css+'</style>';
+  h+='<a class="wm" href="https://github.com/mingctl" target="_blank" rel="noopener">&copy; mingctl</a>';
   h+='<a class="back" href="index.html"><b>&#x2190;</b> Back to library</a><button class="fab" type="button" aria-expanded="false">How it&#x2019;s built &#x27e1;</button><div class="scrim"></div>';
   h+='<aside class="panel" aria-label="How it&#x2019;s built"><button class="x" type="button" aria-label="Close">&#xd7;</button>';
   h+='<h2>'+esc(H.title)+'</h2><div class="en">'+esc(H.en)+'</div><p class="one">'+esc(H.oneLine)+'</p>';
