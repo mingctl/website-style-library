@@ -1,6 +1,6 @@
 # Vibecoding Style Library
 
-Eight full-page website demos in distinctive, easy-to-recognise styles. Open any page, then tap **How it's built** (bottom right) for the page structure, colors, fonts, key code, build steps and a copy-ready prompt you can give to an AI.
+Nine full-page website demos in distinctive, easy-to-recognise styles. Open any page, then tap **How it's built** (bottom right) for the page structure, colors, fonts, key code, build steps and a copy-ready prompt you can give to an AI.
 
 | Page | Style |
 | --- | --- |
