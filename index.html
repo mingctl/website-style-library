@@ -64,7 +64,7 @@ function render(){
   chips.innerHTML=cats.map(function(c){return'<button type="button" class="chip" aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'</button>'}).join("");
   var list=S.filter(function(s){return cur==="All"||s.cat===cur});
   grid.innerHTML=list.length?list.map(function(s){
-    return'<a class="card" href="'+s.f+'"><div class="th" style="background:'+s.bg+'"><iframe src="'+s.f+'?thumb=1" title="'+s.en+' preview" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe><span class="go">Open page + how it&#x2019;s built &#x2192;</span></div><div class="bd"><div class="cat">'+s.cat+'</div><h2>'+s.cn+'<small>'+s.en+'</small></h2><p>'+s.tag+'</p><div class="tags">'+s.tags.map(function(t){return'<span>'+t+'</span>'}).join("")+'</div></div></a>';
+    return'<a class="card" href="'+s.f+'"><div class="th" style="background:'+s.bg+'"><iframe src="'+s.f+'?thumb=1" title="'+s.en+' preview" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe><span class="go">Open page + how it&#x2019;s built &#x2192;</span></div><div class="bd"><div class="cat">'+s.cat+'</div><h2>'+s.en+'</h2><p>'+s.tag+'</p><div class="tags">'+s.tags.map(function(t){return'<span>'+t+'</span>'}).join("")+'</div></div></a>';
   }).join(""):'<p style="grid-column:1/-1;color:var(--muted);padding:40px 0">No full-page demos in this category yet.</p>';
 }
 function fit(){document.querySelectorAll('.th').forEach(function(t){var f=t.querySelector('iframe');if(f)f.style.transform='scale('+(t.clientWidth/1280)+')'})}
