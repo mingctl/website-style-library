@@ -1,60 +1,112 @@
 <title>Vibecoding Style Library</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
-/* Layout: sticky category chips, then a grid of style cards; each card opens a full demo page that carries its own how-it's-built drawer */
-:root{--bg:#f3f2ef;--surface:#fff;--fg:#1b1c1f;--muted:#666a73;--line:#dcdad4;--accent:#e4572e;--chip:#e9e7e1;--chip-on:#1b1c1f;--chip-on-fg:#fff;--ui:"Noto Sans SC",system-ui,-apple-system,"PingFang SC",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141517;--surface:#1e2023;--fg:#ecebe8;--muted:#9a9ea7;--line:#33363b;--accent:#ff7a52;--chip:#2a2c30;--chip-on:#ecebe8;--chip-on-fg:#141517;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141517;--surface:#1e2023;--fg:#ecebe8;--muted:#9a9ea7;--line:#33363b;--accent:#ff7a52;--chip:#2a2c30;--chip-on:#ecebe8;--chip-on-fg:#141517;color-scheme:dark}
+/* Scrapbook world: polka-dot cream table, metal tins holding live previews, ruled paper scraps, gold stars, puffy pastel letters. One committed look (no light/dark switch). */
+:root{--cream:#f1e9d6;--ink:#1b1a18;--paper:#fbf6e6;--rule:rgba(86,128,170,.32);--gold1:#f0dc9a;--gold2:#c39a3c;--gold3:#8f6b1f;
+  --blue:#5d7fb0;--blueD:#3a5a88;--rose:#d98f8f;--roseD:#a85d62;--sage:#86a275;--sageD:#5a7a4c;--sand:#ead7b4;--sandD:#b99d6c;
+  --f:"Inter","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Inter","Noto Sans SC",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:64px}
-.wrap{max-width:1180px;margin:0 auto}
-header{padding:44px 0 20px}
-h1{margin:0 0 10px;font-size:clamp(28px,5vw,46px);line-height:1.15;font-weight:900;text-wrap:balance}
-header p{margin:0;color:var(--muted);max-width:62ch}
-.how{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:13.5px}
-.how span{display:flex;gap:8px;align-items:baseline}
-.how b{font:500 11px var(--mono);color:var(--accent)}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:0;background:var(--chip);color:var(--fg);padding:6px 14px;border-radius:99px;font:inherit;font-size:13px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-fg)}
-.chip:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:24px;padding-top:24px}
-.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;min-width:0}
-.th{aspect-ratio:16/10;position:relative;overflow:hidden}
+html{color-scheme:light}
+body{margin:0;background-color:var(--cream);background-image:radial-gradient(rgba(27,26,24,.4) 3.2px,transparent 3.7px),radial-gradient(rgba(27,26,24,.4) 3.2px,transparent 3.7px);background-size:44px 44px;background-position:0 0,22px 22px;color:var(--ink);font:16px/1.55 var(--f);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:110px;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blueD);outline-offset:3px}
+
+/* puffy letters */
+.puffy{display:flex;flex-wrap:wrap;gap:0 .02em;filter:drop-shadow(0 .035em 0 rgba(40,25,30,.28)) drop-shadow(0 .09em .1em rgba(0,0,0,.3))}
+.puffy b{font-weight:800;color:transparent;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.045em var(--o);
+  background-image:radial-gradient(circle at 30% 22%,rgba(255,255,255,.92) 0,rgba(255,255,255,0) 34%),radial-gradient(circle at 72% 72%,rgba(255,255,255,.8) 0 .03em,transparent .045em),radial-gradient(circle at 26% 66%,rgba(255,255,255,.65) 0 .028em,transparent .042em),linear-gradient(150deg,var(--l),var(--c));padding:0 .01em}
+.puffy .sp{width:.3em}
+.c0{--c:var(--blue);--l:#8fb0da;--o:var(--blueD)}.c1{--c:var(--rose);--l:#f1b9b4;--o:var(--roseD)}.c2{--c:var(--sand);--l:#fbf0da;--o:var(--sandD)}.c3{--c:var(--sage);--l:#b3cb9f;--o:var(--sageD)}
+
+/* hero: text on the left, one tidy sticker pile on the right */
+header{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:center;padding:52px 0 6px}
+h1{margin:0;font:800 clamp(34px,5.4vw,60px)/1.08 var(--f);letter-spacing:-.035em;color:var(--ink);max-width:10em;text-wrap:balance}
+.note{position:relative;max-width:470px;margin:24px 0 0;padding:14px 20px 14px 52px;background:var(--paper);rotate:-.8deg;box-shadow:0 6px 14px rgba(0,0,0,.2);border-radius:3px;
+  background-image:repeating-linear-gradient(transparent 0 25px,var(--rule) 25px 26px);font:500 15.5px/26px var(--hand);color:#2b3a55}
+.note::before{content:"";position:absolute;left:36px;top:0;bottom:0;width:2px;background:rgba(217,95,95,.55)}
+.note::after{content:"";position:absolute;left:11px;top:20px;width:11px;height:11px;border-radius:50%;background:var(--cream);box-shadow:0 52px 0 var(--cream),inset 0 1px 2px rgba(0,0,0,.35)}
+.note p{margin:0}
+.collage{position:relative;width:100%;max-width:300px;aspect-ratio:1;justify-self:center}
+.collage>*{position:absolute;pointer-events:none}
+.burst{left:6%;top:4%;width:88%;rotate:10deg;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28))}
+.star{width:var(--s,34px);filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));rotate:var(--r,0deg)}
+.pretzel{left:-2%;bottom:6%;width:34%;rotate:-14deg;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+.dice{width:36px;height:36px;border-radius:9px;background:linear-gradient(145deg,#fff,#e9e3d3);box-shadow:0 4px 0 #cfc7b3,0 8px 10px rgba(0,0,0,.25)}
+.dice i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+@media (max-width:760px){header{grid-template-columns:1fr;padding-top:40px}.collage{display:none}}
+
+/* category chips as little tin lids */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;padding:14px 0 10px;margin-top:22px}
+.bar::before{content:"";position:absolute;inset:0 -50vw;background:linear-gradient(var(--cream) 62%,rgba(241,233,214,0));z-index:-1}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cream);z-index:30}
+.chips{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:600 13.5px var(--f);color:#2d3032;border:0;cursor:pointer;padding:8px 18px;border-radius:12px;background:linear-gradient(160deg,#d3d6d8,#9a9ea0 55%,#c0c3c5);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.18),0 3px 0 #6d7173,0 6px 8px rgba(0,0,0,.22);transition:transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:linear-gradient(160deg,var(--gold1),var(--gold2));color:#3d2c06;box-shadow:inset 0 1px 0 #fff8d6,inset 0 -2px 0 rgba(0,0,0,.2),0 3px 0 var(--gold3),0 6px 8px rgba(0,0,0,.25)}
+
+/* cards: a tin with a live preview inside, a paper scrap below */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:44px 36px;padding-top:26px}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;rotate:var(--r,0deg);transition:rotate .25s,transform .25s;min-width:0}
+.card:hover{rotate:0deg;transform:translateY(-6px)}
+.tin{position:relative;padding:13px;border-radius:20px;background:linear-gradient(145deg,#d6d9db,#8d9193 48%,#bbbec0);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.2),0 3px 0 #66696b,0 14px 20px rgba(0,0,0,.32)}
+.th{position:relative;aspect-ratio:16/10;border-radius:9px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),inset 0 6px 12px rgba(0,0,0,.45)}
 .th iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
-.go{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font:500 12px var(--mono);padding:5px 11px;border-radius:99px}
-.card:hover .go{background:var(--accent)}
-.bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
-.cat{font:500 11px var(--mono);letter-spacing:.08em;color:var(--accent)}
-h2{margin:0;font-size:20px;font-weight:900}
-h2 small{font:400 12px var(--mono);color:var(--muted);margin-left:8px}
-.bd p{margin:0;color:var(--muted);font-size:14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{background:var(--chip);border-radius:4px;padding:2px 8px;font-size:12.5px}
-footer{margin-top:44px;color:var(--muted);font-size:12.5px}
-.wm{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;text-decoration:none;font:600 28px/1 Fredoka,"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;filter:drop-shadow(0 2px 0 rgba(40,25,30,.28)) drop-shadow(0 4px 5px rgba(0,0,0,.35));transition:transform .25s}
+.paper{position:relative;flex:1;margin:-14px 14px 0;padding:24px 20px 18px;background:var(--paper);border-radius:3px;box-shadow:0 6px 12px rgba(0,0,0,.2)}
+.cat{font:600 12px var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--roseD)}
+.paper h2{margin:2px 0 6px;font:700 25px/1.15 var(--f);color:var(--ink)}
+.paper p{margin:0 0 14px;font:500 15px/1.6 var(--f);color:#3b3a36}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:500 12.5px var(--f);padding:1px 10px;border-radius:99px;border:1.5px solid rgba(27,26,24,.3);color:#3b3a36}
+.open{margin-top:auto;padding-top:14px;font:600 14.5px var(--f);color:var(--blueD)}
+.card:hover .open{color:var(--roseD)}
+.empty{grid-column:1/-1;text-align:center;padding:40px 0;font:600 16px var(--f)}
+footer{margin:64px 0 0;font:500 14px/1.6 var(--f);color:#2b3a55;max-width:640px;background:var(--paper);padding:12px 18px;rotate:.8deg;box-shadow:0 5px 10px rgba(0,0,0,.2)}
+
+/* signature (watermark) */
+.wm{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;text-decoration:none;font:800 22px/1 Inter,system-ui,sans-serif;filter:drop-shadow(0 2px 0 rgba(40,25,30,.28)) drop-shadow(0 4px 5px rgba(0,0,0,.35));transition:transform .25s}
 .wm:hover{transform:translateY(-2px) rotate(-2deg)}
-.wm b{font-weight:600;color:transparent;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.3px var(--o);background-image:radial-gradient(circle at 30% 22%,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 34%),radial-gradient(circle at 72% 72%,rgba(255,255,255,.75) 0 1.1px,transparent 1.5px),radial-gradient(circle at 28% 66%,rgba(255,255,255,.6) 0 1px,transparent 1.4px),linear-gradient(150deg,var(--l),var(--c));padding:0 .5px}
+.wm b{font-weight:800;color:transparent;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.3px var(--o);background-image:radial-gradient(circle at 30% 22%,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 34%),radial-gradient(circle at 72% 72%,rgba(255,255,255,.75) 0 1.1px,transparent 1.5px),radial-gradient(circle at 28% 66%,rgba(255,255,255,.6) 0 1px,transparent 1.4px),linear-gradient(150deg,var(--l),var(--c));padding:0 .5px}
 .wm b:nth-child(1),.wm b:nth-child(5){--c:#5d7fb0;--l:#8fb0da;--o:#3a5a88}
 .wm b:nth-child(2),.wm b:nth-child(6){--c:#d98f8f;--l:#f1b9b4;--o:#a85d62}
 .wm b:nth-child(3),.wm b:nth-child(7){--c:#ead7b4;--l:#fbf0da;--o:#b99d6c}
 .wm b:nth-child(4){--c:#86a275;--l:#b3cb9f;--o:#5a7a4c}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:560px){.burst{right:-60px;opacity:.9}.pretzel{display:none}.badge{right:-6px}}
 </style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6ab"/><stop offset=".45" stop-color="#c39a3c"/><stop offset=".7" stop-color="#e9d089"/><stop offset="1" stop-color="#8f6b1f"/></linearGradient>
+    <filter id="crinkle" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="8" result="n"/><feDiffuseLighting in="n" lighting-color="#fff3c4" surfaceScale="2.2" result="l"><feDistantLight azimuth="45" elevation="62"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in" result="lit"/><feBlend in="lit" in2="SourceGraphic" mode="multiply"/></filter>
+    <symbol id="st" viewBox="0 0 100 100"><path d="M50 4 62 36 96 38 70 59 79 93 50 74 21 93 30 59 4 38 38 36Z" fill="url(#gold)" stroke="#8f6b1f" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
 <div class="wrap">
-<header>
-<h1>Vibecoding Web Style Library</h1>
-<p>Every style is a full-page site, not a thumbnail. Open one to see the finished result, then tap "How it&#x2019;s built" at the bottom right for the page structure, colors and fonts, key code, build steps and a copy-ready prompt.</p>
-<div class="how"><span><b>01</b>Open a card to see the full page</span><span><b>02</b>Tap "How it&#x2019;s built" bottom right</span><span><b>03</b>Copy the prompt to have an AI build your own</span></div>
-</header>
-<div class="bar"><div class="chips" id="chips"></div></div>
-<main class="grid" id="grid"></main>
-<a class="wm" href="https://github.com/mingctl" target="_blank" rel="noopener" aria-label="mingctl"><b>m</b><b>i</b><b>n</b><b>g</b><b>c</b><b>t</b><b>l</b></a>
-<footer>10 full-page demos. Categories follow a Xiaohongshu post on vibe-coded websites: hero motion, music apps, portfolios, travel albums and retro games.</footer>
+  <header>
+    <div class="hero-l">
+      <h1 id="title">Vibecoding Web Style Library</h1>
+      <div class="note"><p>Ten full-page sites you can open and poke at. Tap one, then press &ldquo;How it&rsquo;s built&rdquo; for the code, colours, fonts and a copy-ready prompt.</p></div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <svg class="burst" viewBox="0 0 200 200"><g filter="url(#crinkle)"><path fill="url(#gold)" stroke="#8f6b1f" stroke-width="2" stroke-linejoin="round" d="M100 6 114 52 148 18 146 66 194 52 160 90 198 112 150 122 176 166 130 146 128 196 104 154 82 196 76 146 30 172 52 126 4 118 44 92 8 56 56 62 54 14 88 52Z"/></g></svg>
+      <svg class="star" style="right:2%;top:2%;--s:34px;--r:14deg"><use href="#st"/></svg>
+      <svg class="star" style="left:2%;top:26%;--s:44px;--r:-18deg"><use href="#st"/></svg>
+      <svg class="star" style="right:12%;bottom:12%;--s:28px;--r:8deg"><use href="#st"/></svg>
+      <svg class="pretzel" viewBox="0 0 120 110"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M28 78C6 60 8 24 38 20c24-3 30 26 20 40L40 90M92 78c22-18 20-54-10-58-24-3-30 26-20 40l18 30M40 90c10 10 30 14 40 0" stroke="#8a4d1c" stroke-width="15"/><path d="M28 78C6 60 8 24 38 20c24-3 30 26 20 40L40 90M92 78c22-18 20-54-10-58-24-3-30 26-20 40l18 30M40 90c10 10 30 14 40 0" stroke="#d58a3a" stroke-width="10"/><path d="M30 40c4-10 14-14 22-12" stroke="#f1b565" stroke-width="3"/></g><g fill="#fff"><circle cx="36" cy="30" r="2"/><circle cx="82" cy="30" r="2"/><circle cx="60" cy="86" r="2"/><circle cx="46" cy="70" r="2"/><circle cx="76" cy="62" r="2"/></g></svg>
+      <span class="dice" style="left:36%;bottom:2%;rotate:-14deg"><i style="left:8px;top:8px"></i><i style="left:22px;top:22px"></i></span>
+      <span class="dice" style="left:56%;bottom:-2%;rotate:16deg;width:30px;height:30px"><i style="left:5px;top:5px"></i><i style="left:18px;top:5px"></i><i style="left:11px;top:11px"></i><i style="left:5px;top:18px"></i><i style="left:18px;top:18px"></i></span>
+    </div>
+  </header>
+  <div class="bar"><div class="chips" id="chips"></div></div>
+  <main class="grid" id="grid"></main>
+  <footer>10 full-page demos, handmade. Categories follow a Xiaohongshu post on vibe-coded websites.</footer>
 </div>
+<a class="wm" href="https://github.com/mingctl" target="_blank" rel="noopener" aria-label="mingctl"><b>m</b><b>i</b><b>n</b><b>g</b><b>c</b><b>t</b><b>l</b></a>
+
 <script>
 var S=[
 {f:"aurora.html",cat:"Hero Motion",cn:"Aurora Hero",en:"Aurora Hero",tag:"Blurred colored blobs drift across a dark base under a huge gradient headline, with frosted-glass feature cards. The look of most AI product landing pages.",tags:["Blurred blobs","Grain overlay","Frosted glass","Gradient border","Count-up numbers"],bg:"#0a0a1c",svg:'<rect width="320" height="200" fill="#0a0a1c"/><circle cx="90" cy="60" r="70" fill="#6c5cff" opacity=".7"/><circle cx="230" cy="90" r="64" fill="#ff5ca8" opacity=".6"/><circle cx="160" cy="160" r="60" fill="#2ee6d6" opacity=".5"/><rect x="40" y="76" width="240" height="14" rx="7" fill="#fff"/><rect x="70" y="100" width="180" height="14" rx="7" fill="#fff" opacity=".85"/><rect x="118" y="132" width="84" height="22" rx="11" fill="#fff"/>'},
@@ -69,16 +121,18 @@ var S=[
 {f:"neobrutal.html",cat:"Portfolio",cn:"Neo-brutalism",en:"Neo-brutalism",tag:"Thick black borders, hard shadows, saturated color blocks, tilted cards and draggable stickers. Buttons physically press down, and one click inverts the palette.",tags:["Hard shadow","Press-down buttons","Spinning badge","Draggable stickers","Invert toggle"],bg:"#fff4d6",svg:'<rect width="320" height="200" fill="#fff4d6"/><rect x="38" y="38" width="130" height="64" fill="#000"/><rect x="30" y="30" width="130" height="64" fill="#ffde59" stroke="#000" stroke-width="4"/><rect x="190" y="70" width="96" height="86" fill="#000"/><rect x="182" y="62" width="96" height="86" fill="#ff6b9d" stroke="#000" stroke-width="4"/><rect x="50" y="130" width="100" height="36" fill="#000"/><rect x="42" y="122" width="100" height="36" fill="#5ce1e6" stroke="#000" stroke-width="4"/><path d="M0 186 L320 170 L320 190 L0 200Z" fill="#000"/>'}
 ];
 var cats=["All","Hero Motion","Music App","Portfolio","Travel Album","Retro Games"],cur="All";
+var KEYS=["var(--blue)","var(--rose)","var(--sage)","#c39a3c"];
 var chips=document.getElementById("chips"),grid=document.getElementById("grid");
+var ROT=[-.5,.5];
 function render(){
   chips.innerHTML=cats.map(function(c){return'<button type="button" class="chip" aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'</button>'}).join("");
   var list=S.filter(function(s){return cur==="All"||s.cat===cur});
-  grid.innerHTML=list.length?list.map(function(s){
-    return'<a class="card" href="'+s.f+'"><div class="th" style="background:'+s.bg+'"><iframe src="'+s.f+'?thumb=1" title="'+s.en+' preview" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe><span class="go">Open page + how it&#x2019;s built &#x2192;</span></div><div class="bd"><div class="cat">'+s.cat+'</div><h2>'+s.en+'</h2><p>'+s.tag+'</p><div class="tags">'+s.tags.map(function(t){return'<span>'+t+'</span>'}).join("")+'</div></div></a>';
-  }).join(""):'<p style="grid-column:1/-1;color:var(--muted);padding:40px 0">No full-page demos in this category yet.</p>';
+  grid.innerHTML=list.length?list.map(function(s,i){
+    return'<a class="card" href="'+s.f+'" style="--r:'+ROT[i%2]+'deg"><div class="tin"><div class="th"><iframe src="'+s.f+'?thumb=1" title="'+s.en+' preview" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></div></div><div class="paper"><div class="cat">'+s.cat+'</div><h2>'+s.en+'</h2><p>'+s.tag+'</p><div class="tags">'+s.tags.map(function(t){return'<span>'+t+'</span>'}).join("")+'</div><div class="open">Open page &rarr;</div></div></a>';
+  }).join(""):'<p class="empty">Nothing in this tin yet.</p>';
 }
 function fit(){document.querySelectorAll('.th').forEach(function(t){var f=t.querySelector('iframe');if(f)f.style.transform='scale('+(t.clientWidth/1280)+')'})}
 window.addEventListener('resize',fit);
-chips.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.getAttribute("data-c");render()});
-var _r=render;render=function(){_r();fit();requestAnimationFrame(fit)};render();
+chips.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.getAttribute("data-c");render();fit();requestAnimationFrame(fit)});
+render();fit();requestAnimationFrame(fit);
 </script>
