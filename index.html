@@ -24,7 +24,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:24px;padding-top:24px}
 .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none;min-width:0}
 .th{aspect-ratio:16/10;position:relative;overflow:hidden}
-.th svg{width:100%;height:100%;display:block}
+.th iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
 .go{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font:500 12px var(--mono);padding:5px 11px;border-radius:99px}
 .card:hover .go{background:var(--accent)}
 .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
@@ -39,8 +39,8 @@ footer{margin-top:44px;color:var(--muted);font-size:12.5px}
 <div class="wrap">
 <header>
 <h1>Vibecoding Web Style Library</h1>
-<p>Every style is a full-page site, not a thumbnail. Open one to see the finished result, then tap "How it’s built" at the bottom right for the page structure, colors and fonts, key code, build steps and a copy-ready prompt.</p>
-<div class="how"><span><b>01</b>Open a card to see the full page</span><span><b>02</b>Tap "How it’s built" bottom right</span><span><b>03</b>Copy the prompt to have an AI build your own</span></div>
+<p>Every style is a full-page site, not a thumbnail. Open one to see the finished result, then tap "How it&#x2019;s built" at the bottom right for the page structure, colors and fonts, key code, build steps and a copy-ready prompt.</p>
+<div class="how"><span><b>01</b>Open a card to see the full page</span><span><b>02</b>Tap "How it&#x2019;s built" bottom right</span><span><b>03</b>Copy the prompt to have an AI build your own</span></div>
 </header>
 <div class="bar"><div class="chips" id="chips"></div></div>
 <main class="grid" id="grid"></main>
@@ -64,9 +64,11 @@ function render(){
   chips.innerHTML=cats.map(function(c){return'<button type="button" class="chip" aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'</button>'}).join("");
   var list=S.filter(function(s){return cur==="All"||s.cat===cur});
   grid.innerHTML=list.length?list.map(function(s){
-    return'<a class="card" href="'+s.f+'"><div class="th" style="background:'+s.bg+'"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+s.svg+'</svg><span class="go">Open page + how it’s built →</span></div><div class="bd"><div class="cat">'+s.cat+'</div><h2>'+s.cn+'<small>'+s.en+'</small></h2><p>'+s.tag+'</p><div class="tags">'+s.tags.map(function(t){return'<span>'+t+'</span>'}).join("")+'</div></div></a>';
+    return'<a class="card" href="'+s.f+'"><div class="th" style="background:'+s.bg+'"><iframe src="'+s.f+'?thumb=1" title="'+s.en+' preview" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe><span class="go">Open page + how it&#x2019;s built &#x2192;</span></div><div class="bd"><div class="cat">'+s.cat+'</div><h2>'+s.cn+'<small>'+s.en+'</small></h2><p>'+s.tag+'</p><div class="tags">'+s.tags.map(function(t){return'<span>'+t+'</span>'}).join("")+'</div></div></a>';
   }).join(""):'<p style="grid-column:1/-1;color:var(--muted);padding:40px 0">No full-page demos in this category yet.</p>';
 }
+function fit(){document.querySelectorAll('.th').forEach(function(t){var f=t.querySelector('iframe');if(f)f.style.transform='scale('+(t.clientWidth/1280)+')'})}
+window.addEventListener('resize',fit);
 chips.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.getAttribute("data-c");render()});
-render();
+var _r=render;render=function(){_r();fit();requestAnimationFrame(fit)};render();
 </script>

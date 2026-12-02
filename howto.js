@@ -11,6 +11,7 @@
    } */
 (function(){
   var H=window.HOWTO; if(!H) return;
+  if(/[?&]thumb/.test(location.search)) return; // embedded as a thumbnail on the index page
   var host=document.createElement("div"); host.id="howto-host";
   var root=host.attachShadow({mode:"open"});
   function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -41,12 +42,12 @@
   .prompt{white-space:pre-wrap;font:13px/1.7 system-ui,"PingFang SC","Noto Sans SC",sans-serif;color:#e3e2dd}
   `;
   var h='<style>'+css+'</style>';
-  h+='<a class="back" href="index.html"><b>←</b> Back to library</a><button class="fab" type="button" aria-expanded="false">How it’s built ⟡</button><div class="scrim"></div>';
-  h+='<aside class="panel" aria-label="How it’s built"><button class="x" type="button" aria-label="Close">×</button>';
+  h+='<a class="back" href="index.html"><b>&#x2190;</b> Back to library</a><button class="fab" type="button" aria-expanded="false">How it&#x2019;s built &#x27e1;</button><div class="scrim"></div>';
+  h+='<aside class="panel" aria-label="How it&#x2019;s built"><button class="x" type="button" aria-label="Close">&#xd7;</button>';
   h+='<h2>'+esc(H.title)+'</h2><div class="en">'+esc(H.en)+'</div><p class="one">'+esc(H.oneLine)+'</p>';
   if(H.structure&&H.structure.length){h+='<h3>Page structure (top to bottom)</h3>'+H.structure.map(function(s){return'<div class="row"><b>'+esc(s.name)+'</b><span>'+esc(s.desc)+'</span></div>'}).join("")}
   if(H.colors&&H.colors.length){h+='<h3>Colors</h3>'+H.colors.map(function(c){return'<div class="sw"><i style="background:'+esc(c.hex)+'" data-copy="'+esc(c.hex)+'" title="Click to copy"></i><div><b>'+esc(c.name)+'</b> <code>'+esc(c.hex)+'</code><br><span style="color:#b4b3ae">'+esc(c.use)+'</span></div></div>'}).join("")}
-  if(H.fonts&&H.fonts.length){h+='<h3>Fonts</h3>'+H.fonts.map(function(f){return'<div class="row"><b>'+esc(f.role)+'</b><span>'+esc(f.family)+' — '+esc(f.use)+'</span></div>'}).join("")}
+  if(H.fonts&&H.fonts.length){h+='<h3>Fonts</h3>'+H.fonts.map(function(f){return'<div class="row"><b>'+esc(f.role)+'</b><span>'+esc(f.family)+' &#x2014; '+esc(f.use)+'</span></div>'}).join("")}
   if(H.scale&&H.scale.length){h+='<h3>Type &amp; spacing rules</h3><ul>'+H.scale.map(function(s){return'<li>'+esc(s)+'</li>'}).join("")+'</ul>'}
   if(H.techniques&&H.techniques.length){h+='<h3>Key techniques (copy these to get the effect)</h3>'+H.techniques.map(function(t,i){return'<div class="tech"><h4>'+(i+1)+'. '+esc(t.title)+'</h4><p>'+esc(t.why)+'</p><pre>'+esc(t.code)+'</pre></div>'}).join("")}
   if(H.steps&&H.steps.length){h+='<h3>Build steps</h3><ol>'+H.steps.map(function(s){return'<li>'+esc(s)+'</li>'}).join("")+'</ol>'}
